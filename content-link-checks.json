@@ -1,0 +1,96 @@
+[
+  {
+    "url": "https://ocaaprjct.ct.ws",
+    "error": "fetch failed"
+  },
+  {
+    "url": "https://mike-rp.github.io/GRAPHIC-TASK/",
+    "status": 200,
+    "finalUrl": "https://mike-rp.github.io/GRAPHIC-TASK/"
+  },
+  {
+    "url": "https://mike-rp.github.io/FIND_A_CAFE/",
+    "status": 200,
+    "finalUrl": "https://mike-rp.github.io/FIND_A_CAFE/"
+  },
+  {
+    "url": "https://mike-rp.github.io/BUDGET-TRACKER-2.0/",
+    "status": 200,
+    "finalUrl": "https://mike-rp.github.io/BUDGET-TRACKER-2.0/"
+  },
+  {
+    "url": "https://mike-rp.github.io/LANDING-PAGE/",
+    "status": 200,
+    "finalUrl": "https://mike-rp.github.io/LANDING-PAGE/"
+  },
+  {
+    "url": "https://mike-rp.github.io/TECH-SERVICE-PH/",
+    "status": 200,
+    "finalUrl": "https://mike-rp.github.io/TECH-SERVICE-PH/"
+  },
+  {
+    "url": "https://mike-rp.github.io/ALARM-FOR-TASK-/",
+    "status": 200,
+    "finalUrl": "https://mike-rp.github.io/ALARM-FOR-TASK-/"
+  },
+  {
+    "url": "https://mike-rp.github.io/GWA-CALCULATOR/",
+    "status": 200,
+    "finalUrl": "https://mike-rp.github.io/GWA-CALCULATOR/"
+  },
+  {
+    "url": "https://mike-rp.github.io/CALCU-TROLL/",
+    "status": 200,
+    "finalUrl": "https://mike-rp.github.io/CALCU-TROLL/"
+  },
+  {
+    "url": "https://mike-rp.github.io/KARAOKE-WEBSITE/",
+    "status": 200,
+    "finalUrl": "https://mike-rp.github.io/KARAOKE-WEBSITE/"
+  },
+  {
+    "url": "https://drive.google.com/file/d/1ZUhIi6TzRs-Wmsr0W8cApMK_wuj9PYN0/view?usp=sharing",
+    "status": 200,
+    "finalUrl": "https://drive.google.com/file/d/1ZUhIi6TzRs-Wmsr0W8cApMK_wuj9PYN0/view?usp=sharing"
+  },
+  {
+    "url": "https://drive.google.com/file/d/1bvFbskR7HOmva3NqI1OR9ot46u-3F4-I/view?usp=sharing",
+    "status": 200,
+    "finalUrl": "https://drive.google.com/file/d/1bvFbskR7HOmva3NqI1OR9ot46u-3F4-I/view?usp=sharing"
+  },
+  {
+    "url": "https://drive.google.com/file/d/1Wcrt16Ogmn8lBBC4uSdlW1RA06eDpC2E/view?usp=sharing",
+    "status": 200,
+    "finalUrl": "https://drive.google.com/file/d/1Wcrt16Ogmn8lBBC4uSdlW1RA06eDpC2E/view?usp=sharing"
+  },
+  {
+    "url": "https://drive.google.com/file/d/1tg4wyEOTySdddLYwFJQpN9MVdtDE1EtE/view?usp=sharing",
+    "status": 200,
+    "finalUrl": "https://drive.google.com/file/d/1tg4wyEOTySdddLYwFJQpN9MVdtDE1EtE/view?usp=sharing"
+  },
+  {
+    "url": "https://www.codecred.dev/verify/59db8bb5-4b05-41a2-a82f-1365234bac2b",
+    "status": 404,
+    "finalUrl": "https://www.codecred.dev/verify/59db8bb5-4b05-41a2-a82f-1365234bac2b"
+  },
+  {
+    "url": "https://www.codecred.dev/verify/4232ebb2-77bd-4ee9-b16f-dbe847af3fc9",
+    "status": 404,
+    "finalUrl": "https://www.codecred.dev/verify/4232ebb2-77bd-4ee9-b16f-dbe847af3fc9"
+  },
+  {
+    "url": "https://www.codecred.dev/verify/88e0dda2-8eb4-4f93-a6eb-443b3e3066c8",
+    "status": 404,
+    "finalUrl": "https://www.codecred.dev/verify/88e0dda2-8eb4-4f93-a6eb-443b3e3066c8"
+  },
+  {
+    "url": "https://www.codecred.dev/verify/225043f1-e22f-49ad-977c-39c099855ba4",
+    "status": 404,
+    "finalUrl": "https://www.codecred.dev/verify/225043f1-e22f-49ad-977c-39c099855ba4"
+  },
+  {
+    "url": "https://www.codecred.dev/verify/fee56904-9b76-438b-b2fc-959cc1a86a05",
+    "status": 404,
+    "finalUrl": "https://www.codecred.dev/verify/fee56904-9b76-438b-b2fc-959cc1a86a05"
+  }
+]

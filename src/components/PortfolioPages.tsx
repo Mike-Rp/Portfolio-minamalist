@@ -1,3 +1,5 @@
+import certifications from '../content/certifications.json';
+import { experienceDetails } from '../content/experienceDetails';
 import { experience, stack } from '../homepageData';
 import PhotoStack, { type StackPhoto } from './PhotoStack';
 import ProjectsShowcase from './ProjectsShowcase';
@@ -25,7 +27,7 @@ function PageFrame({ title, children, navigate, className }: { title: string; ch
 }
 
 function ExperienceRows({ limit }: { limit?: number }) {
-  return <ScrollReveal stagger={0.06}>{experience.slice(0, limit).map(item => <div className="experience-row" key={`${item.role}-${item.year}`}><div><h3>{item.role}</h3><p>{item.organization}</p></div><time>{item.year}</time></div>)}</ScrollReveal>;
+  return <ScrollReveal stagger={0.06}>{experience.slice(0, limit).map(item => <div className="experience-row" key={`${item.role}-${item.year}`}><div><h3>{item.role}</h3><p>{item.organization}</p>{experienceDetails[item.role]?.map(detail => <p key={detail}>{detail}</p>)}</div><time>{item.year}</time></div>)}</ScrollReveal>;
 }
 
 function Education() {
@@ -85,7 +87,7 @@ export default function PortfolioPages({ pathname, navigate }: Props) {
   </PageFrame>;
 
   if (pathname === '/certifications') return <PageFrame title="Certifications" navigate={navigate}>
-    <section className="page-section" aria-labelledby="certifications-page-title"><ScrollReveal><h2 id="certifications-page-title">Certifications</h2><p className="page-empty">Certification details and credential images have not been added yet.</p></ScrollReveal></section>
+    <section className="page-section" aria-labelledby="certifications-page-title"><ScrollReveal><h2 id="certifications-page-title">Certifications</h2>{certifications.map(certificate => <div className="experience-row" key={certificate.name}><div><h3>{certificate.name}</h3><p>{certificate.issuer}{certificate.date ? ` · ${certificate.date}` : ''}</p>{certificate.url ? <a href={certificate.url} target="_blank" rel="noopener noreferrer">View credential ↗</a> : <p>Credential verification currently unavailable.</p>}</div></div>)}</ScrollReveal></section>
   </PageFrame>;
 
   if (pathname === '/contact') return <PageFrame title="Contact" navigate={navigate}>

@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "27d8357387797c05d31c97e7057bbcfe0427f566",
+  "sourceRepository": "https://github.com/Mike-Rp/MY-PORTFOLIO",
+  "resumeSource": "resume.html",
+  "experienceDates": {
+    "Sports Graphic Designer": "February 2025 – July 2025",
+    "Frontend Developer Mini Application": "2025 (index.html only; not listed in resume.html)",
+    "Graphic Designer & Social Media Manager": "2024 – Present (historical resume; current portfolio and index.html say 2025)",
+    "Graphic Designer & Motion Designer": "August 2024 – December 2024",
+    "Stream Brand Designer": "June 2022 – October 2022",
+    "Graphic Designer & Vlog Editor": "February 2021 – December 2021"
+  },
+  "education": "BS Information Technology — STI College Sta. Rosa — 2023 – Present (historical resume)",
+  "skills": "All requested skills found in viewallskills.html; existing public names retained.",
+  "note": "Historical Present dates are not confirmation of current employment or enrollment. Existing public years retained."
+}

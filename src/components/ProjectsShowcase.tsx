@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, type CSSProperties } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { designDemoProjects, softwareDemoProjects, type DemoProject } from '../demoProjects';
+import { creativeProjects as designDemoProjects, softwareProjects as softwareDemoProjects, type PortfolioProject as DemoProject } from '../projectData';
 import './ProjectsShowcase.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -9,12 +9,12 @@ gsap.registerPlugin(ScrollTrigger);
 function Preview({ project, index, design = false }: { project: DemoProject; index: number; design?: boolean }) {
   return <div className={`showcase-preview${design ? ' is-design' : ''}`}>
     {project.imagePath && !project.placeholder
-      ? <img src={project.imagePath} alt={`${project.name} preview`} style={{ objectFit: project.imageFit, objectPosition: project.imagePosition }} loading="lazy" />
+      ? <img src={project.imagePath} alt={`${project.name} preview`} style={{ objectFit: project.imageFit as CSSProperties['objectFit'], objectPosition: project.imagePosition }} loading="lazy" />
       : <div className={`showcase-placeholder tone-${index % 6}`} role="img" aria-label={`${project.name} ${design ? 'artwork' : 'project'} placeholder`}>
         {design
           ? <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="2" /><circle cx="11" cy="12" r="2" /><path d="m5 24 8-8 5 5 4-4 6 6" /></svg>
           : <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="26" height="20" rx="2" /><path d="M3 10h26M13 28h6M16 25v3" /><circle cx="7" cy="7.5" r=".5" fill="currentColor" stroke="none" /></svg>}
-        <span>{String(index + 1).padStart(2, '0')} / {design ? '04' : '06'}</span>
+        <span>{String(index + 1).padStart(2, '0')} / {design ? String(designDemoProjects.length).padStart(2, '0') : String(softwareDemoProjects.length).padStart(2, '0')}</span>
         <small>{design ? 'Image placeholder' : 'Project preview'}</small>
       </div>}
   </div>;
@@ -30,11 +30,12 @@ function ProjectCard({ project, index, design = false }: { project: DemoProject;
       <h3>{project.name}</h3>
       {design && <p className="showcase-category">{project.category}</p>}
       {project.description && <p className="showcase-description">{project.description}</p>}
+      {project.credits && <p className="showcase-description">{project.credits}</p>}
       <div className="showcase-card-bottom">
-        {project.technologies.length > 0 && <ul className="showcase-tags" aria-label="Demonstration technologies">{project.technologies.map(tag => <li key={tag}>{tag}</li>)}</ul>}
+        {project.technologies.length > 0 && <ul className="showcase-tags" aria-label="Technologies">{project.technologies.map(tag => <li key={tag}>{tag}</li>)}</ul>}
         {destination && !project.placeholder
           ? <a className="showcase-project-action" href={destination} target={project.projectUrl ? '_blank' : undefined} rel={project.projectUrl ? 'noopener noreferrer' : undefined}>View project {arrow}</a>
-          : <button className="showcase-project-action" type="button" disabled title="Demo project — destination not available">View project {arrow}</button>}
+          : <button className="showcase-project-action" type="button" disabled title="Project destination not available">View project {arrow}</button>}
       </div>
     </div>
   </article>;
@@ -97,14 +98,14 @@ export default function ProjectsShowcase() {
     return () => media.revert();
   }, []);
 
-  return <div className="projects-showcase" aria-label="Temporary project layout examples">
-    <p className="projects-demo-note">Layout preview · Temporary project content and images</p>
+  return <div className="projects-showcase" aria-label="Portfolio projects">
+    
     <section className="showcase-section" aria-labelledby="software-showcase-title">
-      <div className="showcase-sticky-heading"><h2 id="software-showcase-title"><span>01</span><span aria-hidden="true">—</span> Building Software <span className="showcase-count">(06)</span></h2></div>
+      <div className="showcase-sticky-heading"><h2 id="software-showcase-title"><span>01</span><span aria-hidden="true">—</span> Building Software <span className="showcase-count">({String(softwareDemoProjects.length).padStart(2, '0')})</span></h2></div>
       <div ref={softwareRef} className="software-showcase-list">{softwareDemoProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}</div>
     </section>
     <section className="showcase-section" aria-labelledby="design-showcase-title">
-      <div className="showcase-sticky-heading"><h2 id="design-showcase-title"><span>02</span><span aria-hidden="true">—</span> Graphic Design &amp; UI/UX <span className="showcase-count">(04)</span></h2></div>
+      <div className="showcase-sticky-heading"><h2 id="design-showcase-title"><span>02</span><span aria-hidden="true">—</span> Graphic Design &amp; UI/UX <span className="showcase-count">({String(designDemoProjects.length).padStart(2, '0')})</span></h2></div>
       <div ref={designRef} className="software-showcase-list">{designDemoProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} design />)}</div>
     </section>
   </div>;
