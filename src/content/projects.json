@@ -20,7 +20,7 @@
       "gallery": [],
       "projectUrl": null,
       "repositoryUrl": null,
-      "detailPageUrl": null,
+      "detailPageUrl": "/projects/ocaa",
       "placeholder": false,
       "featured": true,
       "credits": "Originally developed by a thesis group of four members. Individual contribution boundaries are not specified in the source.",
@@ -29,7 +29,20 @@
       "plannedImagePath": "/projects/software/ocaa/cover.webp",
       "logo": "/projects/software/ocaa/logo.png",
       "coverImage": null,
-      "navigationLabel": "OCAA"
+      "navigationLabel": "OCAA",
+      "slug": "ocaa",
+      "details": {
+        "purpose": "",
+        "problem": "",
+        "solution": "",
+        "year": null,
+        "features": [],
+        "process": [],
+        "tools": [],
+        "deliverables": [],
+        "prototypeUrl": null,
+        "contributions": []
+      }
     },
     {
       "id": "graphic-task",
@@ -134,7 +147,7 @@
       "gallery": [],
       "projectUrl": "https://mike-rp.github.io/LANDING-PAGE/",
       "repositoryUrl": null,
-      "detailPageUrl": null,
+      "detailPageUrl": "/projects/casinodrop",
       "placeholder": false,
       "featured": true,
       "credits": null,
@@ -142,7 +155,20 @@
       "plannedImagePath": "/projects/software/casinodrop/cover.webp",
       "logo": "/projects/software/casinodrop/logo.png",
       "coverImage": null,
-      "navigationLabel": "CasinoDrop"
+      "navigationLabel": "CasinoDrop",
+      "slug": "casinodrop",
+      "details": {
+        "purpose": "",
+        "problem": "",
+        "solution": "",
+        "year": null,
+        "features": [],
+        "process": [],
+        "tools": [],
+        "deliverables": [],
+        "prototypeUrl": null,
+        "contributions": []
+      }
     },
     {
       "id": "tech-service-ph",
@@ -163,7 +189,7 @@
       "gallery": [],
       "projectUrl": "https://mike-rp.github.io/TECH-SERVICE-PH/",
       "repositoryUrl": null,
-      "detailPageUrl": null,
+      "detailPageUrl": "/projects/tech-service-ph",
       "placeholder": false,
       "featured": true,
       "credits": null,
@@ -171,7 +197,20 @@
       "plannedImagePath": "/projects/software/tech-service-ph/cover.webp",
       "logo": "/projects/software/tech-service-ph/logo.png",
       "coverImage": null,
-      "navigationLabel": "Tech Service PH"
+      "navigationLabel": "Tech Service PH",
+      "slug": "tech-service-ph",
+      "details": {
+        "purpose": "",
+        "problem": "",
+        "solution": "",
+        "year": null,
+        "features": [],
+        "process": [],
+        "tools": [],
+        "deliverables": [],
+        "prototypeUrl": null,
+        "contributions": []
+      }
     },
     {
       "id": "alarm-task",
@@ -220,7 +259,7 @@
       "gallery": [],
       "projectUrl": "https://mike-rp.github.io/GWA-CALCULATOR/",
       "repositoryUrl": null,
-      "detailPageUrl": null,
+      "detailPageUrl": "/projects/gwa-calculator",
       "placeholder": false,
       "featured": false,
       "credits": "Original developer: limtechlabs. Enhancements and adjustments: Mikhail Respicio.",
@@ -228,7 +267,20 @@
       "plannedImagePath": "/projects/software/gwa-calculator/cover.webp",
       "logo": "/projects/software/gwa-calculator/logo.png",
       "coverImage": null,
-      "navigationLabel": "GWA Calculator"
+      "navigationLabel": "GWA Calculator",
+      "slug": "gwa-calculator",
+      "details": {
+        "purpose": "",
+        "problem": "",
+        "solution": "",
+        "year": null,
+        "features": [],
+        "process": [],
+        "tools": [],
+        "deliverables": [],
+        "prototypeUrl": null,
+        "contributions": []
+      }
     },
     {
       "id": "calculator-troll",
@@ -300,7 +352,7 @@
       "gallery": [],
       "projectUrl": null,
       "repositoryUrl": null,
-      "detailPageUrl": null,
+      "detailPageUrl": "/projects/360-logistics-ph",
       "placeholder": true,
       "featured": false,
       "credits": null,
@@ -308,7 +360,20 @@
       "plannedImagePath": "/projects/software/360-logistics-ph/cover.webp",
       "logo": "/projects/software/360-logistics-ph/logo.png",
       "coverImage": null,
-      "navigationLabel": "360 Logistics PH"
+      "navigationLabel": "360 Logistics PH",
+      "slug": "360-logistics-ph",
+      "details": {
+        "purpose": "",
+        "problem": "",
+        "solution": "",
+        "year": null,
+        "features": [],
+        "process": [],
+        "tools": [],
+        "deliverables": [],
+        "prototypeUrl": null,
+        "contributions": []
+      }
     },
     {
       "id": "badminton-corner",
@@ -324,7 +389,7 @@
       "gallery": [],
       "projectUrl": null,
       "repositoryUrl": null,
-      "detailPageUrl": null,
+      "detailPageUrl": "/projects/badminton-corner",
       "placeholder": true,
       "featured": false,
       "credits": null,
@@ -332,7 +397,20 @@
       "plannedImagePath": "/projects/software/badminton-corner/cover.webp",
       "logo": "/projects/software/badminton-corner/logo.png",
       "coverImage": null,
-      "navigationLabel": "Badminton Corner"
+      "navigationLabel": "Badminton Corner",
+      "slug": "badminton-corner",
+      "details": {
+        "purpose": "",
+        "problem": "",
+        "solution": "",
+        "year": null,
+        "features": [],
+        "process": [],
+        "tools": [],
+        "deliverables": [],
+        "prototypeUrl": null,
+        "contributions": []
+      }
     },
     {
       "id": "incentrax",
@@ -348,7 +426,7 @@
       "gallery": [],
       "projectUrl": null,
       "repositoryUrl": null,
-      "detailPageUrl": null,
+      "detailPageUrl": "/projects/incentrax",
       "placeholder": true,
       "featured": false,
       "credits": null,
@@ -356,7 +434,20 @@
       "plannedImagePath": "/projects/software/incentrax/cover.webp",
       "logo": "/projects/software/incentrax/logo.png",
       "coverImage": null,
-      "navigationLabel": "Incentrax"
+      "navigationLabel": "Incentrax",
+      "slug": "incentrax",
+      "details": {
+        "purpose": "",
+        "problem": "",
+        "solution": "",
+        "year": null,
+        "features": [],
+        "process": [],
+        "tools": [],
+        "deliverables": [],
+        "prototypeUrl": null,
+        "contributions": []
+      }
     },
     {
       "id": "digital-modern-pos",
@@ -372,7 +463,7 @@
       "gallery": [],
       "projectUrl": null,
       "repositoryUrl": null,
-      "detailPageUrl": null,
+      "detailPageUrl": "/projects/printing-shop-pos",
       "placeholder": true,
       "featured": false,
       "credits": null,
@@ -380,7 +471,20 @@
       "plannedImagePath": "/projects/software/digital-modern-pos/cover.webp",
       "logo": "/projects/software/digital-modern-pos/logo.png",
       "coverImage": null,
-      "navigationLabel": "Printing Shop POS"
+      "navigationLabel": "Printing Shop POS",
+      "slug": "printing-shop-pos",
+      "details": {
+        "purpose": "",
+        "problem": "",
+        "solution": "",
+        "year": null,
+        "features": [],
+        "process": [],
+        "tools": [],
+        "deliverables": [],
+        "prototypeUrl": null,
+        "contributions": []
+      }
     },
     {
       "id": "swimming-ni-mik",
@@ -396,7 +500,7 @@
       "gallery": [],
       "projectUrl": null,
       "repositoryUrl": null,
-      "detailPageUrl": null,
+      "detailPageUrl": "/projects/swimming-ni-mik",
       "placeholder": true,
       "featured": false,
       "credits": null,
@@ -404,7 +508,20 @@
       "plannedImagePath": "/projects/software/swimming-ni-mik/cover.webp",
       "logo": "/projects/software/swimming-ni-mik/logo.png",
       "coverImage": null,
-      "navigationLabel": "Swimming ni Mik"
+      "navigationLabel": "Swimming ni Mik",
+      "slug": "swimming-ni-mik",
+      "details": {
+        "purpose": "",
+        "problem": "",
+        "solution": "",
+        "year": null,
+        "features": [],
+        "process": [],
+        "tools": [],
+        "deliverables": [],
+        "prototypeUrl": null,
+        "contributions": []
+      }
     }
   ],
   "creative": [
@@ -450,7 +567,21 @@
       "plannedImagePath": "/projects/creative/computer-society/cover.webp",
       "logo": null,
       "coverImage": null,
-      "navigationLabel": "Computer Society"
+      "navigationLabel": "Computer Society",
+      "slug": "computer-society",
+      "detailPageUrl": "/projects/computer-society",
+      "details": {
+        "purpose": "",
+        "problem": "",
+        "solution": "",
+        "year": null,
+        "features": [],
+        "process": [],
+        "tools": [],
+        "deliverables": [],
+        "prototypeUrl": null,
+        "contributions": []
+      }
     },
     {
       "id": "icea",
@@ -486,7 +617,21 @@
       "plannedImagePath": "/projects/creative/icea/cover.webp",
       "logo": null,
       "coverImage": null,
-      "navigationLabel": "ICEA"
+      "navigationLabel": "ICEA",
+      "slug": "icea",
+      "detailPageUrl": "/projects/icea",
+      "details": {
+        "purpose": "",
+        "problem": "",
+        "solution": "",
+        "year": null,
+        "features": [],
+        "process": [],
+        "tools": [],
+        "deliverables": [],
+        "prototypeUrl": null,
+        "contributions": []
+      }
     },
     {
       "id": "bloom-haven",
@@ -517,7 +662,21 @@
       "plannedImagePath": "/projects/creative/bloom-haven/cover.webp",
       "logo": null,
       "coverImage": null,
-      "navigationLabel": "Bloom Haven"
+      "navigationLabel": "Bloom Haven",
+      "slug": "bloom-haven",
+      "detailPageUrl": "/projects/bloom-haven",
+      "details": {
+        "purpose": "",
+        "problem": "",
+        "solution": "",
+        "year": null,
+        "features": [],
+        "process": [],
+        "tools": [],
+        "deliverables": [],
+        "prototypeUrl": null,
+        "contributions": []
+      }
     },
     {
       "id": "badminton-court-finder",
@@ -533,7 +692,7 @@
       "gallery": [],
       "projectUrl": null,
       "repositoryUrl": null,
-      "detailPageUrl": null,
+      "detailPageUrl": "/projects/badminton-court-finder",
       "placeholder": true,
       "featured": false,
       "credits": null,
@@ -541,7 +700,20 @@
       "plannedImagePath": "/projects/creative/badminton-court-finder/cover.webp",
       "logo": null,
       "coverImage": null,
-      "navigationLabel": "Badminton Court Finder"
+      "navigationLabel": "Badminton Court Finder",
+      "slug": "badminton-court-finder",
+      "details": {
+        "purpose": "",
+        "problem": "",
+        "solution": "",
+        "year": null,
+        "features": [],
+        "process": [],
+        "tools": [],
+        "deliverables": [],
+        "prototypeUrl": null,
+        "contributions": []
+      }
     },
     {
       "id": "xapadin",
@@ -557,7 +729,7 @@
       "gallery": [],
       "projectUrl": null,
       "repositoryUrl": null,
-      "detailPageUrl": null,
+      "detailPageUrl": "/projects/xapadin",
       "placeholder": true,
       "featured": false,
       "credits": null,
@@ -565,7 +737,20 @@
       "plannedImagePath": "/projects/creative/xapadin/cover.webp",
       "logo": null,
       "coverImage": null,
-      "navigationLabel": "Xapadin"
+      "navigationLabel": "Xapadin",
+      "slug": "xapadin",
+      "details": {
+        "purpose": "",
+        "problem": "",
+        "solution": "",
+        "year": null,
+        "features": [],
+        "process": [],
+        "tools": [],
+        "deliverables": [],
+        "prototypeUrl": null,
+        "contributions": []
+      }
     },
     {
       "id": "impostor-game",
@@ -581,7 +766,7 @@
       "gallery": [],
       "projectUrl": null,
       "repositoryUrl": null,
-      "detailPageUrl": null,
+      "detailPageUrl": "/projects/impostor-game",
       "placeholder": true,
       "featured": false,
       "credits": null,
@@ -589,7 +774,20 @@
       "plannedImagePath": "/projects/creative/impostor-game/cover.webp",
       "logo": null,
       "coverImage": null,
-      "navigationLabel": "Impostor Game"
+      "navigationLabel": "Impostor Game",
+      "slug": "impostor-game",
+      "details": {
+        "purpose": "",
+        "problem": "",
+        "solution": "",
+        "year": null,
+        "features": [],
+        "process": [],
+        "tools": [],
+        "deliverables": [],
+        "prototypeUrl": null,
+        "contributions": []
+      }
     }
   ],
   "reservedCreativeProject": {

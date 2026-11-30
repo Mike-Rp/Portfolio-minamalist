@@ -1,0 +1,45 @@
+.project-detail-header .page-back { width: fit-content; }
+.project-detail-eyebrow { display: flex; justify-content: space-between; gap: 16px; margin: 36px 0 16px; color: var(--caption); font-size: 13px; font-weight: 500; }
+.project-detail-title { display: flex; align-items: center; gap: 16px; }
+.project-detail-title > img { width: 48px; height: 48px; flex: none; object-fit: contain; border-radius: 8px; }
+.project-detail-title h1 { margin: 0; font-size: 36px; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+.project-detail-intro { margin: 20px 0 0; color: var(--color-muted); font-size: 17px; font-weight: 500; line-height: 1.65; }
+.project-detail-cover { aspect-ratio: 2.2 / 1; overflow: hidden; border: 1px solid var(--color-line); border-radius: 24px; background: var(--photo-bg); }
+.project-detail-cover > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.project-detail-placeholder { display: flex; height: 100%; min-height: 140px; align-items: center; justify-content: center; flex-direction: column; gap: 12px; background: var(--photo-bg); color: var(--caption); font-size: 13px; font-weight: 500; }
+.project-detail-placeholder svg { width: 28px; height: 28px; }
+.project-detail-section { margin-top: 40px; }
+.project-detail-section h2 { margin: 0 0 16px; font-size: 22px; font-weight: 600; line-height: 1.35; }
+.project-detail-section p, .project-detail-section li, .project-detail-section dd { color: var(--color-muted); font-size: 16px; font-weight: 500; line-height: 1.7; }
+.project-detail-section p { margin: 0; white-space: pre-line; }
+.project-detail-section p + p { margin-top: 20px; }
+.project-detail-section > ul { padding-left: 22px; }
+.project-detail-section > ul li + li { margin-top: 8px; }
+.project-detail-section dl { margin: 0; display: grid; gap: 16px; }
+.project-detail-section dl > div { display: grid; grid-template-columns: 140px minmax(0,1fr); gap: 20px; }
+.project-detail-section dt { color: var(--caption); font-size: 14px; font-weight: 500; line-height: 1.7; }
+.project-detail-section dd { margin: 0; }
+.project-detail-tools { margin-top: 24px; }
+.project-detail-tools h3 { margin: 0 0 12px; color: var(--caption); font-size: 14px; font-weight: 500; }
+.project-detail-tools ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.project-detail-tools li { padding: 4px 10px; border: 1px solid var(--color-line); border-radius: 8px; font-size: 13px; }
+.project-detail-gallery { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; align-items: start; }
+.project-detail-gallery a { display: block; overflow: hidden; border: 1px solid var(--color-line); border-radius: 12px; background: var(--photo-bg); }
+.project-detail-gallery img { display: block; width: 100%; height: auto; object-fit: contain; }
+.project-detail-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.project-detail-coming { margin: 36px 0 0; color: var(--caption); font-size: 16px; font-weight: 500; }
+.project-detail-pagination { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--color-line); }
+.project-detail-pagination > div:last-child { text-align: right; }
+.project-detail-pagination a { max-width: 100%; min-height: 64px; padding-block: 12px; text-align: left; }
+.project-detail-pagination span { min-width: 0; overflow-wrap: anywhere; }
+.project-detail-pagination small { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 500; color: var(--caption); }
+@media (max-width: 600px) {
+  .project-detail-title { align-items: flex-start; gap: 12px; }
+  .project-detail-title h1 { font-size: 28px; }
+  .project-detail-title > img { width: 40px; height: 40px; }
+  .project-detail-intro { font-size: 16px; }
+  .project-detail-cover { border-radius: 16px; }
+  .project-detail-section dl > div { grid-template-columns: 1fr; gap: 4px; }
+  .project-detail-gallery { grid-template-columns: 1fr; }
+  .project-detail-pagination { grid-template-columns: 1fr; }
+}

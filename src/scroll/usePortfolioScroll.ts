@@ -8,13 +8,13 @@ let smoother: Lenis | null = null;
 let locked = false;
 
 // Public navigation uses the existing document scroller, including its easing.
-export function scrollPortfolioTo(top: number) {
+export function scrollPortfolioTo(top: number, immediate = false) {
   if (locked) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (smoother) {
     smoother.resize();
-    smoother.scrollTo(top, { immediate: reduced });
-  } else window.scrollTo({ top, behavior: reduced ? 'instant' : 'smooth' });
+    smoother.scrollTo(top, { immediate: reduced || immediate });
+  } else window.scrollTo({ top, behavior: reduced || immediate ? 'instant' : 'smooth' });
 }
 
 export function lockPageScroll() {
@@ -116,13 +116,14 @@ export function usePortfolioScroll(pathname: string, setPathname: Dispatch<SetSt
   }, [pathname]);
 
   return useCallback((path: string) => {
+    const destination = new URL(path, location.origin);
     positions.current.set(key.current, window.scrollY);
-    if (location.pathname !== path) {
+    if (location.pathname + location.hash !== destination.pathname + destination.hash) {
       key.current = locationKey();
       history.pushState({ portfolioScrollKey: key.current }, '', path);
     }
     pending.current = 0;
     jumpTo(0); // Cancel outgoing wheel momentum before changing the route.
-    setPathname(path);
+    setPathname(destination.pathname);
   }, [setPathname]);
 }

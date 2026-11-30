@@ -10,6 +10,7 @@ import DayNightToggle from './components/DayNightToggle';
 import AnimatedList from './components/reactbits/AnimatedList';
 import HomepageSections from './components/HomepageSections';
 import PortfolioPages from './components/PortfolioPages';
+import { getProjectBySlug } from './projectData';
 import ScrollReveal from './components/ScrollReveal';
 import profilePhoto from '../imageprofileportfolio.png';
 import { portraitDitherMask } from './components/portraitDither';
@@ -73,6 +74,7 @@ function MailIcon() {
 }
 
 function Sidebar({ onContact, collapsed, onToggleCollapse, pathname, navigate }: { onContact: () => void; collapsed: boolean; onToggleCollapse: () => void; pathname: string; navigate: (path: string) => void }) {
+  const navigationPath = pathname.startsWith('/projects/') ? '/projects' : pathname;
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -109,11 +111,11 @@ function Sidebar({ onContact, collapsed, onToggleCollapse, pathname, navigate }:
   const navigationGroup = (label: string, items: SidebarItem[]) => (
     <div className="sidebar-nav-group">
       <p className="sidebar-group-label">{label}</p>
-      <AnimatedList items={items === portfolioNavigation ? portfolioLabels : exploreLabels} selectedIndex={items.findIndex(item => item.href === pathname)} selectOnClick={false} frame={false} showGradients={false} displayScrollbar={false} enableArrowNavigation={false} selectOnHover={false} animation="slide" animateOnce stagger={0.035} width="100%" maxHeight="none" gap={2} className="sidebar-list" renderItem={(_, index) => {
+      <AnimatedList items={items === portfolioNavigation ? portfolioLabels : exploreLabels} selectedIndex={items.findIndex(item => item.href === navigationPath)} selectOnClick={false} frame={false} showGradients={false} displayScrollbar={false} enableArrowNavigation={false} selectOnHover={false} animation="slide" animateOnce stagger={0.035} width="100%" maxHeight="none" gap={2} className="sidebar-list" renderItem={(_, index) => {
         const item = items[index];
         const content = <><SidebarIcon name={item.icon} /><span className="sidebar-item-label">{item.label}</span></>;
         return item.href
-          ? <a className={`nav-item${pathname === item.href ? ' is-current' : ''}`} href={item.href} title={collapsed ? item.label : undefined} aria-label={item.label} aria-current={pathname === item.href ? 'page' : undefined} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener noreferrer' : undefined} onClick={event => { if (!item.external && !event.ctrlKey && !event.metaKey && !event.shiftKey && event.button === 0) { event.preventDefault(); navigate(item.href!); closeMobileNavigation(false); } }}>{content}</a>
+          ? <a className={`nav-item${navigationPath === item.href ? ' is-current' : ''}`} href={item.href} title={collapsed ? item.label : undefined} aria-label={item.label} aria-current={navigationPath === item.href ? 'page' : undefined} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener noreferrer' : undefined} onClick={event => { if (!item.external && !event.ctrlKey && !event.metaKey && !event.shiftKey && event.button === 0) { event.preventDefault(); navigate(item.href!); closeMobileNavigation(false); } }}>{content}</a>
           : <span className="nav-item is-pending" aria-disabled="true" title={`${item.label} is planned for a future phase`}>{content}</span>;
       }} />
     </div>
@@ -240,7 +242,7 @@ export default function App() {
   }, [reduced]);
 
 
-  useEffect(() => { document.title = `${pathname === '/' ? 'Mikhail Respicio' : `${pathname.slice(1).replace(/^[a-z]/, letter => letter.toUpperCase())} — Mikhail Respicio`} — Portfolio`; }, [pathname]);
+  useEffect(() => { const project = pathname.startsWith('/projects/') ? getProjectBySlug(pathname.slice('/projects/'.length)) : undefined; document.title = project ? `${project.name} — Mikhail Respicio — Portfolio` : `${pathname === '/' ? 'Mikhail Respicio' : `${pathname.slice(1).replace(/^[a-z]/, letter => letter.toUpperCase())} — Mikhail Respicio`} — Portfolio`; }, [pathname]);
   useEffect(() => {
     if (previousPathname.current === pathname) return;
     previousPathname.current = pathname;

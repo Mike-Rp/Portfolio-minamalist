@@ -5,6 +5,8 @@ import ExperienceRows from './ExperienceRows';
 import PhotoStack, { type StackPhoto } from './PhotoStack';
 import ProjectsShowcase from './ProjectsShowcase';
 import ScrollReveal from './ScrollReveal';
+import ProjectDetailPage from './ProjectDetailPage';
+import { getProjectBySlug } from '../projectData';
 
 type Props = { pathname: string; navigate: (path: string) => void; reduced: boolean };
 
@@ -70,8 +72,14 @@ export default function PortfolioPages({ pathname, navigate, reduced }: Props) {
   if (pathname === '/about') return <AboutPage navigate={navigate} />;
 
   if (pathname === '/projects') return <PageFrame title="Projects" navigate={navigate} className="projects-page">
-    <ProjectsShowcase />
+    <ProjectsShowcase navigate={navigate} />
   </PageFrame>;
+
+  if (pathname.startsWith('/projects/')) {
+    const project = getProjectBySlug(pathname.slice('/projects/'.length));
+    return project ? <ProjectDetailPage key={project.id} project={project} navigate={navigate} />
+      : <PageFrame title="Project not found" navigate={navigate}><p className="page-empty">This project is unavailable.</p><InternalLink href="/projects" navigate={navigate} className="page-back">Back to Projects</InternalLink></PageFrame>;
+  }
 
   if (pathname === '/experience') return <PageFrame title="Experience" navigate={navigate} className="experience-timeline-page">
     <ExperienceTimeline />

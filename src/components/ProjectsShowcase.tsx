@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { creativeProjects, softwareProjects, type PortfolioProject } from '../projectData';
 import ProjectNavigation, { type ProjectScrollBindings } from './ProjectNavigation';
 import './ProjectsShowcase.css';
+import { scrollPortfolioTo } from '../scroll/usePortfolioScroll';
 
 gsap.registerPlugin(ScrollTrigger);
 const number = (value: number) => String(value).padStart(2, '0');
@@ -23,9 +24,8 @@ function Preview({ project, index, design = false }: { project: PortfolioProject
   </div>;
 }
 
-function ProjectCard({ project, index, design = false }: { project: PortfolioProject; index: number; design?: boolean }) {
-  const destination = project.detailPageUrl || project.projectUrl;
-  const external = Boolean(destination && /^https?:\/\//.test(destination));
+function ProjectCard({ project, index, design = false, navigate }: { project: PortfolioProject; index: number; design?: boolean; navigate: (path: string) => void }) {
+  const destination = project.detailPageUrl!;
   const label = <>View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></>;
   return <article className={`software-showcase-card${design ? ' creative-project-card' : ''}`} id={`showcase-${project.id}`} aria-labelledby={`project-${project.id}`}>
     <Preview project={project} index={index} design={design} />
@@ -33,11 +33,13 @@ function ProjectCard({ project, index, design = false }: { project: PortfolioPro
       <div className="showcase-card-heading"><h3 id={`project-${project.id}`}>{project.name}</h3><span className="showcase-number">{number(index + 1)} / {number(design ? creativeProjects.length : softwareProjects.length)}</span></div>
       {design && <p className="showcase-category">{project.category}</p>}
       {project.description && <p className="showcase-description">{project.description}</p>}
-      {!design && <div className="showcase-card-bottom">
+      <div className="showcase-card-bottom">
         <ul className="showcase-tags" aria-label="Technologies">{project.technologies.map(tag => <li key={tag}>{tag}</li>)}</ul>
-        {destination ? <a className="showcase-project-action" href={destination} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{label}</a>
-          : <button className="showcase-project-action" type="button" disabled title="Project destination not available">{label}</button>}
-      </div>}
+        <a className="showcase-project-action" href={destination} onClick={event => {
+          if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault(); navigate(destination);
+        }}>{label}</a>
+      </div>
     </div>
   </article>;
 }
@@ -46,12 +48,27 @@ function SectionHeading({ design = false }: { design?: boolean }) {
   return <div className="showcase-section-heading"><h2 id={design ? 'design-showcase-title' : 'software-showcase-title'}><span>{design ? '02' : '01'}</span><span aria-hidden="true">—</span> {design ? 'Creative Design & UI/UX' : 'Building Software'} <span className="showcase-count">({number(design ? creativeProjects.length : softwareProjects.length)})</span></h2></div>;
 }
 
-export default function ProjectsShowcase() {
+export default function ProjectsShowcase({ navigate }: { navigate: (path: string) => void }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const softwareRef = useRef<HTMLElement>(null);
   const designRef = useRef<HTMLElement>(null);
   const bindings = useRef<ProjectScrollBindings>(new Map());
   const [layoutRevision, setLayoutRevision] = useState(0);
+  useLayoutEffect(() => {
+    const id = location.hash.slice(1);
+    if (!id.startsWith('showcase-')) return;
+    let restoreFrame = 0;
+    const frame = requestAnimationFrame(() => {
+      restoreFrame = requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+        const card = document.getElementById(id);
+        if (!card) return;
+        const binding = bindings.current.get(id.slice('showcase-'.length));
+        scrollPortfolioTo(binding ? binding.target() : card.getBoundingClientRect().top + window.scrollY - 96, true);
+      });
+    });
+    return () => { cancelAnimationFrame(frame); cancelAnimationFrame(restoreFrame); };
+  }, []);
 
   useEffect(() => {
     const resize = () => setLayoutRevision(value => value + 1);
@@ -199,11 +216,11 @@ export default function ProjectsShowcase() {
   return <div ref={rootRef} className="projects-showcase" aria-label="Portfolio projects">
     <ProjectNavigation showcaseRef={rootRef} bindings={bindings} />
     <section ref={softwareRef} className="showcase-section software-section" aria-labelledby="software-showcase-title">
-      <SectionHeading /><div className="software-showcase-list">{softwareProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}</div>
+      <SectionHeading /><div className="software-showcase-list">{softwareProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} navigate={navigate} />)}</div>
     </section>
     <section ref={designRef} className="showcase-section creative-section" aria-labelledby="design-showcase-title">
       <SectionHeading design />
-      <div className="software-showcase-list">{creativeProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} design />)}</div>
+      <div className="software-showcase-list">{creativeProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} navigate={navigate} design />)}</div>
     </section>
   </div>;
 }
