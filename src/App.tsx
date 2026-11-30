@@ -1,3 +1,4 @@
+import { lockPageScroll, usePortfolioScroll } from './scroll/usePortfolioScroll';
 import { useEffect, useRef, useState } from 'react';
 import HalftoneReveal from './components/reactbits/HalftoneReveal';
 import SplitText from './components/reactbits/SplitText';
@@ -83,7 +84,8 @@ function Sidebar({ onContact, collapsed, onToggleCollapse, pathname, navigate }:
 
   useEffect(() => {
     if (!open) return;
-    closeRef.current?.focus();
+    const unlockScroll = lockPageScroll();
+    closeRef.current?.focus({ preventScroll: true });
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setOpen(false);
@@ -96,8 +98,11 @@ function Sidebar({ onContact, collapsed, onToggleCollapse, pathname, navigate }:
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
       }
     };
+    const desktop = matchMedia('(min-width: 901px)');
+    const closeOnDesktop = () => { if (desktop.matches) setOpen(false); };
+    desktop.addEventListener('change', closeOnDesktop);
     window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
+    return () => { desktop.removeEventListener('change', closeOnDesktop); window.removeEventListener('keydown', closeOnEscape); unlockScroll(); };
   }, [open]);
 
   const navigationGroup = (label: string, items: SidebarItem[]) => (
@@ -128,7 +133,7 @@ function Sidebar({ onContact, collapsed, onToggleCollapse, pathname, navigate }:
             <button ref={closeRef} className="sidebar-close" type="button" aria-label="Close navigation" onClick={() => { setOpen(false); triggerRef.current?.focus(); }}>×</button>
           </div>
           <button className={`sidebar-contact${pathname === '/contact' ? ' is-current' : ''}`} type="button" aria-label="Contact" aria-current={pathname === '/contact' ? 'page' : undefined} title={collapsed ? 'Contact' : undefined} onClick={() => { onContact(); closeMobileNavigation(false); }}><MailIcon /><span>Contact</span></button>
-          <nav id="primary-navigation" className="sidebar-nav" aria-label="Sidebar navigation">
+          <nav id="primary-navigation" className="sidebar-nav" data-native-scroll aria-label="Sidebar navigation">
             {navigationGroup('Portfolio', portfolioNavigation)}
             <div className="sidebar-nav-divider" role="separator" />
             {navigationGroup('Explore', exploreNavigation)}
@@ -223,11 +228,7 @@ export default function App() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [pathname, setPathname] = useState(() => window.location.pathname.replace(/\/$/, '') || '/');
   const previousPathname = useRef(pathname);
-  const navigate = (path: string) => {
-    if (window.location.pathname !== path) window.history.pushState(null, '', path);
-    setPathname(path);
-    window.scrollTo(0, 0);
-  };
+  const navigate = usePortfolioScroll(pathname, setPathname);
   const openResume = () => { if (resumeUrl) window.open(resumeUrl, '_blank', 'noopener,noreferrer'); };
 
   useEffect(() => {
@@ -237,17 +238,12 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [reduced]);
 
-  useEffect(() => {
-    const onPopState = () => setPathname(window.location.pathname.replace(/\/$/, '') || '/');
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, []);
 
   useEffect(() => { document.title = `${pathname === '/' ? 'Mikhail Respicio' : `${pathname.slice(1).replace(/^[a-z]/, letter => letter.toUpperCase())} — Mikhail Respicio`} — Portfolio`; }, [pathname]);
   useEffect(() => {
     if (previousPathname.current === pathname) return;
     previousPathname.current = pathname;
-    document.querySelector<HTMLElement>('.portfolio-page-header h1, #hero-title')?.focus();
+    document.querySelector<HTMLElement>('.portfolio-page-header h1, #hero-title')?.focus({ preventScroll: true });
   }, [pathname]);
 
 
