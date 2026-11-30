@@ -1,0 +1,75 @@
+[
+  {
+    "name": "Adobe Premiere Pro Master Class",
+    "source": "https://drive.google.com/file/d/1ZUhIi6TzRs-Wmsr0W8cApMK_wuj9PYN0/view?usp=sharing",
+    "document": {
+      "status": 200,
+      "mime": "text/html; charset=utf-8"
+    },
+    "thumbnail": {
+      "path": "/certificates/design/premiere-pro-thumbnail.png",
+      "mime": "image/png"
+    }
+  },
+  {
+    "name": "Graphic Design Course",
+    "source": "https://drive.google.com/file/d/1bvFbskR7HOmva3NqI1OR9ot46u-3F4-I/view?usp=sharing",
+    "document": {
+      "status": 200,
+      "mime": "text/html; charset=utf-8"
+    },
+    "thumbnail": {
+      "path": "/certificates/design/graphic-design-thumbnail.png",
+      "mime": "image/png"
+    }
+  },
+  {
+    "name": "Photoshop Class Course",
+    "source": "https://drive.google.com/file/d/1Wcrt16Ogmn8lBBC4uSdlW1RA06eDpC2E/view?usp=sharing",
+    "document": {
+      "status": 200,
+      "mime": "text/html; charset=utf-8"
+    },
+    "thumbnail": {
+      "path": "/certificates/design/photoshop-thumbnail.png",
+      "mime": "image/png"
+    }
+  },
+  {
+    "name": "IGNITE HACKathon 2025",
+    "source": "https://drive.google.com/file/d/1tg4wyEOTySdddLYwFJQpN9MVdtDE1EtE/view?usp=sharing",
+    "document": {
+      "status": 200,
+      "mime": "text/html; charset=utf-8"
+    },
+    "thumbnail": {
+      "path": "/certificates/development/ignite-hackathon-thumbnail.png",
+      "mime": "image/png"
+    }
+  },
+  {
+    "name": "HTML Fundamentals",
+    "source": "https://www.codecred.dev/verify/59db8bb5-4b05-41a2-a82f-1365234bac2b",
+    "status": 404
+  },
+  {
+    "name": "Laravel Foundations",
+    "source": "https://www.codecred.dev/verify/4232ebb2-77bd-4ee9-b16f-dbe847af3fc9",
+    "status": 404
+  },
+  {
+    "name": "Cybersecurity Fundamentals",
+    "source": "https://www.codecred.dev/verify/88e0dda2-8eb4-4f93-a6eb-443b3e3066c8",
+    "status": 404
+  },
+  {
+    "name": "UI/UX Principles",
+    "source": "https://www.codecred.dev/verify/225043f1-e22f-49ad-977c-39c099855ba4",
+    "status": 404
+  },
+  {
+    "name": "CSS Mastery",
+    "source": "https://www.codecred.dev/verify/fee56904-9b76-438b-b2fc-959cc1a86a05",
+    "status": 404
+  }
+]

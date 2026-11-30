@@ -295,7 +295,7 @@ export default function App() {
           </ScrollReveal>
         </section>
         <HomepageSections />
-        </> : <PortfolioPages pathname={pathname} navigate={navigate} />}
+        </> : <PortfolioPages pathname={pathname} navigate={navigate} reduced={reduced} />}
         </div>
         <PortfolioFooter />
       </main>

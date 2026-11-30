@@ -1,12 +1,12 @@
 import StackSkillsPage from './StackSkillsPage';
 import ExperienceTimeline from './ExperienceTimeline';
-import certifications from '../content/certifications.json';
+import CertificationsPage from './CertificationsPage';
 import ExperienceRows from './ExperienceRows';
 import PhotoStack, { type StackPhoto } from './PhotoStack';
 import ProjectsShowcase from './ProjectsShowcase';
 import ScrollReveal from './ScrollReveal';
 
-type Props = { pathname: string; navigate: (path: string) => void };
+type Props = { pathname: string; navigate: (path: string) => void; reduced: boolean };
 
 function InternalLink({ href, children, navigate, className }: { href: string; children: React.ReactNode; navigate: Props['navigate']; className?: string }) {
   return <a href={href} className={className} onClick={event => {
@@ -66,7 +66,7 @@ function AboutPage({ navigate }: { navigate: Props['navigate'] }) {
   </div>;
 }
 
-export default function PortfolioPages({ pathname, navigate }: Props) {
+export default function PortfolioPages({ pathname, navigate, reduced }: Props) {
   if (pathname === '/about') return <AboutPage navigate={navigate} />;
 
   if (pathname === '/projects') return <PageFrame title="Projects" navigate={navigate} className="projects-page">
@@ -80,9 +80,7 @@ export default function PortfolioPages({ pathname, navigate }: Props) {
 
   if (pathname === '/stack') return <PageFrame title="Stack & Skills" navigate={navigate} className="stack-skills-page"><StackSkillsPage /></PageFrame>;
 
-  if (pathname === '/certifications') return <PageFrame title="Certifications" navigate={navigate}>
-    <section className="page-section" aria-labelledby="certifications-page-title"><ScrollReveal><h2 id="certifications-page-title">Certifications</h2>{certifications.map(certificate => <div className="experience-row" key={certificate.name}><div><h3>{certificate.name}</h3><p>{certificate.issuer}{certificate.date ? ` · ${certificate.date}` : ''}</p>{certificate.url ? <a href={certificate.url} target="_blank" rel="noopener noreferrer">View credential ↗</a> : <p>Credential verification currently unavailable.</p>}</div></div>)}</ScrollReveal></section>
-  </PageFrame>;
+  if (pathname === '/certifications') return <PageFrame title="Certifications" navigate={navigate}><CertificationsPage reduced={reduced} /></PageFrame>;
 
   if (pathname === '/contact') return <PageFrame title="Contact" navigate={navigate}>
     <section className="page-section" aria-labelledby="contact-page-title"><ScrollReveal><h2 id="contact-page-title">Connect</h2>
