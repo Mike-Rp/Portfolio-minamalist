@@ -10,6 +10,7 @@ import DayNightToggle from './components/DayNightToggle';
 import AnimatedList from './components/reactbits/AnimatedList';
 import HomepageSections from './components/HomepageSections';
 import PortfolioPages from './components/PortfolioPages';
+import { footerLinks } from './content/socialLinks';
 import { getProjectBySlug } from './projectData';
 import ScrollReveal from './components/ScrollReveal';
 import profilePhoto from '../imageprofileportfolio.png';
@@ -148,6 +149,20 @@ function Sidebar({ onContact, collapsed, onToggleCollapse, pathname, navigate }:
   );
 }
 
+function MobileHomeControls() {
+  const email = footerLinks.find(link => link.label === 'Email');
+  const linkedin = footerLinks.find(link => link.label === 'LinkedIn');
+  return <div className="mobile-home-controls" aria-label="Theme and social links">
+    <p className="sidebar-caption">GMT+8</p>
+    <div className="sidebar-foot-actions"><DayNightToggle />
+      {email ? <a className="sidebar-foot-icon" href={email.href} aria-label="Email"><MailIcon /></a>
+        : <button className="sidebar-foot-icon" type="button" aria-label="Email unavailable" disabled><MailIcon /></button>}
+      {linkedin ? <a className="sidebar-foot-icon" href={linkedin.href} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><SidebarIcon name="linkedin" /></a>
+        : <button className="sidebar-foot-icon" type="button" aria-label="LinkedIn unavailable" title="LinkedIn URL not configured" disabled><SidebarIcon name="linkedin" /></button>}
+    </div>
+  </div>;
+}
+
 function ProfilePhoto({ reduced }: { reduced: boolean }) {
   const [active, setActive] = useState(false);
   const [suppressHover, setSuppressHover] = useState(false);
@@ -261,6 +276,7 @@ export default function App() {
         {pathname === '/' ? <>
         <section className="hero" aria-labelledby="hero-title">
           <div className="profile-introduction">
+            <MobileHomeControls />
             <ProfilePhoto reduced={reduced} />
             {resumeUrl && <div className="resume-mobile">
               <PortfolioActionButton variant="resume" reducedMotion={reduced} onClick={openResume} aria-label="View Resume">

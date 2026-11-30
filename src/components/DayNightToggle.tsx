@@ -23,6 +23,7 @@ export default function DayNightToggle() {
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#111216' : '#ffffff');
       try { localStorage.setItem('portfolio-theme', next); } catch { /* The button still works without storage. */ }
       setTheme(next);
+      window.dispatchEvent(new Event('portfolio-theme-change'));
     };
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       apply();
