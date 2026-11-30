@@ -1,3 +1,4 @@
+import ContributionCalendar from './ContributionCalendar';
 import ExperienceRows from './ExperienceRows';
 import { useEffect, useState } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -100,17 +101,10 @@ function ContributionsSection() {
     return () => controller.abort();
   }, []);
 
-  const days = data?.days ?? [];
   return <section className="editorial-section" aria-labelledby="github-title">
     <ScrollReveal>
     <div className="editorial-heading"><h2 id="github-title">GitHub Contributions</h2><a href="https://github.com/Mike-Rp" target="_blank" rel="noopener noreferrer">View GitHub ↗</a></div>
-    {status === 'ready' && data ? <>
-      <p className="contribution-total">{data.total.toLocaleString()} contributions in the last year</p>
-      <div className="contribution-scroll" role="img" aria-label={`${data.total.toLocaleString()} GitHub contributions in the last year`}>
-        <div className="contribution-grid">{days.map(day => <span key={day.date} className={`contribution-day level-${Math.max(0, Math.min(4, day.level))}`} title={`${day.count} ${day.count === 1 ? 'contribution' : 'contributions'} on ${day.date}`} />)}</div>
-      </div>
-      <div className="contribution-legend" aria-hidden="true">Less <span className="level-0" /><span className="level-1" /><span className="level-2" /><span className="level-3" /><span className="level-4" /> More</div>
-    </> : <p className="contribution-status" role="status">{status === 'loading' ? 'Loading contribution activity…' : 'Contribution activity is unavailable right now.'}</p>}
+    {status === 'ready' && data ? <ContributionCalendar days={data.days} total={data.total} /> : <p className="contribution-status" role="status">{status === 'loading' ? 'Loading contribution activity…' : 'Contribution activity is unavailable right now.'}</p>}
     </ScrollReveal>
   </section>;
 }
