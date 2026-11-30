@@ -1,27 +1,29 @@
 /* Scoped to employment; education and certificate rows retain their existing styles. */
-.work-entry { padding: 18px 0; border-top: 1px solid var(--color-line); }
-.work-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
-.work-heading h3 { min-width: 0; margin: 0; color: var(--color-ink); font-size: 16px; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
-.work-organization { color: var(--color-muted); font-size: 15px; font-weight: 500; }
-.work-period { flex: none; color: var(--color-muted); font-size: 14px; font-weight: 500; line-height: 1.6; white-space: nowrap; }
-.work-bullets { list-style: disc outside; margin: 10px 0 0; padding-left: 20px; color: var(--color-muted); font-size: 15px; font-weight: 500; line-height: 1.6; }
+.work-entry { padding: 24px 0; border-top: 1px solid var(--color-line); }
+.work-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.work-identity { min-width: 0; }
+.work-heading h3 { margin: 0; color: var(--color-ink); font-size: 18px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.work-organization { margin: 4px 0 0; color: var(--color-muted); font-size: 14px; font-weight: 500; line-height: 1.5; }
+.work-period { flex: none; color: var(--color-muted); font-size: 14px; font-weight: 500; line-height: 1.8; white-space: nowrap; }
+.work-description { margin: 16px 0 0; color: var(--color-muted); font-size: 16px; font-weight: 500; line-height: 1.65; }
+.work-bullets { list-style: disc outside; margin: 12px 0 0; padding-left: 20px; color: var(--color-muted); font-size: 16px; font-weight: 500; line-height: 1.65; }
 .work-bullets li { padding-left: 2px; }
-.work-bullets li + li { margin-top: 6px; }
+.work-bullets li + li { margin-top: 12px; }
 .work-details { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 300ms ease-out, opacity 300ms ease-out, visibility 300ms; }
 .work-details.is-expanded { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
 .work-details-inner { min-height: 0; overflow: hidden; }
-.work-details .work-bullets { margin-top: 6px; }
-.work-more { display: inline-flex; align-items: center; min-height: 36px; margin-top: 4px; padding: 0; border: 0; border-radius: 3px; background: transparent; color: var(--color-muted); font-family: inherit; font-size: 13px; font-weight: 500; line-height: 1.6; text-align: left; cursor: pointer; transition: color 180ms ease-out; }
+.work-more { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-top: 12px; padding: 0; border: 0; border-radius: 3px; background: transparent; color: var(--color-muted); font-family: inherit; font-size: 13px; font-weight: 500; line-height: 1.6; text-align: left; cursor: pointer; transition: color 180ms ease-out; }
 .work-more:hover { color: var(--color-ink); }
 .work-more:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 4px; }
 .editorial-section:has(.work-list) > .scroll-reveal > .editorial-heading h2,
 .about-experience > .scroll-reveal > h2,
-.page-section:has(> .work-list) > .scroll-reveal > h2 { font-size: 16px; font-weight: 500; }
+.page-section:has(> .work-list) > .scroll-reveal > h2 { font-size: 18px; font-weight: 500; }
+/* The final row already contributes 24px of the 32px separation. */
+#experience-list + .editorial-more { margin-top: 8px; }
 @media (max-width: 600px) {
-  .work-heading { flex-direction: column; gap: 4px; }
+  .work-heading { flex-direction: column; gap: 8px; }
   .work-more { min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .work-details, .work-more { transition: none; }
 }
-

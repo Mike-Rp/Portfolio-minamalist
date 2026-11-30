@@ -18,15 +18,18 @@ function ExperienceRow({ item }: { item: ExperienceEntry }) {
 
   return <article className="work-entry">
     <header className="work-heading">
-      <h3>{item.role}<span className="work-organization"> <span aria-hidden="true">·</span> {item.organization}{item.employmentType ? ` (${item.employmentType})` : ''}</span></h3>
+      <div className="work-identity">
+        <h3>{item.role}</h3>
+        <p className="work-organization">{item.organization}{item.employmentType ? ` · ${item.employmentType}` : ''}</p>
+      </div>
       <span className="work-period">{period}</span>
     </header>
-    {item.responsibilities[0] && <ul className="work-bullets"><li>{item.responsibilities[0]}</li></ul>}
+    {item.responsibilities[0] && <p className="work-description">{item.responsibilities[0]}</p>}
     {hiddenCount > 0 && <>
       <div id={detailsId} className={`work-details${expanded ? ' is-expanded' : ''}`} aria-hidden={!expanded} inert={!expanded}>
         <div className="work-details-inner"><ul className="work-bullets">{item.responsibilities.slice(1).map(responsibility => <li key={responsibility}>{responsibility}</li>)}</ul></div>
       </div>
-      <button className="work-more" type="button" aria-expanded={expanded} aria-controls={detailsId} aria-label={expanded ? `Show fewer responsibilities for ${item.role}` : `Show ${hiddenCount} more ${hiddenCount === 1 ? 'responsibility' : 'responsibilities'} for ${item.role}`} onClick={() => setExpanded(value => !value)}>{expanded ? 'Show less' : `+ ${hiddenCount} more`}</button>
+      <button className="work-more" type="button" aria-expanded={expanded} aria-controls={detailsId} aria-label={expanded ? `Show fewer responsibilities for ${item.role}` : `Show ${hiddenCount} more ${hiddenCount === 1 ? 'responsibility' : 'responsibilities'} for ${item.role}`} onClick={() => setExpanded(value => !value)}>{expanded ? 'Show less' : <><span aria-hidden="true">+</span><span>{hiddenCount} more</span></>}</button>
     </>}
   </article>;
 }
