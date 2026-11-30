@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { experience, projects, stack } from '../homepageData';
 import ScrollReveal from './ScrollReveal';
+import { selectedProjectCount, softwarePreviewProjects, softwareProjects, creativeProjects } from '../projectData';
 
 type ContributionDay = { date: string; count: number; level: number };
 type ContributionData = { days: ContributionDay[]; total: number };
@@ -44,14 +45,16 @@ function ProjectsSection() {
   const shown = expanded ? projects : projects.slice(0, 3);
   return <section className="editorial-section" aria-labelledby="projects-title">
     <ScrollReveal>
-    <SectionHeading id="projects-title" count={projects.length}>Featured Projects</SectionHeading>
+    <SectionHeading id="projects-title" count={selectedProjectCount}>Featured Projects</SectionHeading>
+    <p className="showcase-description">Building Software: {softwarePreviewProjects.length} of {softwareProjects.length} projects · Creative Design &amp; UI/UX: {creativeProjects.length} projects</p>
     <div id="projects-list">
       {shown.map((project, index) => <div className={`project-row${!expanded && index === 2 ? ' is-preview' : ''}`} key={project.title}>
         <div className="project-thumb" aria-hidden="true" />
         <div className="project-copy"><h3>{project.title}</h3><p>{project.category}</p></div>
       </div>)}
     </div>
-    <button className="editorial-more" type="button" aria-expanded={expanded} aria-controls="projects-list" onClick={() => setExpanded(value => !value)}>{expanded ? 'Show less' : '+ 10 more'}</button>
+    <button className="editorial-more" type="button" aria-expanded={expanded} aria-controls="projects-list" onClick={() => setExpanded(value => !value)}>{expanded ? 'Show less' : `+ ${projects.length - 3} more`}</button>
+    <a className="showcase-project-action" href="/projects">View All Projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></a>
     </ScrollReveal>
   </section>;
 }

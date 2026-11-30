@@ -1,0 +1,48 @@
+.project-navigation { position: fixed; z-index: 9; color: var(--color-muted); font-family: inherit; }
+.project-navigation[hidden] { display: none; }
+.project-navigation.is-floating { top: 50%; transform: translateY(-50%); width: 145px; max-height: calc(100dvh - 80px); overflow-y: auto; scrollbar-width: thin; }
+.project-navigation-group + .project-navigation-group { margin-top: 16px; }
+.project-navigation-group > p { margin: 0 0 8px; padding: 0 6px; color: var(--caption); font-size: 10px; font-weight: 500; line-height: 1.5; letter-spacing: .035em; text-transform: uppercase; }
+.project-navigation-group ul { list-style: none; margin: 0; padding: 0; }
+.project-navigation-group a { display: flex; align-items: center; gap: 8px; min-height: 27px; padding: 4px 6px; border-radius: 6px; color: var(--color-muted); font-size: 12px; font-weight: 500; line-height: 1.4; text-decoration: none; transition: color 180ms ease-out, background-color 180ms ease-out; }
+.project-navigation-group a > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.project-navigation-group a > svg, .project-navigation-group a > img { flex: none; width: 16px; height: 16px; border-radius: 3px; object-fit: contain; }
+.project-navigation-group a:hover { color: var(--color-ink); background: var(--nav-current-bg); }
+.project-navigation-group a[aria-current] { color: var(--color-ink); background: var(--nav-current-bg); font-weight: 600; }
+.project-navigation-group a:focus-visible, .project-navigation-selector:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+.project-navigation.is-selector { bottom: max(16px, env(safe-area-inset-bottom)); width: 232px; transform: translate(-50%, calc(-1 * var(--project-selector-lift, 0px))); transition: transform 180ms ease-out; }
+.project-navigation-selector { display: flex; align-items: center; gap: 10px; width: 100%; height: 52px; padding: 0 12px; border: 1px solid var(--color-line); border-radius: 12px; background: var(--surface-bg); color: var(--color-ink); text-align: left; font: inherit; cursor: pointer; }
+.project-navigation-selector > svg { width: 18px; height: 18px; flex: none; }
+.project-navigation-selector > :first-child { width: 20px; height: 20px; flex: none; border-radius: 4px; object-fit: contain; }
+.project-selector-copy { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 2px; }
+.project-selector-copy > span { color: var(--caption); font-size: 10px; font-weight: 500; line-height: 1.25; }
+.project-selector-copy > strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 500; line-height: 1.35; }
+.project-navigation-selector:hover { background: var(--nav-current-bg); }
+.project-bottom-sheet { position: fixed; inset: auto 0 0; width: min(100%, 520px); max-width: 520px; max-height: 65dvh; margin: 0 auto; padding: 0; overflow: hidden; border: 1px solid var(--color-line); border-bottom: 0; border-radius: 20px 20px 0 0; background: var(--surface-bg); color: var(--color-ink); font: inherit; box-shadow: 0 -8px 32px #00000012; overscroll-behavior: contain; }
+.project-bottom-sheet[open] { display: flex; flex-direction: column; animation: project-sheet-in 280ms cubic-bezier(.22,1,.36,1) both; }
+.project-bottom-sheet::backdrop { background: #00000055; animation: project-backdrop-in 280ms ease-out both; touch-action: none; }
+.project-bottom-sheet[data-closing] { animation: project-sheet-out 280ms cubic-bezier(.22,1,.36,1) both; }
+.project-bottom-sheet[data-closing]::backdrop { animation: project-backdrop-out 280ms ease-out both; }
+.project-sheet-handle { flex: none; width: 32px; height: 3px; margin: 12px auto 4px; border-radius: 2px; background: var(--color-line); pointer-events: none; }
+.project-sheet-header { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 16px; padding: 0 16px 8px 20px; }
+.project-sheet-header h2 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.4; }
+.project-sheet-header button { display: grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--color-muted); cursor: pointer; }
+.project-sheet-header button svg { width: 20px; height: 20px; }
+.project-sheet-list { position: relative; min-height: 0; overflow-y: auto; padding: 0 16px calc(16px + env(safe-area-inset-bottom)); overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; }
+.project-sheet-group + .project-sheet-group { margin-top: 20px; }
+.project-sheet-group h3 { margin: 0 0 8px; padding: 0 10px; color: var(--caption); font-size: 11px; font-weight: 500; line-height: 1.5; letter-spacing: .04em; text-transform: uppercase; }
+.project-sheet-group ul { list-style: none; margin: 0; padding: 0; }
+.project-sheet-group li + li { margin-top: 2px; }
+.project-sheet-group button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 10px; border: 0; border-radius: 8px; background: transparent; color: var(--color-muted); text-align: left; font: inherit; font-size: 14px; font-weight: 500; line-height: 1.45; cursor: pointer; transition: color 180ms ease-out, background-color 180ms ease-out; }
+.project-sheet-group button > svg, .project-sheet-group button > img { flex: none; width: 20px; height: 20px; border-radius: 4px; object-fit: contain; }
+.project-sheet-group button > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.project-sheet-group button[aria-current], .project-sheet-group button:hover, .project-sheet-header button:hover { background: var(--nav-current-bg); color: var(--color-ink); }
+.project-sheet-group button:focus-visible, .project-sheet-header button:focus-visible { outline: 2px solid var(--color-ink); outline-offset: -2px; }
+@keyframes project-sheet-in { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes project-sheet-out { from { transform: translateY(0); } to { transform: translateY(100%); } }
+@keyframes project-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes project-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .project-navigation-group a, .project-sheet-group button, .project-navigation.is-selector { transition: none; }
+  .project-bottom-sheet[open], .project-bottom-sheet[data-closing], .project-bottom-sheet::backdrop { animation: none; }
+}

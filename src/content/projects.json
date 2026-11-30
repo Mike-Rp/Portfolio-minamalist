@@ -25,7 +25,11 @@
       "featured": true,
       "credits": "Originally developed by a thesis group of four members. Individual contribution boundaries are not specified in the source.",
       "source": "viewproj2web.html",
-      "sourceUrl": "https://ocaaprjct.ct.ws"
+      "sourceUrl": "https://ocaaprjct.ct.ws",
+      "plannedImagePath": "/projects/software/ocaa/cover.webp",
+      "logo": "/projects/software/ocaa/logo.png",
+      "coverImage": null,
+      "navigationLabel": "OCAA"
     },
     {
       "id": "graphic-task",
@@ -50,7 +54,10 @@
       "placeholder": false,
       "featured": true,
       "credits": null,
-      "source": "viewprojweb6.html"
+      "source": "viewprojweb6.html",
+      "logo": null,
+      "coverImage": null,
+      "navigationLabel": "Graphic Task"
     },
     {
       "id": "find-a-cafe",
@@ -75,7 +82,10 @@
       "placeholder": false,
       "featured": true,
       "credits": null,
-      "source": "viewprojweb4.html"
+      "source": "viewprojweb4.html",
+      "logo": null,
+      "coverImage": null,
+      "navigationLabel": "Find A Cafe"
     },
     {
       "id": "budget-tracker",
@@ -100,7 +110,10 @@
       "placeholder": false,
       "featured": true,
       "credits": null,
-      "source": "viewprojweb3.html"
+      "source": "viewprojweb3.html",
+      "logo": null,
+      "coverImage": null,
+      "navigationLabel": "Budget Tracker"
     },
     {
       "id": "casinodrop",
@@ -125,7 +138,11 @@
       "placeholder": false,
       "featured": true,
       "credits": null,
-      "source": "viewprojweb1.html"
+      "source": "viewprojweb1.html",
+      "plannedImagePath": "/projects/software/casinodrop/cover.webp",
+      "logo": "/projects/software/casinodrop/logo.png",
+      "coverImage": null,
+      "navigationLabel": "CasinoDrop"
     },
     {
       "id": "tech-service-ph",
@@ -150,7 +167,11 @@
       "placeholder": false,
       "featured": true,
       "credits": null,
-      "source": "viewprojweb5.html"
+      "source": "viewprojweb5.html",
+      "plannedImagePath": "/projects/software/tech-service-ph/cover.webp",
+      "logo": "/projects/software/tech-service-ph/logo.png",
+      "coverImage": null,
+      "navigationLabel": "Tech Service PH"
     },
     {
       "id": "alarm-task",
@@ -175,7 +196,10 @@
       "placeholder": false,
       "featured": false,
       "credits": null,
-      "source": "viewprojectsweb7.html"
+      "source": "viewprojectsweb7.html",
+      "logo": null,
+      "coverImage": null,
+      "navigationLabel": "Alarm Task"
     },
     {
       "id": "gwa-calculator",
@@ -200,7 +224,11 @@
       "placeholder": false,
       "featured": false,
       "credits": "Original developer: limtechlabs. Enhancements and adjustments: Mikhail Respicio.",
-      "source": "viewprojweb8.html"
+      "source": "viewprojweb8.html",
+      "plannedImagePath": "/projects/software/gwa-calculator/cover.webp",
+      "logo": "/projects/software/gwa-calculator/logo.png",
+      "coverImage": null,
+      "navigationLabel": "GWA Calculator"
     },
     {
       "id": "calculator-troll",
@@ -225,7 +253,10 @@
       "placeholder": false,
       "featured": false,
       "credits": null,
-      "source": "viewproj7.html"
+      "source": "viewproj7.html",
+      "logo": null,
+      "coverImage": null,
+      "navigationLabel": "Calculator Troll"
     },
     {
       "id": "karaoke-online",
@@ -250,14 +281,137 @@
       "placeholder": false,
       "featured": false,
       "credits": null,
-      "source": "viewprojweb9.html"
+      "source": "viewprojweb9.html",
+      "logo": null,
+      "coverImage": null,
+      "navigationLabel": "Karaoke Online with Queue"
+    },
+    {
+      "id": "360-logistics-ph",
+      "name": "360 Logistics PH",
+      "category": "Building Software",
+      "description": "",
+      "about": "",
+      "role": "",
+      "technologies": [],
+      "imagePath": null,
+      "imageFit": "contain",
+      "imagePosition": "center",
+      "gallery": [],
+      "projectUrl": null,
+      "repositoryUrl": null,
+      "detailPageUrl": null,
+      "placeholder": true,
+      "featured": false,
+      "credits": null,
+      "source": "Project title supplied by Mikhail; additional information pending.",
+      "plannedImagePath": "/projects/software/360-logistics-ph/cover.webp",
+      "logo": "/projects/software/360-logistics-ph/logo.png",
+      "coverImage": null,
+      "navigationLabel": "360 Logistics PH"
+    },
+    {
+      "id": "badminton-corner",
+      "name": "Badminton Corner",
+      "category": "Building Software",
+      "description": "",
+      "about": "",
+      "role": "",
+      "technologies": [],
+      "imagePath": null,
+      "imageFit": "contain",
+      "imagePosition": "center",
+      "gallery": [],
+      "projectUrl": null,
+      "repositoryUrl": null,
+      "detailPageUrl": null,
+      "placeholder": true,
+      "featured": false,
+      "credits": null,
+      "source": "Project title supplied by Mikhail; additional information pending.",
+      "plannedImagePath": "/projects/software/badminton-corner/cover.webp",
+      "logo": "/projects/software/badminton-corner/logo.png",
+      "coverImage": null,
+      "navigationLabel": "Badminton Corner"
+    },
+    {
+      "id": "incentrax",
+      "name": "Incentrax",
+      "category": "Building Software",
+      "description": "",
+      "about": "",
+      "role": "",
+      "technologies": [],
+      "imagePath": null,
+      "imageFit": "contain",
+      "imagePosition": "center",
+      "gallery": [],
+      "projectUrl": null,
+      "repositoryUrl": null,
+      "detailPageUrl": null,
+      "placeholder": true,
+      "featured": false,
+      "credits": null,
+      "source": "Project title supplied by Mikhail; additional information pending.",
+      "plannedImagePath": "/projects/software/incentrax/cover.webp",
+      "logo": "/projects/software/incentrax/logo.png",
+      "coverImage": null,
+      "navigationLabel": "Incentrax"
+    },
+    {
+      "id": "digital-modern-pos",
+      "name": "Digital Modern POS for Printing Shop",
+      "category": "Building Software",
+      "description": "",
+      "about": "",
+      "role": "",
+      "technologies": [],
+      "imagePath": null,
+      "imageFit": "contain",
+      "imagePosition": "center",
+      "gallery": [],
+      "projectUrl": null,
+      "repositoryUrl": null,
+      "detailPageUrl": null,
+      "placeholder": true,
+      "featured": false,
+      "credits": null,
+      "source": "Project title supplied by Mikhail; additional information pending.",
+      "plannedImagePath": "/projects/software/digital-modern-pos/cover.webp",
+      "logo": "/projects/software/digital-modern-pos/logo.png",
+      "coverImage": null,
+      "navigationLabel": "Printing Shop POS"
+    },
+    {
+      "id": "swimming-ni-mik",
+      "name": "Swimming ni Mik (TomsWorld Mock Game)",
+      "category": "Building Software",
+      "description": "",
+      "about": "",
+      "role": "",
+      "technologies": [],
+      "imagePath": null,
+      "imageFit": "contain",
+      "imagePosition": "center",
+      "gallery": [],
+      "projectUrl": null,
+      "repositoryUrl": null,
+      "detailPageUrl": null,
+      "placeholder": true,
+      "featured": false,
+      "credits": null,
+      "source": "Project title supplied by Mikhail; additional information pending.",
+      "plannedImagePath": "/projects/software/swimming-ni-mik/cover.webp",
+      "logo": "/projects/software/swimming-ni-mik/logo.png",
+      "coverImage": null,
+      "navigationLabel": "Swimming ni Mik"
     }
   ],
   "creative": [
     {
       "id": "computer-society",
       "name": "Computer Society",
-      "category": "Social Media Designs",
+      "category": "Graphic Design",
       "description": "Graphic design work for Computer Society, including social media designs, sports banners, and organization shirts.",
       "about": "Graphic design work for Computer Society, including social media designs, sports banners, and organization shirts.",
       "role": "Designer",
@@ -292,11 +446,15 @@
       "repositoryUrl": null,
       "placeholder": false,
       "featured": true,
-      "source": "viewproj1.html"
+      "source": "viewproj1.html",
+      "plannedImagePath": "/projects/creative/computer-society/cover.webp",
+      "logo": null,
+      "coverImage": null,
+      "navigationLabel": "Computer Society"
     },
     {
       "id": "icea",
-      "name": "ICEA Ecommerce App",
+      "name": "ICEA",
       "category": "UI Design",
       "description": "A user interface design showcase for an ecommerce application.",
       "about": "A user interface design showcase for an ecommerce application.",
@@ -324,11 +482,15 @@
       "repositoryUrl": null,
       "placeholder": false,
       "featured": true,
-      "source": "viewproj2.html"
+      "source": "viewproj2.html",
+      "plannedImagePath": "/projects/creative/icea/cover.webp",
+      "logo": null,
+      "coverImage": null,
+      "navigationLabel": "ICEA"
     },
     {
       "id": "bloom-haven",
-      "name": "Bloom Haven Ecommerce App",
+      "name": "Bloom Haven",
       "category": "UI Design",
       "description": "A user interface design showcase for an ecommerce application.",
       "about": "A user interface design showcase for an ecommerce application.",
@@ -351,7 +513,83 @@
       "repositoryUrl": null,
       "placeholder": false,
       "featured": true,
-      "source": "viewproj3.html"
+      "source": "viewproj3.html",
+      "plannedImagePath": "/projects/creative/bloom-haven/cover.webp",
+      "logo": null,
+      "coverImage": null,
+      "navigationLabel": "Bloom Haven"
+    },
+    {
+      "id": "badminton-court-finder",
+      "name": "Badminton Court Finder",
+      "category": "UI Design",
+      "description": "",
+      "about": "",
+      "role": "",
+      "technologies": [],
+      "imagePath": null,
+      "imageFit": "contain",
+      "imagePosition": "center",
+      "gallery": [],
+      "projectUrl": null,
+      "repositoryUrl": null,
+      "detailPageUrl": null,
+      "placeholder": true,
+      "featured": false,
+      "credits": null,
+      "source": "Project title supplied by Mikhail; additional information pending.",
+      "plannedImagePath": "/projects/creative/badminton-court-finder/cover.webp",
+      "logo": null,
+      "coverImage": null,
+      "navigationLabel": "Badminton Court Finder"
+    },
+    {
+      "id": "xapadin",
+      "name": "Xapadin",
+      "category": "UI Design",
+      "description": "",
+      "about": "",
+      "role": "",
+      "technologies": [],
+      "imagePath": null,
+      "imageFit": "contain",
+      "imagePosition": "center",
+      "gallery": [],
+      "projectUrl": null,
+      "repositoryUrl": null,
+      "detailPageUrl": null,
+      "placeholder": true,
+      "featured": false,
+      "credits": null,
+      "source": "Project title supplied by Mikhail; additional information pending.",
+      "plannedImagePath": "/projects/creative/xapadin/cover.webp",
+      "logo": null,
+      "coverImage": null,
+      "navigationLabel": "Xapadin"
+    },
+    {
+      "id": "impostor-game",
+      "name": "Impostor Game",
+      "category": "UI Design",
+      "description": "",
+      "about": "",
+      "role": "",
+      "technologies": [],
+      "imagePath": null,
+      "imageFit": "contain",
+      "imagePosition": "center",
+      "gallery": [],
+      "projectUrl": null,
+      "repositoryUrl": null,
+      "detailPageUrl": null,
+      "placeholder": true,
+      "featured": false,
+      "credits": null,
+      "source": "Project title supplied by Mikhail; additional information pending.",
+      "plannedImagePath": "/projects/creative/impostor-game/cover.webp",
+      "logo": null,
+      "coverImage": null,
+      "navigationLabel": "Impostor Game"
     }
   ],
   "reservedCreativeProject": {
@@ -360,5 +598,24 @@
     "description": null,
     "imagePath": null,
     "published": false
-  }
+  },
+  "softwareShowcaseIds": [
+    "360-logistics-ph",
+    "ocaa",
+    "badminton-corner",
+    "incentrax",
+    "digital-modern-pos",
+    "gwa-calculator",
+    "casinodrop",
+    "tech-service-ph",
+    "swimming-ni-mik"
+  ],
+  "creativeShowcaseIds": [
+    "computer-society",
+    "icea",
+    "bloom-haven",
+    "badminton-court-finder",
+    "xapadin",
+    "impostor-game"
+  ]
 }

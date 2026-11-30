@@ -1,6 +1,19 @@
 import content from './content/projects.json';
-export type PortfolioProject = { id: string; name: string; category: string; description: string; about: string; role: string; technologies: string[]; imagePath: string | null; imageFit: string; imagePosition: string; gallery: string[]; projectUrl: string | null; repositoryUrl: string | null; detailPageUrl?: string | null; placeholder: boolean; featured: boolean; credits?: string | null; source: string };
-export const softwareProjects: PortfolioProject[] = content.software;
-export const creativeProjects: PortfolioProject[] = content.creative;
+export type PortfolioProject = { id: string; name: string; navigationLabel: string; logo: string | null; coverImage: string | null; category: string; description: string; about: string; role: string; technologies: string[]; imagePath: string | null; plannedImagePath?: string; imageFit: string; imagePosition: string; gallery: string[]; projectUrl: string | null; repositoryUrl: string | null; detailPageUrl?: string | null; placeholder: boolean; featured: boolean; credits?: string | null; source: string };
+// Keep historical records independently of the explicitly ordered public showcases.
+export const allSoftwareProjects: PortfolioProject[] = content.software;
+export const allCreativeProjects: PortfolioProject[] = content.creative;
+function selectProjects(records: PortfolioProject[], ids: string[]) {
+  return ids.map(id => {
+    const project = records.find(record => record.id === id);
+    if (!project) throw new Error(`Missing project record: ${id}`);
+    return project;
+  });
+}
+export const softwareProjects = selectProjects(allSoftwareProjects, content.softwareShowcaseIds);
+export const creativeProjects = selectProjects(allCreativeProjects, content.creativeShowcaseIds);
+export const softwarePreviewProjects = softwareProjects.slice(0, 6);
+export const creativePreviewProjects = creativeProjects.slice(0, 6);
+export const selectedProjectCount = softwareProjects.length + creativeProjects.length;
 export const featuredSoftwareProjects = softwareProjects.filter(project => project.featured);
 export const reservedCreativeProject = content.reservedCreativeProject;

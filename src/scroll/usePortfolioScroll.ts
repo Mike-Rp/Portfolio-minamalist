@@ -7,6 +7,16 @@ import 'lenis/dist/lenis.css';
 let smoother: Lenis | null = null;
 let locked = false;
 
+// Public navigation uses the existing document scroller, including its easing.
+export function scrollPortfolioTo(top: number) {
+  if (locked) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (smoother) {
+    smoother.resize();
+    smoother.scrollTo(top, { immediate: reduced });
+  } else window.scrollTo({ top, behavior: reduced ? 'instant' : 'smooth' });
+}
+
 export function lockPageScroll() {
   const root = document.documentElement;
   const previous = root.style.overflow;
