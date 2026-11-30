@@ -214,7 +214,7 @@ function Statistic({ value, suffix, label, href, pending = false, navigate, redu
         <span>{suffix}</span>
       </div>
       <p className="statistic-label">{label}</p>
-      <span className="statistic-arrow" aria-hidden="true">↗</span>
+      <svg className="statistic-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>
     </>;
   return href
     ? <a className="statistic is-interactive" href={href} onClick={event => { if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey) return; event.preventDefault(); navigate(href); }}>{content}</a>
