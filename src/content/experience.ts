@@ -34,16 +34,6 @@ export const experience: ExperienceEntry[] = [
     ]
   },
   {
-    "id": "sports-design",
-    "role": "Sports Graphic Designer",
-    "organization": "Freelance",
-    "startYear": 2025,
-    "endYear": 2025,
-    "responsibilities": [
-      "Designed match-day graphics, player highlights, and social media content while collaborating with clients on team identity."
-    ]
-  },
-  {
     "id": "casinodrop",
     "role": "Graphic Designer, Motion Designer & Web Developer",
     "organization": "CasinoDrop",
