@@ -1,11 +1,4 @@
-export const experience = [
-  { role: 'Sports Graphic Designer', organization: 'Freelance', year: '2025' },
-  { role: 'Frontend Developer Mini Application', organization: 'Indonesian Client', year: '2025' },
-  { role: 'Graphic Designer & Social Media Manager', organization: 'Computer Society', year: '2025' },
-  { role: 'Graphic Designer & Motion Designer', organization: 'CasinoDrop', year: '2024' },
-  { role: 'Stream Brand Designer', organization: 'Freelance', year: '2022' },
-  { role: 'Graphic Designer & Vlog Editor', organization: 'Freelance', year: '2021' },
-];
+export { experience } from './content/experience';
 
 export const projects = [
   { title: 'Computer Society', category: 'Social Media Designs' },

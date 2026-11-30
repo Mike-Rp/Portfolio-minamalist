@@ -1,5 +1,5 @@
 import certifications from '../content/certifications.json';
-import { experienceDetails } from '../content/experienceDetails';
+import ExperienceRows from './ExperienceRows';
 import { experience, stack } from '../homepageData';
 import PhotoStack, { type StackPhoto } from './PhotoStack';
 import ProjectsShowcase from './ProjectsShowcase';
@@ -26,9 +26,6 @@ function PageFrame({ title, children, navigate, className }: { title: string; ch
   </div>;
 }
 
-function ExperienceRows({ limit }: { limit?: number }) {
-  return <ScrollReveal stagger={0.06}>{experience.slice(0, limit).map(item => <div className="experience-row" key={`${item.role}-${item.year}`}><div><h3>{item.role}</h3><p>{item.organization}</p>{experienceDetails[item.role]?.map(detail => <p key={detail}>{detail}</p>)}</div><time>{item.year}</time></div>)}</ScrollReveal>;
-}
 
 function Education() {
   return <section className="page-section" aria-labelledby="education-page-title"><ScrollReveal><h2 id="education-page-title">Education</h2><div className="experience-row"><div><h3>BS Information Technology</h3><p>STI College</p></div><time>2023</time></div></ScrollReveal></section>;

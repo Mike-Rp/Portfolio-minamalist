@@ -1,3 +1,4 @@
+import ExperienceRows from './ExperienceRows';
 import { useEffect, useState } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { experience, projects, stack } from '../homepageData';
@@ -22,11 +23,9 @@ function ExperienceSection() {
     <ScrollReveal>
     <SectionHeading id="experience-title" count={experience.length}>Experience</SectionHeading>
     <div id="experience-list">
-      {experience.slice(0, expanded ? experience.length : 3).map(item => <div className="experience-row" key={`${item.role}-${item.year}`}>
-        <div><h3>{item.role}</h3><p>{item.organization}</p></div><time>{item.year}</time>
-      </div>)}
+      <ExperienceRows limit={expanded ? experience.length : 3} />
     </div>
-    <button className="editorial-more" type="button" aria-expanded={expanded} aria-controls="experience-list" onClick={() => setExpanded(value => !value)}>{expanded ? 'Show less' : '+ 3 more'}</button>
+    <button className="editorial-more" type="button" aria-expanded={expanded} aria-controls="experience-list" onClick={() => setExpanded(value => !value)}>{expanded ? 'Show less' : `+ ${experience.length - 3} more`}</button>
     <div className="education-block">
       <h3 className="editorial-subheading">Education</h3>
       <div className="experience-row"><div><h4>BS Information Technology</h4><p>STI College</p></div><time>2023</time></div>
