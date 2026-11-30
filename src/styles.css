@@ -347,7 +347,7 @@ h1 { margin: 0; font-size: var(--type-hero); line-height: 1.15; letter-spacing: 
   .about-experience { margin-top: 64px; }
   .portfolio-page { padding-top: 8px; }
   .portfolio-page-header h1 { font-size: 28px; }
-  .about-copy > .scroll-reveal > p { font-size: 16px; }
+  .about-copy > .scroll-reveal > p { font-size: 17px; }
   .mobile-sidebar-bar { padding-inline: 20px; }
   .main-content { padding: 96px 24px 48px; }
   .hero { padding-top: 62px; }
@@ -397,3 +397,5 @@ h1 { margin: 0; font-size: var(--type-hero); line-height: 1.15; letter-spacing: 
   .action-resume .specular-button__light { display: none; }
   .resume-desktop .action-resume, .resume-desktop .resume-label { transition: none; }
 }
+
+.about-copy strong { font-weight: 600; }

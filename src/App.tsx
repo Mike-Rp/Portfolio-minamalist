@@ -1,3 +1,4 @@
+import PortfolioFooter from './components/PortfolioFooter';
 import { lockPageScroll, usePortfolioScroll } from './scroll/usePortfolioScroll';
 import { useEffect, useRef, useState } from 'react';
 import HalftoneReveal from './components/reactbits/HalftoneReveal';
@@ -254,6 +255,7 @@ export default function App() {
     <div className={`site-shell${sidebarCollapsed ? ' sidebar-is-collapsed' : ''}`}>
       <Sidebar onContact={() => navigate('/contact')} collapsed={sidebarCollapsed} onToggleCollapse={() => setSidebarCollapsed(value => !value)} pathname={pathname} navigate={navigate} />
       <main id={pathname === '/' ? 'home' : undefined} className="main-content">
+        <div className="main-page-body">
         {pathname === '/' ? <>
         <section className="hero" aria-labelledby="hero-title">
           <div className="profile-introduction">
@@ -294,6 +296,8 @@ export default function App() {
         </section>
         <HomepageSections />
         </> : <PortfolioPages pathname={pathname} navigate={navigate} />}
+        </div>
+        <PortfolioFooter />
       </main>
     </div>
     </ClickSpark>
