@@ -1,6 +1,7 @@
+import ExperienceTimeline from './ExperienceTimeline';
 import certifications from '../content/certifications.json';
 import ExperienceRows from './ExperienceRows';
-import { experience, stack } from '../homepageData';
+import { stack } from '../homepageData';
 import PhotoStack, { type StackPhoto } from './PhotoStack';
 import ProjectsShowcase from './ProjectsShowcase';
 import ScrollReveal from './ScrollReveal';
@@ -70,8 +71,8 @@ export default function PortfolioPages({ pathname, navigate }: Props) {
     <ProjectsShowcase />
   </PageFrame>;
 
-  if (pathname === '/experience') return <PageFrame title="Experience" navigate={navigate}>
-    <section className="page-section" aria-labelledby="experience-page-title"><ScrollReveal><h2 id="experience-page-title">Experience <span>{String(experience.length).padStart(2, '0')}</span></h2></ScrollReveal><ExperienceRows /></section>
+  if (pathname === '/experience') return <PageFrame title="Experience" navigate={navigate} className="experience-timeline-page">
+    <ExperienceTimeline />
     <Education />
   </PageFrame>;
 

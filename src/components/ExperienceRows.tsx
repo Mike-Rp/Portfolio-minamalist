@@ -34,7 +34,7 @@ function ExperienceRow({ item }: { item: ExperienceEntry }) {
   </article>;
 }
 
-export default function ExperienceRows({ limit }: { limit?: number }) {
+export default function ExperiencePreview({ limit }: { limit?: number }) {
   return <ScrollReveal className="work-list" stagger={0.06}>{experience.slice(0, limit).map(item => <ExperienceRow key={item.id} item={item} />)}</ScrollReveal>;
 }
 

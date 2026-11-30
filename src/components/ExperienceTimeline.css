@@ -1,0 +1,22 @@
+/* Dedicated /experience presentation only. */
+.experience-timeline-page .portfolio-page-header h1 { font-size: 36px; font-weight: 600; }
+.experience-timeline-section { --timeline-icon-size: 44px; --timeline-gap: 20px; --timeline-spacing: 36px; }
+.experience-timeline-intro { margin: 0 0 36px; color: var(--color-muted); font-size: 16px; font-weight: 500; line-height: 1.65; }
+.experience-timeline { list-style: none; padding: 0; margin: 0; }
+.experience-timeline-entry { position: relative; padding: 0 0 var(--timeline-spacing); }
+.experience-timeline-entry:last-child { padding-bottom: 0; }
+.experience-timeline-entry:not(:last-child)::before { content: ''; position: absolute; top: calc(var(--timeline-icon-size) / 2); bottom: calc(var(--timeline-icon-size) / -2); left: calc(var(--timeline-icon-size) / 2); width: 1px; background: var(--color-line); }
+.experience-timeline-reveal { position: relative; display: grid; grid-template-columns: var(--timeline-icon-size) minmax(0, 1fr); gap: var(--timeline-gap); align-items: start; }
+.experience-timeline-icon { position: relative; display: flex; align-items: center; justify-content: center; width: var(--timeline-icon-size); height: var(--timeline-icon-size); border: 1px solid var(--color-line); border-radius: 12px; background: var(--surface-bg); color: var(--color-ink); }
+.experience-timeline-icon svg { width: 20px; height: 20px; }
+.experience-timeline-period { margin: 0 0 8px; color: var(--color-muted); font-size: 12px; font-weight: 600; text-transform: uppercase; line-height: 1.5; letter-spacing: .04em; }
+.experience-timeline-copy h2 { margin: 0; color: var(--color-ink); font-size: 20px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.experience-timeline-organization { margin: 4px 0 0; color: var(--color-muted); font-size: 15px; font-weight: 500; line-height: 1.5; }
+.experience-timeline-copy ul { list-style: disc outside; margin: 12px 0 0; padding-left: 19px; color: var(--color-muted); font-size: 16px; font-weight: 500; line-height: 1.65; }
+.experience-timeline-copy ul li + li { margin-top: 8px; }
+@media (max-width: 600px) {
+  .experience-timeline-page .portfolio-page-header h1 { font-size: 28px; }
+  .experience-timeline-section { --timeline-icon-size: 38px; --timeline-gap: 12px; --timeline-spacing: 30px; }
+  .experience-timeline-copy h2 { font-size: 18px; }
+  .experience-timeline-copy ul { font-size: 15px; }
+}

@@ -1,5 +1,5 @@
 import ContributionCalendar from './ContributionCalendar';
-import ExperienceRows from './ExperienceRows';
+import ExperiencePreview from './ExperienceRows';
 import { useEffect, useState } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { experience, projects, stack } from '../homepageData';
@@ -24,7 +24,7 @@ function ExperienceSection() {
     <ScrollReveal>
     <SectionHeading id="experience-title" count={experience.length}>Experience</SectionHeading>
     <div id="experience-list">
-      <ExperienceRows limit={expanded ? experience.length : 3} />
+      <ExperiencePreview limit={expanded ? experience.length : 3} />
     </div>
     <button className="editorial-more" type="button" aria-expanded={expanded} aria-controls="experience-list" onClick={() => setExpanded(value => !value)}>{expanded ? 'Show less' : `+ ${experience.length - 3} more`}</button>
     <div className="education-block">
