@@ -1,0 +1,82 @@
+[
+  {
+    "id": "html5",
+    "source": "html5/html5-original.svg"
+  },
+  {
+    "id": "css3",
+    "source": "css3/css3-original.svg"
+  },
+  {
+    "id": "javascript",
+    "source": "javascript/javascript-original.svg"
+  },
+  {
+    "id": "react",
+    "source": "react/react-original.svg"
+  },
+  {
+    "id": "nextjs",
+    "source": "nextjs/nextjs-original.svg"
+  },
+  {
+    "id": "tailwindcss",
+    "source": "tailwindcss/tailwindcss-original.svg"
+  },
+  {
+    "id": "java",
+    "source": "java/java-original.svg"
+  },
+  {
+    "id": "php",
+    "source": "php/php-original.svg"
+  },
+  {
+    "id": "laravel",
+    "source": "laravel/laravel-original.svg"
+  },
+  {
+    "id": "mysql",
+    "source": "mysql/mysql-original.svg"
+  },
+  {
+    "id": "mongodb",
+    "source": "mongodb/mongodb-original.svg"
+  },
+  {
+    "id": "photoshop",
+    "source": "photoshop/photoshop-original.svg"
+  },
+  {
+    "id": "illustrator",
+    "source": "illustrator/illustrator-original.svg"
+  },
+  {
+    "id": "premierepro",
+    "source": "premierepro/premierepro-original.svg"
+  },
+  {
+    "id": "aftereffects",
+    "source": "aftereffects/aftereffects-original.svg"
+  },
+  {
+    "id": "canva",
+    "source": "canva/canva-original.svg"
+  },
+  {
+    "id": "git",
+    "source": "git/git-original.svg"
+  },
+  {
+    "id": "github",
+    "source": "github/github-original.svg"
+  },
+  {
+    "id": "vscode",
+    "source": "vscode/vscode-original.svg"
+  },
+  {
+    "id": "slack",
+    "source": "slack/slack-original.svg"
+  }
+]

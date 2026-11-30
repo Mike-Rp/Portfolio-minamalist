@@ -1,0 +1,19 @@
+/* Dedicated /stack presentation; homepage .stack-row styles are untouched. */
+.stack-skills-page .portfolio-page-header { margin-bottom: 20px; }
+.stack-skills-page .portfolio-page-header h1 { font-size: 36px; font-weight: 600; }
+.stack-skills-intro { margin: 0 0 36px; color: var(--color-muted); font-size: 17px; font-weight: 500; line-height: 1.65; }
+.stack-skills-category + .stack-skills-category { margin-top: 40px; }
+.stack-skills-category h2 { margin: 0 0 16px; color: var(--color-muted); font-size: 12px; font-weight: 500; line-height: 1.5; letter-spacing: .05em; text-transform: uppercase; }
+.stack-skills-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.stack-skills-tag { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-height: 36px; padding: 7px 12px; border: 1px solid var(--color-line); border-radius: 8px; background: transparent; color: var(--color-muted); font-size: 14px; font-weight: 500; line-height: 1.4; transition: color 200ms ease-out, border-color 200ms ease-out, background-color 200ms ease-out; }
+.stack-skills-tag span { min-width: 0; overflow-wrap: anywhere; }
+.stack-skills-tag img { flex: none; display: block; width: 18px; height: 18px; object-fit: contain; filter: grayscale(1); transition: filter 200ms ease-out; }
+:root[data-theme='dark'] .stack-skills-tag img { filter: grayscale(1) brightness(1.6); }
+:root[data-theme='dark'] .stack-skills-tag img.is-ink { filter: grayscale(1) invert(1); }
+@media (hover: hover) and (pointer: fine) {
+  .stack-skills-tag:hover { color: var(--color-ink); border-color: var(--color-muted); background: var(--nav-current-bg); }
+  .stack-skills-tag:hover img { filter: none; }
+  :root[data-theme='dark'] .stack-skills-tag:hover img.is-ink { filter: invert(1); }
+}
+@media (max-width: 600px) { .stack-skills-page .portfolio-page-header h1 { font-size: 28px; } }
+@media (prefers-reduced-motion: reduce) { .stack-skills-tag, .stack-skills-tag img { transition: none; } }

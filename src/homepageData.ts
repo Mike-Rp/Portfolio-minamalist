@@ -15,10 +15,4 @@ export const projects = [
   { title: 'GWA CALCULATOR', category: 'Developer' },
 ];
 
-export const stack = [
-  { category: 'Design Software', skills: ['Adobe Photoshop', 'Adobe Illustrator', 'Figma', 'Adobe Premiere Pro', 'Capcut', 'Adobe After Effects', 'Canva'] },
-  { category: 'Specializations', skills: ['Web Designer', 'Sports Poster', 'Social Media Design', 'Print Design', 'UI Designer', 'Front End Developer', 'Web Developer'] },
-  { category: 'Frontend', skills: ['CSS3', 'HTML5', 'Tailwind CSS', 'JavaScript', 'React', 'Next.js', 'Styled Components'] },
-  { category: 'Backend', skills: ['Java', 'PHP', 'Laravel', 'MySQL', 'MongoDB'] },
-  { category: 'Developer Tools', skills: ['Git', 'Github', 'VS Code', 'Slack', 'Discord', 'Teams', 'Typex', 'VS Code 2021'] },
-];
+export { stack } from './content/skills';

@@ -1,7 +1,7 @@
+import StackSkillsPage from './StackSkillsPage';
 import ExperienceTimeline from './ExperienceTimeline';
 import certifications from '../content/certifications.json';
 import ExperienceRows from './ExperienceRows';
-import { stack } from '../homepageData';
 import PhotoStack, { type StackPhoto } from './PhotoStack';
 import ProjectsShowcase from './ProjectsShowcase';
 import ScrollReveal from './ScrollReveal';
@@ -78,13 +78,7 @@ export default function PortfolioPages({ pathname, navigate }: Props) {
     <Education />
   </PageFrame>;
 
-  if (pathname === '/stack') return <PageFrame title="Stack" navigate={navigate}>
-    <section className="page-section" aria-labelledby="stack-page-title"><ScrollReveal><h2 id="stack-page-title">Stack and Skills</h2></ScrollReveal>
-      <ScrollReveal stagger={0.06}>
-      {stack.map(group => <div className="stack-row" key={group.category}><h3>{group.category}</h3><p>{group.skills.join(', ')}</p></div>)}
-      </ScrollReveal>
-    </section>
-  </PageFrame>;
+  if (pathname === '/stack') return <PageFrame title="Stack & Skills" navigate={navigate} className="stack-skills-page"><StackSkillsPage /></PageFrame>;
 
   if (pathname === '/certifications') return <PageFrame title="Certifications" navigate={navigate}>
     <section className="page-section" aria-labelledby="certifications-page-title"><ScrollReveal><h2 id="certifications-page-title">Certifications</h2>{certifications.map(certificate => <div className="experience-row" key={certificate.name}><div><h3>{certificate.name}</h3><p>{certificate.issuer}{certificate.date ? ` · ${certificate.date}` : ''}</p>{certificate.url ? <a href={certificate.url} target="_blank" rel="noopener noreferrer">View credential ↗</a> : <p>Credential verification currently unavailable.</p>}</div></div>)}</ScrollReveal></section>
