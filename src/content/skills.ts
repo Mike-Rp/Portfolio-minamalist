@@ -19,10 +19,10 @@ const icons: Record<string, string> = {
  'Adobe Photoshop':'photoshop','Adobe Illustrator':'illustrator','Adobe Premiere Pro':'premierepro','Adobe After Effects':'aftereffects','Canva':'canva',
  'Git':'git','GitHub':'github','Visual Studio Code':'vscode','Slack':'slack',
 };
-const local: Record<string,string> = { 'Figma':'figma','ChatGPT':'chatgpt','OpenAI Codex':'codex','Claude':'claude','Gemini':'gemini' };
+const local: Record<string,string> = { 'Figma':'figma.svg','ChatGPT':'chatgpt.svg','OpenAI Codex':'codex.svg','Claude':'claude.svg','Claude Code':'claude-code.png','Gemini':'gemini.svg' };
 function merge(names: string[]): Skill[] {
  const seen = new Set<string>();
- return names.map(name => aliases[name] || name).filter(name => { const key = name.toLowerCase(); if (seen.has(key)) return false; seen.add(key); return true; }).map(name => ({ name, icon: local[name] ? '/icons/' + local[name] + '.svg' : icons[name] ? '/icons/stack/' + icons[name] + '.svg' : undefined, ink: ['Next.js', 'GitHub', 'OpenAI Codex', 'ChatGPT', 'Claude', 'Gemini'].includes(name) }));
+ return names.map(name => aliases[name] || name).filter(name => { const key = name.toLowerCase(); if (seen.has(key)) return false; seen.add(key); return true; }).map(name => ({ name, icon: local[name] ? '/icons/' + local[name] : icons[name] ? '/icons/stack/' + icons[name] + '.svg' : undefined, ink: ['Next.js', 'GitHub', 'OpenAI Codex', 'ChatGPT', 'Claude', 'Gemini'].includes(name) }));
 }
 // Evidence: historical viewallskills.html, resume.html, index.html and project
 // detail pages; current homepage AI logos, About biography, and experience data.
@@ -30,7 +30,7 @@ export const skillGroups = [
  { category: 'Frontend Development', skills: merge(stack[2].skills) },
  { category: 'Backend & Databases', skills: merge([...stack[3].skills, 'SQL']) },
  { category: 'Design & Creative Tools', skills: merge(stack[0].skills) },
- { category: 'AI & Development Assistants', skills: merge(['ChatGPT','OpenAI Codex','Claude','Gemini']) },
+ { category: 'AI & Development Assistants', skills: merge(['ChatGPT','OpenAI Codex','Claude','Claude Code','Gemini']) },
  { category: 'Developer Tools & Collaboration', skills: merge(stack[4].skills.filter(name => !['Typex','VS Code 2021'].includes(name))) },
  { category: 'Creative & Technical Specializations', skills: merge([...stack[1].skills,'UI/UX Design','Graphic Design','Motion Design','Video Editing','Stream Branding','Wireframing','Prototyping','Full Stack Development','Public Speaking']) },
 ];
