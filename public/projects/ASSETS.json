@@ -137,24 +137,6 @@
       "thumbnailAvailable": true
     },
     {
-      "id": "badminton-court-finder",
-      "folder": "/projects/creative/badminton-court-finder",
-      "cover": "/projects/creative/badminton-court-finder/cover.webp",
-      "logo": "/projects/creative/badminton-court-finder/logo.png",
-      "existingImage": null,
-      "coverAvailable": false,
-      "logoAvailable": false
-    },
-    {
-      "id": "xapadin",
-      "folder": "/projects/creative/xapadin",
-      "cover": "/projects/creative/xapadin/cover.webp",
-      "logo": "/projects/creative/xapadin/logo.png",
-      "existingImage": null,
-      "coverAvailable": false,
-      "logoAvailable": false
-    },
-    {
       "id": "impostor-game",
       "folder": "/projects/creative/impostor-game",
       "cover": "/projects/creative/impostor-game/cover.png",
