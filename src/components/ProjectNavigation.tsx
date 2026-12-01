@@ -151,7 +151,7 @@ export default function ProjectNavigation({ showcaseRef, bindings }: {
         // timeline target, so prevent a second scroll to the pinned element itself.
         event.stopPropagation();
         navigate(project.id);
-      }} title={project.navigationLabel}>
+      }} aria-label={project.navigationLabel}>
         {active === project.id && <motion.div className="project-navigation-active" layoutId="active-project" aria-hidden="true" initial={false} transition={{ layout: { duration: reducedMotion ? 0 : .16, ease: [.2, .8, .2, 1] } }} />}
         <ProjectLogo key={project.logo || project.id} project={project} /><span>{project.navigationLabel}</span>
       </a></li>)}</ul>
