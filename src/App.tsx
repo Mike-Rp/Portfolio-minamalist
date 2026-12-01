@@ -278,11 +278,6 @@ export default function App() {
           <div className="profile-introduction">
             <MobileHomeControls />
             <ProfilePhoto reduced={reduced} />
-            {resumeUrl && <div className="resume-mobile">
-              <PortfolioActionButton variant="resume" reducedMotion={reduced} onClick={openResume} aria-label="View Resume">
-                <DocumentIcon /><span>View Resume</span>
-              </PortfolioActionButton>
-            </div>}
             <div className="intro-copy">
               <div className="name-row">
                 <h1 id="hero-title" tabIndex={-1}>Mikhail Respicio</h1>
@@ -293,6 +288,11 @@ export default function App() {
                 </div>}
               </div>
               <p className="roles">Software Developer <span aria-hidden="true">·</span> UI/UX Designer<br />Graphic Designer</p>
+              {resumeUrl && <div className="resume-mobile">
+                <PortfolioActionButton variant="resume" reducedMotion={reduced} onClick={openResume} aria-label="View Resume">
+                  <DocumentIcon /><span>View Resume</span>
+                </PortfolioActionButton>
+              </div>}
               <div className="biography">
                 <p>I'm a developer who enjoys turning ideas into <strong>useful, well-designed digital experiences</strong> that make everyday tasks easier.</p>
                 <p>I enjoy exploring new technologies, designing in <span className="biography-tool"><strong>Figma</strong><span role="img" aria-label="Figma logo" className="biography-figma"><img src="/icons/figma.svg" alt="" width="16" height="16" /></span></span>, and using <strong><span className="biography-ai-tool">AI <span className="biography-ai-icons" role="img" aria-label="Codex, ChatGPT, Claude, and Gemini logos"><img src="/icons/codex.svg" alt="" width="16" height="16" /><img src="/icons/chatgpt.svg" alt="" width="16" height="16" /><img src="/icons/claude.svg" alt="" width="16" height="16" /><img src="/icons/gemini.svg" alt="" width="16" height="16" /></span></span> to improve my development workflow</strong>. I like experimenting, solving problems, and finding better ways to bring ideas to life.</p>

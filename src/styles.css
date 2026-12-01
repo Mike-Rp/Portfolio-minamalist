@@ -372,9 +372,9 @@ h1 { margin: 0; font-size: var(--type-hero); line-height: 1.15; letter-spacing: 
   .profile-introduction { display: block; }
   .profile-photo { width: min(100%, 390px); margin: 0 auto; }
   .resume-desktop { display: none; }
-  .resume-mobile { display: flex; justify-content: center; margin-top: 16px; }
-  .resume-mobile .action-resume { width: 170px; height: 44px; min-height: 44px; padding: 0 14px; }
-  .resume-mobile .action-resume { border-radius: 12px; }
+  .resume-mobile { display: flex; justify-content: flex-start; margin-top: 16px; }
+  .resume-mobile .action-resume { width: auto; height: 38px; min-height: 38px; padding: 0 14px; border-radius: 10px; border-color: var(--color-line); box-shadow: none; }
+  .resume-mobile .specular-button__light { display: none; }
   .resume-mobile .action-resume > .specular-button__label { width: 100%; justify-content: center; }
   .intro-copy { padding-top: 28px; }
   h1 { font-size: clamp(28px, 7.5vw, 30px); }
