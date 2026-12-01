@@ -4,6 +4,7 @@
       "id": "ocaa",
       "name": "OCAA — One Call Away Appointment System",
       "category": "Building Software",
+      "shortDescription": "Medical appointment booking system designed to simplify scheduling and improve accessibility.",
       "description": "A group thesis project for booking medical appointments, updated to simplify scheduling and improve accessibility.",
       "about": "The One Call Away Appointment (OCAA) system is a health appointment website created to make medical scheduling simple, fast, and reliable. It was originally developed by our group of four members as part of our thesis project, aiming to provide an easier way for patients to connect with doctors and manage their medical appointments online. This current version of OCAA is an improved and more advanced update of our original thesis project. We enhanced its design, usability, and features to make it more accessible, especially for elderly users and those who are not familiar with technology. The system focuses on convenience by reducing unnecessary steps and making appointment booking clear and effortless. Through this project, our goal is to create a practical and user-friendly platform that bridges the gap between patients and healthcare providers. By combining innovation and care, OCAA represents our commitment to improving digital healthcare access for everyone.",
       "role": "Full-Stack Developer & UI/UX Designer",
@@ -28,7 +29,7 @@
       "sourceUrl": "https://ocaaprjct.ct.ws",
       "plannedImagePath": "/projects/software/ocaa/cover.webp",
       "logo": "/projects/software/ocaa/logo.png",
-      "coverImage": null,
+      "coverImage": "/projects/software/ocaa/cover.png",
       "navigationLabel": "OCAA",
       "slug": "ocaa",
       "details": {
@@ -42,7 +43,8 @@
         "deliverables": [],
         "prototypeUrl": null,
         "contributions": []
-      }
+      },
+      "thumbnailImage": "/projects/software/ocaa/thumbnail.png"
     },
     {
       "id": "graphic-task",
@@ -132,6 +134,7 @@
       "id": "casinodrop",
       "name": "CasinoDrop",
       "category": "Building Software",
+      "shortDescription": "Responsive affiliate landing page designed in Figma and developed for CasinoDrop.",
       "description": "A responsive affiliate landing page designed in Figma and developed and deployed by Mikhail.",
       "about": "The Affiliate Landing Page is a fully responsive and modern static website designed to attract and engage users interested in affiliate programs. The page focuses on visual clarity and persuasive design to guide visitors toward taking action and joining as affiliates. This project involved designing the user interface and experience in Figma and developing the site using HTML, Tailwind CSS, and JavaScript. The responsive layout ensures optimal display across all screen sizes, while smooth transitions and structured sections enhance overall usability. Key features include clear call-to-action sections, scroll-based navigation, and fast-loading performance optimized for both desktop and mobile. The website was coded and deployed by me and is live for public access via GitHub Pages. <!--",
       "role": "Full-Stack Developer & UI/UX Designer",
@@ -154,7 +157,7 @@
       "source": "viewprojweb1.html",
       "plannedImagePath": "/projects/software/casinodrop/cover.webp",
       "logo": "/projects/software/casinodrop/logo.png",
-      "coverImage": null,
+      "coverImage": "/projects/software/casinodrop/cover.png",
       "navigationLabel": "CasinoDrop",
       "slug": "casinodrop",
       "details": {
@@ -168,12 +171,14 @@
         "deliverables": [],
         "prototypeUrl": null,
         "contributions": []
-      }
+      },
+      "thumbnailImage": "/projects/software/casinodrop/thumbnail.png"
     },
     {
       "id": "tech-service-ph",
       "name": "Tech Service PH",
       "category": "Building Software",
+      "shortDescription": "Computer repair service landing page showcasing services, contact information, and testimonials.",
       "description": "A computer repair service landing page presenting services, contact information, and customer testimonials.",
       "about": "Simple Website Landing page for Tech Service Ph. A company that provides computer repair services. The landing page showcases their services, contact information, and customer testimonials.",
       "role": "Full-Stack Developer & UI/UX Designer",
@@ -196,7 +201,7 @@
       "source": "viewprojweb5.html",
       "plannedImagePath": "/projects/software/tech-service-ph/cover.webp",
       "logo": "/projects/software/tech-service-ph/logo.png",
-      "coverImage": null,
+      "coverImage": "/projects/software/tech-service-ph/cover.png",
       "navigationLabel": "Tech Service PH",
       "slug": "tech-service-ph",
       "details": {
@@ -210,7 +215,8 @@
         "deliverables": [],
         "prototypeUrl": null,
         "contributions": []
-      }
+      },
+      "thumbnailImage": "/projects/software/tech-service-ph/thumbnail.png"
     },
     {
       "id": "alarm-task",
@@ -244,6 +250,7 @@
       "id": "gwa-calculator",
       "name": "GWA Calculator",
       "category": "Building Software",
+      "shortDescription": "Grade and credit-unit calculator for STI College students.",
       "description": "A grade and credit-unit calculator for STI College students. Originally developed by limtechlabs; Mikhail made enhancements and adjustments to functionality and user experience.",
       "about": "The GWA CALCULATOR is a web-based application designed specifically for STI College students to help them easily calculate their General Weighted Average (GWA). This tool simplifies the process of determining academic performance by allowing students to input their grades and credit units for each subject, providing an accurate GWA calculation. I want to give credits to limtechlabs, the original developer of this project. I only made some enhancements and adjustments to improve its functionality and user experience.",
       "role": "Enhancements and adjustments",
@@ -266,7 +273,7 @@
       "source": "viewprojweb8.html",
       "plannedImagePath": "/projects/software/gwa-calculator/cover.webp",
       "logo": "/projects/software/gwa-calculator/logo.png",
-      "coverImage": null,
+      "coverImage": "/projects/software/gwa-calculator/cover.png",
       "navigationLabel": "GWA Calculator",
       "slug": "gwa-calculator",
       "details": {
@@ -280,7 +287,8 @@
         "deliverables": [],
         "prototypeUrl": null,
         "contributions": []
-      }
+      },
+      "thumbnailImage": "/projects/software/gwa-calculator/thumbnail.png"
     },
     {
       "id": "calculator-troll",
@@ -342,6 +350,7 @@
       "id": "360-logistics-ph",
       "name": "360 Logistics PH",
       "category": "Building Software",
+      "shortDescription": "Centralized trucking operations and delivery tracking system.",
       "description": "",
       "about": "",
       "role": "",
@@ -689,7 +698,8 @@
           "Reports and analytics",
           "Driver mobile interface"
         ]
-      }
+      },
+      "thumbnailImage": "/projects/software/360-logistics-ph/thumbnail.png"
     },
     {
       "id": "badminton-corner",
@@ -712,7 +722,7 @@
       "source": "Project title supplied by Mikhail; additional information pending.",
       "plannedImagePath": "/projects/software/badminton-corner/cover.webp",
       "logo": "/projects/software/badminton-corner/logo.png",
-      "coverImage": null,
+      "coverImage": "/projects/software/badminton-corner/cover.png",
       "navigationLabel": "Badminton Corner",
       "slug": "badminton-corner",
       "details": {
@@ -726,7 +736,8 @@
         "deliverables": [],
         "prototypeUrl": null,
         "contributions": []
-      }
+      },
+      "thumbnailImage": "/projects/software/badminton-corner/thumbnail.png"
     },
     {
       "id": "incentrax",
@@ -749,7 +760,7 @@
       "source": "Project title supplied by Mikhail; additional information pending.",
       "plannedImagePath": "/projects/software/incentrax/cover.webp",
       "logo": "/projects/software/incentrax/logo.png",
-      "coverImage": null,
+      "coverImage": "/projects/software/incentrax/cover.png",
       "navigationLabel": "Incentrax",
       "slug": "incentrax",
       "details": {
@@ -763,7 +774,8 @@
         "deliverables": [],
         "prototypeUrl": null,
         "contributions": []
-      }
+      },
+      "thumbnailImage": "/projects/software/incentrax/thumbnail.png"
     },
     {
       "id": "digital-modern-pos",
@@ -786,7 +798,7 @@
       "source": "Project title supplied by Mikhail; additional information pending.",
       "plannedImagePath": "/projects/software/digital-modern-pos/cover.webp",
       "logo": "/projects/software/digital-modern-pos/logo.png",
-      "coverImage": null,
+      "coverImage": "/projects/software/digital-modern-pos/cover.png",
       "navigationLabel": "Printing Shop POS",
       "slug": "printing-shop-pos",
       "details": {
@@ -800,44 +812,8 @@
         "deliverables": [],
         "prototypeUrl": null,
         "contributions": []
-      }
-    },
-    {
-      "id": "swimming-ni-mik",
-      "name": "Swimming ni Mik (TomsWorld Mock Game)",
-      "category": "Building Software",
-      "description": "",
-      "about": "",
-      "role": "",
-      "technologies": [],
-      "imagePath": null,
-      "imageFit": "contain",
-      "imagePosition": "center",
-      "gallery": [],
-      "projectUrl": null,
-      "repositoryUrl": null,
-      "detailPageUrl": "/projects/swimming-ni-mik",
-      "placeholder": true,
-      "featured": false,
-      "credits": null,
-      "source": "Project title supplied by Mikhail; additional information pending.",
-      "plannedImagePath": "/projects/software/swimming-ni-mik/cover.webp",
-      "logo": "/projects/software/swimming-ni-mik/logo.png",
-      "coverImage": null,
-      "navigationLabel": "Swimming ni Mik",
-      "slug": "swimming-ni-mik",
-      "details": {
-        "purpose": "",
-        "problem": "",
-        "solution": "",
-        "year": null,
-        "features": [],
-        "process": [],
-        "tools": [],
-        "deliverables": [],
-        "prototypeUrl": null,
-        "contributions": []
-      }
+      },
+      "thumbnailImage": "/projects/software/digital-modern-pos/thumbnail.png"
     }
   ],
   "creative": [
@@ -845,6 +821,7 @@
       "id": "computer-society",
       "name": "Computer Society",
       "category": "Graphic Design",
+      "shortDescription": "Social media designs, sports banners, and organization shirts for Computer Society.",
       "description": "Graphic design work for Computer Society, including social media designs, sports banners, and organization shirts.",
       "about": "Graphic design work for Computer Society, including social media designs, sports banners, and organization shirts.",
       "role": "Designer",
@@ -903,6 +880,7 @@
       "id": "icea",
       "name": "ICEA",
       "category": "UI Design",
+      "shortDescription": "Ecommerce application interface design created for the ICEA project.",
       "description": "A user interface design showcase for an ecommerce application.",
       "about": "A user interface design showcase for an ecommerce application.",
       "role": "Designer",
@@ -953,6 +931,7 @@
       "id": "bloom-haven",
       "name": "Bloom Haven",
       "category": "UI Design",
+      "shortDescription": "Ecommerce application interface design created for the Bloom Haven project.",
       "description": "A user interface design showcase for an ecommerce application.",
       "about": "A user interface design showcase for an ecommerce application.",
       "role": "Designer",
@@ -981,43 +960,6 @@
       "navigationLabel": "Bloom Haven",
       "slug": "bloom-haven",
       "detailPageUrl": "/projects/bloom-haven",
-      "details": {
-        "purpose": "",
-        "problem": "",
-        "solution": "",
-        "year": null,
-        "features": [],
-        "process": [],
-        "tools": [],
-        "deliverables": [],
-        "prototypeUrl": null,
-        "contributions": []
-      }
-    },
-    {
-      "id": "badminton-court-finder",
-      "name": "Badminton Court Finder",
-      "category": "UI Design",
-      "description": "",
-      "about": "",
-      "role": "",
-      "technologies": [],
-      "imagePath": null,
-      "imageFit": "contain",
-      "imagePosition": "center",
-      "gallery": [],
-      "projectUrl": null,
-      "repositoryUrl": null,
-      "detailPageUrl": "/projects/badminton-court-finder",
-      "placeholder": true,
-      "featured": false,
-      "credits": null,
-      "source": "Project title supplied by Mikhail; additional information pending.",
-      "plannedImagePath": "/projects/creative/badminton-court-finder/cover.webp",
-      "logo": null,
-      "coverImage": null,
-      "navigationLabel": "Badminton Court Finder",
-      "slug": "badminton-court-finder",
       "details": {
         "purpose": "",
         "problem": "",
@@ -1121,14 +1063,12 @@
     "digital-modern-pos",
     "gwa-calculator",
     "casinodrop",
-    "tech-service-ph",
-    "swimming-ni-mik"
+    "tech-service-ph"
   ],
   "creativeShowcaseIds": [
     "computer-society",
     "icea",
     "bloom-haven",
-    "badminton-court-finder",
     "xapadin",
     "impostor-game"
   ]

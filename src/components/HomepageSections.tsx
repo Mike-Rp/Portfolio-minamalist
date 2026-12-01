@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { experience, projects, stack } from '../homepageData';
 import ScrollReveal from './ScrollReveal';
-import { softwarePreviewProjects, softwareProjects, creativeProjects } from '../projectData';
 
 type ContributionDay = { date: string; count: number; level: number };
 type ContributionData = { days: ContributionDay[]; total: number };
@@ -54,11 +53,10 @@ function ProjectsSection({ navigate }: { navigate: (path: string) => void }) {
   return <section className="editorial-section homepage-projects" aria-labelledby="projects-title">
     <ScrollReveal>
     <div className="editorial-heading featured-projects-heading"><h2 id="projects-title">Featured Projects</h2><a href="/projects" onClick={event => follow(event, '/projects')}>View All Projects <ProjectArrow /></a></div>
-    <p className="showcase-description">Building Software: {softwarePreviewProjects.length} of {softwareProjects.length} projects · Creative Design &amp; UI/UX: {creativeProjects.length} projects</p>
     <div id="projects-list">
       {shown.map((project, index) => <a href={project.detailPageUrl} onClick={event => follow(event, project.detailPageUrl)} className={`project-row${!expanded && index === 2 ? ' is-preview' : ''}`} key={project.id}>
-        <div className="project-thumb" aria-hidden="true" />
-        <div className="project-copy"><h3>{project.title}</h3><p>{project.category}</p></div>
+        <div className="project-thumb" aria-hidden="true">{project.thumbnailImage && <img src={project.thumbnailImage} alt="" width={72} height={48} loading="lazy" decoding="async" />}</div>
+        <div className="project-copy"><h3>{project.title}</h3>{project.description && <p>{project.description}</p>}</div>
         <ProjectArrow />
       </a>)}
     </div>

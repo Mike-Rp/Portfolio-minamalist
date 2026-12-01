@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { type PortfolioProject } from '../projectData';
+import { getProjectShortDescription, type PortfolioProject } from '../projectData';
 import { skillGroups } from '../content/skills';
 import ProjectVideoCover from './ProjectVideoCover';
 import ScrollReveal from './ScrollReveal';
@@ -32,8 +32,9 @@ function BulletList({ items }: { items: string[] }) { return <ul className="proj
 export default function ProjectDetailPage({ project, navigate }: Props) {
   const details = project.details;
   const study = project.caseStudy;
+  const description = getProjectShortDescription(project);
   const liveUrl = project.projectUrl && /^https?:\/\//.test(project.projectUrl) ? project.projectUrl : null;
-  const client = project.client;
+  const client = project.client || (project.logo ? { name: project.name, subtitle: project.category, logo: project.logo } : undefined);
   const visitUrl = client?.url && /^https?:\/\//.test(client.url) ? client.url : liveUrl;
   const content = project.detailContent;
   const overview = content?.overview ?? [clean(project.about || project.description), clean(project.credits || '')].filter(Boolean);
@@ -45,7 +46,7 @@ export default function ProjectDetailPage({ project, navigate }: Props) {
     <header className="portfolio-page-header project-detail-header">
       <Link href={`/projects#showcase-${project.id}`} navigate={navigate}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14" /></svg>All projects</Link>
       <ScrollReveal><h1 tabIndex={-1}>{study?.title || project.name}</h1>
-      {(study?.summary || project.description) && <p className="project-detail-intro">{study?.summary || project.description}</p>}
+      {description && <p className="project-detail-intro">{description}</p>}
       </ScrollReveal>
     </header>
     {client ? <div className="project-detail-client">

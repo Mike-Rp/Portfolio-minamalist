@@ -10,88 +10,96 @@
     "jpg",
     "jpeg"
   ],
-  "instructions": "Upload cover.webp and logo.png under each folder, then set coverImage and logo in src/content/projects.json. PNG/JPEG covers are also supported. Null bindings keep placeholders or existing artwork without requesting missing files.",
+  "instructions": "Set thumbnailImage, coverImage or videoCover, and logo independently in src/content/projects.json. Source PNG uploads are retained in the workspace. Creative assets remain unchanged.",
   "software": [
     {
       "id": "360-logistics-ph",
       "folder": "/projects/software/360-logistics-ph",
-      "cover": "/projects/software/360-logistics-ph/cover.webp",
+      "cover": "/projects/software/360-logistics-ph/cover.mp4",
       "logo": "/projects/software/360-logistics-ph/logo.png",
       "existingImage": null,
-      "coverAvailable": false,
-      "logoAvailable": true
+      "coverAvailable": true,
+      "logoAvailable": true,
+      "thumbnail": "/projects/software/360-logistics-ph/thumbnail.png",
+      "thumbnailAvailable": true,
+      "poster": "/projects/software/360-logistics-ph/poster.jpg"
     },
     {
       "id": "ocaa",
       "folder": "/projects/software/ocaa",
-      "cover": "/projects/software/ocaa/cover.webp",
+      "cover": "/projects/software/ocaa/cover.png",
       "logo": "/projects/software/ocaa/logo.png",
       "existingImage": null,
-      "coverAvailable": false,
-      "logoAvailable": true
+      "coverAvailable": true,
+      "logoAvailable": true,
+      "thumbnail": "/projects/software/ocaa/thumbnail.png",
+      "thumbnailAvailable": true
     },
     {
       "id": "badminton-corner",
       "folder": "/projects/software/badminton-corner",
-      "cover": "/projects/software/badminton-corner/cover.webp",
+      "cover": "/projects/software/badminton-corner/cover.png",
       "logo": "/projects/software/badminton-corner/logo.png",
       "existingImage": null,
-      "coverAvailable": false,
-      "logoAvailable": true
+      "coverAvailable": true,
+      "logoAvailable": true,
+      "thumbnail": "/projects/software/badminton-corner/thumbnail.png",
+      "thumbnailAvailable": true
     },
     {
       "id": "incentrax",
       "folder": "/projects/software/incentrax",
-      "cover": "/projects/software/incentrax/cover.webp",
+      "cover": "/projects/software/incentrax/cover.png",
       "logo": "/projects/software/incentrax/logo.png",
       "existingImage": null,
-      "coverAvailable": false,
-      "logoAvailable": true
+      "coverAvailable": true,
+      "logoAvailable": true,
+      "thumbnail": "/projects/software/incentrax/thumbnail.png",
+      "thumbnailAvailable": true
     },
     {
       "id": "digital-modern-pos",
       "folder": "/projects/software/digital-modern-pos",
-      "cover": "/projects/software/digital-modern-pos/cover.webp",
+      "cover": "/projects/software/digital-modern-pos/cover.png",
       "logo": "/projects/software/digital-modern-pos/logo.png",
       "existingImage": null,
-      "coverAvailable": false,
-      "logoAvailable": true
+      "coverAvailable": true,
+      "logoAvailable": true,
+      "thumbnail": "/projects/software/digital-modern-pos/thumbnail.png",
+      "thumbnailAvailable": true
     },
     {
       "id": "gwa-calculator",
       "folder": "/projects/software/gwa-calculator",
-      "cover": "/projects/software/gwa-calculator/cover.webp",
+      "cover": "/projects/software/gwa-calculator/cover.png",
       "logo": "/projects/software/gwa-calculator/logo.png",
       "existingImage": null,
-      "coverAvailable": false,
-      "logoAvailable": true
+      "coverAvailable": true,
+      "logoAvailable": true,
+      "thumbnail": "/projects/software/gwa-calculator/thumbnail.png",
+      "thumbnailAvailable": true
     },
     {
       "id": "casinodrop",
       "folder": "/projects/software/casinodrop",
-      "cover": "/projects/software/casinodrop/cover.webp",
+      "cover": "/projects/software/casinodrop/cover.png",
       "logo": "/projects/software/casinodrop/logo.png",
       "existingImage": null,
-      "coverAvailable": false,
-      "logoAvailable": true
+      "coverAvailable": true,
+      "logoAvailable": true,
+      "thumbnail": "/projects/software/casinodrop/thumbnail.png",
+      "thumbnailAvailable": true
     },
     {
       "id": "tech-service-ph",
       "folder": "/projects/software/tech-service-ph",
-      "cover": "/projects/software/tech-service-ph/cover.webp",
+      "cover": "/projects/software/tech-service-ph/cover.png",
       "logo": "/projects/software/tech-service-ph/logo.png",
       "existingImage": null,
-      "coverAvailable": false,
-      "logoAvailable": true
-    },
-    {
-      "id": "swimming-ni-mik",
-      "folder": "/projects/software/swimming-ni-mik",
-      "cover": "/projects/software/swimming-ni-mik/cover.webp",
-      "logo": "/projects/software/swimming-ni-mik/logo.png",
-      "existingImage": null,
-      "coverAvailable": false,
-      "logoAvailable": true
+      "coverAvailable": true,
+      "logoAvailable": true,
+      "thumbnail": "/projects/software/tech-service-ph/thumbnail.png",
+      "thumbnailAvailable": true
     }
   ],
   "creative": [
@@ -119,15 +127,6 @@
       "cover": "/projects/creative/bloom-haven/cover.webp",
       "logo": "/projects/creative/bloom-haven/logo.png",
       "existingImage": "/projects/creative/bloom-haven/bloom-haven-01.png",
-      "coverAvailable": false,
-      "logoAvailable": false
-    },
-    {
-      "id": "badminton-court-finder",
-      "folder": "/projects/creative/badminton-court-finder",
-      "cover": "/projects/creative/badminton-court-finder/cover.webp",
-      "logo": "/projects/creative/badminton-court-finder/logo.png",
-      "existingImage": null,
       "coverAvailable": false,
       "logoAvailable": false
     },
