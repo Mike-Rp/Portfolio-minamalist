@@ -312,7 +312,7 @@ export default function App() {
             <Statistic value={2} suffix="×" label="Hackathon Winner" pending navigate={navigate} reduced={reduced} />
           </ScrollReveal>
         </section>
-        <HomepageSections />
+        <HomepageSections navigate={navigate} />
         </> : <PortfolioPages pathname={pathname} navigate={navigate} reduced={reduced} />}
         </div>
         <PortfolioFooter />
