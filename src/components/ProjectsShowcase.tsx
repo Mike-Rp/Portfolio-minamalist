@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { creativeProjects, softwareProjects, type PortfolioProject } from '../projectData';
 import ProjectNavigation, { type ProjectScrollBindings } from './ProjectNavigation';
+import ProjectVideoCover from './ProjectVideoCover';
 import './ProjectsShowcase.css';
 import { scrollPortfolioTo } from '../scroll/usePortfolioScroll';
 
@@ -13,7 +14,7 @@ function Preview({ project, index, design = false }: { project: PortfolioProject
   const [failedSources, setFailedSources] = useState<string[]>([]);
   const source = [project.coverImage, project.imagePath].find(path => path && !failedSources.includes(path));
   return <div className={`showcase-preview${design ? ' is-design' : ''}`}>
-    {source
+    {project.videoCover ? <ProjectVideoCover cover={project.videoCover} name={project.name} /> : source
       ? <img src={source} alt={`${project.name} preview`} style={{ objectFit: source === project.coverImage ? 'contain' : project.imageFit as CSSProperties['objectFit'], objectPosition: project.imagePosition }} loading="lazy" onError={() => setFailedSources(previous => [...previous, source])} />
       : <div className={`showcase-placeholder tone-${index % 6}`} role="img" aria-label={`${project.name} ${design ? 'artwork' : 'project'} placeholder`}>
         {design

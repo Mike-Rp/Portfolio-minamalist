@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { creativeProjects, softwareProjects, type PortfolioProject } from '../projectData';
+import ProjectVideoCover from './ProjectVideoCover';
 import './ProjectDetailPage.css';
 
 type Props = { project: PortfolioProject; navigate: (path: string) => void };
@@ -41,7 +42,7 @@ export default function ProjectDetailPage({ project, navigate }: Props) {
       <div className="project-detail-title">{project.logo && <img src={project.logo} alt="" width={48} height={48} />}<h1 tabIndex={-1}>{project.name}</h1></div>
       {project.description && <p className="project-detail-intro">{project.description}</p>}
     </header>
-    <div className="project-detail-cover"><Image key={project.coverImage || project.imagePath} src={project.coverImage || project.imagePath} alt={`${project.name} cover`} cover /></div>
+    <div className="project-detail-cover">{project.videoCover ? <ProjectVideoCover key={project.id} cover={project.videoCover} name={project.name} /> : <Image key={project.coverImage || project.imagePath} src={project.coverImage || project.imagePath} alt={`${project.name} cover`} cover />}</div>
     <Section title="Project information"><dl>
       <div><dt>Category</dt><dd>{project.category}</dd></div>
       {project.role && <div><dt>My role</dt><dd>{project.role}</dd></div>}

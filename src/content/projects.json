@@ -360,6 +360,11 @@
       "plannedImagePath": "/projects/software/360-logistics-ph/cover.webp",
       "logo": "/projects/software/360-logistics-ph/logo.png",
       "coverImage": null,
+      "videoCover": {
+        "src": "/projects/software/360-logistics-ph/cover.mp4",
+        "poster": "/projects/software/360-logistics-ph/poster.jpg",
+        "hasAudio": true
+      },
       "navigationLabel": "360 Logistics PH",
       "slug": "360-logistics-ph",
       "details": {
