@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { creativeProjects, softwareProjects, type PortfolioProject } from '../projectData';
+import { creativeProjects, softwareProjects, getProjectShortDescription, type PortfolioProject } from '../projectData';
 import ProjectNavigation, { type ProjectScrollBindings } from './ProjectNavigation';
 import ProjectVideoCover from './ProjectVideoCover';
 import './ProjectsShowcase.css';
@@ -27,13 +27,14 @@ function Preview({ project, index, design = false }: { project: PortfolioProject
 
 function ProjectCard({ project, index, design = false, navigate }: { project: PortfolioProject; index: number; design?: boolean; navigate: (path: string) => void }) {
   const destination = project.detailPageUrl!;
+  const description = getProjectShortDescription(project);
   const label = <>View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></>;
   return <article className={`software-showcase-card${design ? ' creative-project-card' : ''}`} id={`showcase-${project.id}`} aria-labelledby={`project-${project.id}`}>
     <Preview project={project} index={index} design={design} />
     <div className="software-showcase-body">
       <div className="showcase-card-heading"><h3 id={`project-${project.id}`}>{project.name}</h3><span className="showcase-number">{number(index + 1)} / {number(design ? creativeProjects.length : softwareProjects.length)}</span></div>
       {design && <p className="showcase-category">{project.category}</p>}
-      {project.description && <p className="showcase-description">{project.description}</p>}
+      {description && <p className="showcase-description">{description}</p>}
       <div className="showcase-card-bottom">
         <ul className="showcase-tags" aria-label="Technologies">{project.technologies.map(tag => <li key={tag}>{tag}</li>)}</ul>
         <a className="showcase-project-action" href={destination} onClick={event => {

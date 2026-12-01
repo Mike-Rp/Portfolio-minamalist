@@ -737,7 +737,8 @@
         "prototypeUrl": null,
         "contributions": []
       },
-      "thumbnailImage": "/projects/software/badminton-corner/thumbnail.png"
+      "thumbnailImage": "/projects/software/badminton-corner/thumbnail.png",
+      "shortDescription": "Online badminton racket storefront with product browsing and filtering."
     },
     {
       "id": "incentrax",
@@ -775,7 +776,8 @@
         "prototypeUrl": null,
         "contributions": []
       },
-      "thumbnailImage": "/projects/software/incentrax/thumbnail.png"
+      "thumbnailImage": "/projects/software/incentrax/thumbnail.png",
+      "shortDescription": "Gamified rewards app featuring tasks, daily check-ins, and referral tracking."
     },
     {
       "id": "digital-modern-pos",
@@ -813,7 +815,8 @@
         "prototypeUrl": null,
         "contributions": []
       },
-      "thumbnailImage": "/projects/software/digital-modern-pos/thumbnail.png"
+      "thumbnailImage": "/projects/software/digital-modern-pos/thumbnail.png",
+      "shortDescription": "Digital point-of-sale interface for managing printing shop sales and operations."
     }
   ],
   "creative": [
@@ -821,7 +824,7 @@
       "id": "computer-society",
       "name": "Computer Society",
       "category": "Graphic Design",
-      "shortDescription": "Social media designs, sports banners, and organization shirts for Computer Society.",
+      "shortDescription": "Graphic design and visual communication for a student organization.",
       "description": "Graphic design work for Computer Society, including social media designs, sports banners, and organization shirts.",
       "about": "Graphic design work for Computer Society, including social media designs, sports banners, and organization shirts.",
       "role": "Designer",
@@ -858,8 +861,8 @@
       "featured": true,
       "source": "viewproj1.html",
       "plannedImagePath": "/projects/creative/computer-society/cover.webp",
-      "logo": null,
-      "coverImage": null,
+      "logo": "/projects/creative/computer-society/thumbnail.png",
+      "coverImage": "/projects/creative/computer-society/cover.png",
       "navigationLabel": "Computer Society",
       "slug": "computer-society",
       "detailPageUrl": "/projects/computer-society",
@@ -874,13 +877,14 @@
         "deliverables": [],
         "prototypeUrl": null,
         "contributions": []
-      }
+      },
+      "thumbnailImage": "/projects/creative/computer-society/thumbnail.png"
     },
     {
       "id": "icea",
       "name": "ICEA",
       "category": "UI Design",
-      "shortDescription": "Ecommerce application interface design created for the ICEA project.",
+      "shortDescription": "An e-commerce app UI focused on a streamlined shopping experience.",
       "description": "A user interface design showcase for an ecommerce application.",
       "about": "A user interface design showcase for an ecommerce application.",
       "role": "Designer",
@@ -909,8 +913,8 @@
       "featured": true,
       "source": "viewproj2.html",
       "plannedImagePath": "/projects/creative/icea/cover.webp",
-      "logo": null,
-      "coverImage": null,
+      "logo": "/projects/creative/icea/thumbnail.png",
+      "coverImage": "/projects/creative/icea/cover.png",
       "navigationLabel": "ICEA",
       "slug": "icea",
       "detailPageUrl": "/projects/icea",
@@ -925,13 +929,14 @@
         "deliverables": [],
         "prototypeUrl": null,
         "contributions": []
-      }
+      },
+      "thumbnailImage": "/projects/creative/icea/thumbnail.png"
     },
     {
       "id": "bloom-haven",
       "name": "Bloom Haven",
       "category": "UI Design",
-      "shortDescription": "Ecommerce application interface design created for the Bloom Haven project.",
+      "shortDescription": "A creative e-commerce app interface with a cohesive visual identity.",
       "description": "A user interface design showcase for an ecommerce application.",
       "about": "A user interface design showcase for an ecommerce application.",
       "role": "Designer",
@@ -955,8 +960,8 @@
       "featured": true,
       "source": "viewproj3.html",
       "plannedImagePath": "/projects/creative/bloom-haven/cover.webp",
-      "logo": null,
-      "coverImage": null,
+      "logo": "/projects/creative/bloom-haven/thumbnail.png",
+      "coverImage": "/projects/creative/bloom-haven/cover.png",
       "navigationLabel": "Bloom Haven",
       "slug": "bloom-haven",
       "detailPageUrl": "/projects/bloom-haven",
@@ -971,7 +976,85 @@
         "deliverables": [],
         "prototypeUrl": null,
         "contributions": []
-      }
+      },
+      "thumbnailImage": "/projects/creative/bloom-haven/thumbnail.png"
+    },
+    {
+      "id": "impostor-game",
+      "name": "Impostor Game",
+      "category": "UI Design",
+      "description": "",
+      "about": "",
+      "role": "",
+      "technologies": [],
+      "imagePath": null,
+      "imageFit": "contain",
+      "imagePosition": "center",
+      "gallery": [],
+      "projectUrl": null,
+      "repositoryUrl": null,
+      "detailPageUrl": "/projects/impostor-game",
+      "placeholder": true,
+      "featured": false,
+      "credits": null,
+      "source": "Project title supplied by Mikhail; additional information pending.",
+      "plannedImagePath": "/projects/creative/impostor-game/cover.webp",
+      "logo": "/projects/creative/impostor-game/thumbnail.png",
+      "coverImage": "/projects/creative/impostor-game/cover.png",
+      "navigationLabel": "Impostor Game",
+      "slug": "impostor-game",
+      "details": {
+        "purpose": "",
+        "problem": "",
+        "solution": "",
+        "year": null,
+        "features": [],
+        "process": [],
+        "tools": [],
+        "deliverables": [],
+        "prototypeUrl": null,
+        "contributions": []
+      },
+      "shortDescription": "A game interface concept featuring a playful visual experience.",
+      "thumbnailImage": "/projects/creative/impostor-game/thumbnail.png"
+    },
+    {
+      "id": "badminton-court-finder",
+      "name": "Badminton Court Finder",
+      "category": "UI Design",
+      "description": "",
+      "about": "",
+      "role": "",
+      "technologies": [],
+      "imagePath": null,
+      "imageFit": "contain",
+      "imagePosition": "center",
+      "gallery": [],
+      "projectUrl": null,
+      "repositoryUrl": null,
+      "detailPageUrl": "/projects/badminton-court-finder",
+      "placeholder": true,
+      "featured": false,
+      "credits": null,
+      "source": "Project title supplied by Mikhail; additional information pending.",
+      "plannedImagePath": "/projects/creative/badminton-court-finder/cover.webp",
+      "logo": null,
+      "coverImage": null,
+      "navigationLabel": "Badminton Court Finder",
+      "slug": "badminton-court-finder",
+      "details": {
+        "purpose": "",
+        "problem": "",
+        "solution": "",
+        "year": null,
+        "features": [],
+        "process": [],
+        "tools": [],
+        "deliverables": [],
+        "prototypeUrl": null,
+        "contributions": []
+      },
+      "shortDescription": "A UI design concept for discovering badminton courts."
     },
     {
       "id": "xapadin",
@@ -1008,44 +1091,8 @@
         "deliverables": [],
         "prototypeUrl": null,
         "contributions": []
-      }
-    },
-    {
-      "id": "impostor-game",
-      "name": "Impostor Game",
-      "category": "UI Design",
-      "description": "",
-      "about": "",
-      "role": "",
-      "technologies": [],
-      "imagePath": null,
-      "imageFit": "contain",
-      "imagePosition": "center",
-      "gallery": [],
-      "projectUrl": null,
-      "repositoryUrl": null,
-      "detailPageUrl": "/projects/impostor-game",
-      "placeholder": true,
-      "featured": false,
-      "credits": null,
-      "source": "Project title supplied by Mikhail; additional information pending.",
-      "plannedImagePath": "/projects/creative/impostor-game/cover.webp",
-      "logo": null,
-      "coverImage": null,
-      "navigationLabel": "Impostor Game",
-      "slug": "impostor-game",
-      "details": {
-        "purpose": "",
-        "problem": "",
-        "solution": "",
-        "year": null,
-        "features": [],
-        "process": [],
-        "tools": [],
-        "deliverables": [],
-        "prototypeUrl": null,
-        "contributions": []
-      }
+      },
+      "shortDescription": ""
     }
   ],
   "reservedCreativeProject": {
@@ -1069,6 +1116,7 @@
     "computer-society",
     "icea",
     "bloom-haven",
+    "badminton-court-finder",
     "xapadin",
     "impostor-game"
   ]

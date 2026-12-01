@@ -106,27 +106,42 @@
     {
       "id": "computer-society",
       "folder": "/projects/creative/computer-society",
-      "cover": "/projects/creative/computer-society/cover.webp",
-      "logo": "/projects/creative/computer-society/logo.png",
+      "cover": "/projects/creative/computer-society/cover.png",
+      "logo": "/projects/creative/computer-society/thumbnail.png",
       "existingImage": "/projects/creative/computer-society/computer-society-01.png",
-      "coverAvailable": false,
-      "logoAvailable": false
+      "coverAvailable": true,
+      "logoAvailable": true,
+      "thumbnail": "/projects/creative/computer-society/thumbnail.png",
+      "thumbnailAvailable": true
     },
     {
       "id": "icea",
       "folder": "/projects/creative/icea",
-      "cover": "/projects/creative/icea/cover.webp",
-      "logo": "/projects/creative/icea/logo.png",
+      "cover": "/projects/creative/icea/cover.png",
+      "logo": "/projects/creative/icea/thumbnail.png",
       "existingImage": "/projects/creative/icea/icea-01.png",
-      "coverAvailable": false,
-      "logoAvailable": false
+      "coverAvailable": true,
+      "logoAvailable": true,
+      "thumbnail": "/projects/creative/icea/thumbnail.png",
+      "thumbnailAvailable": true
     },
     {
       "id": "bloom-haven",
       "folder": "/projects/creative/bloom-haven",
-      "cover": "/projects/creative/bloom-haven/cover.webp",
-      "logo": "/projects/creative/bloom-haven/logo.png",
+      "cover": "/projects/creative/bloom-haven/cover.png",
+      "logo": "/projects/creative/bloom-haven/thumbnail.png",
       "existingImage": "/projects/creative/bloom-haven/bloom-haven-01.png",
+      "coverAvailable": true,
+      "logoAvailable": true,
+      "thumbnail": "/projects/creative/bloom-haven/thumbnail.png",
+      "thumbnailAvailable": true
+    },
+    {
+      "id": "badminton-court-finder",
+      "folder": "/projects/creative/badminton-court-finder",
+      "cover": "/projects/creative/badminton-court-finder/cover.webp",
+      "logo": "/projects/creative/badminton-court-finder/logo.png",
+      "existingImage": null,
       "coverAvailable": false,
       "logoAvailable": false
     },
@@ -142,11 +157,13 @@
     {
       "id": "impostor-game",
       "folder": "/projects/creative/impostor-game",
-      "cover": "/projects/creative/impostor-game/cover.webp",
-      "logo": "/projects/creative/impostor-game/logo.png",
+      "cover": "/projects/creative/impostor-game/cover.png",
+      "logo": "/projects/creative/impostor-game/thumbnail.png",
       "existingImage": null,
-      "coverAvailable": false,
-      "logoAvailable": false
+      "coverAvailable": true,
+      "logoAvailable": true,
+      "thumbnail": "/projects/creative/impostor-game/thumbnail.png",
+      "thumbnailAvailable": true
     }
   ]
 }
