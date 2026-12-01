@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { creativeProjects, selectedProjects, softwareProjects, type PortfolioProject } from '../projectData';
+import { creativeProjects, softwareProjects, type PortfolioProject } from '../projectData';
 import './ProjectDetailPage.css';
 
 type Props = { project: PortfolioProject; navigate: (path: string) => void };
@@ -26,8 +26,6 @@ const arrow = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeW
 export default function ProjectDetailPage({ project, navigate }: Props) {
   const software = softwareProjects.some(item => item.id === project.id);
   const categoryProjects = software ? softwareProjects : creativeProjects;
-  const index = selectedProjects.findIndex(item => item.id === project.id);
-  const previous = selectedProjects[index - 1], next = selectedProjects[index + 1];
   const details = project.details;
   const gallery = [...new Set(project.gallery.length ? project.gallery : project.imagePath ? [project.imagePath] : [])];
   const tools = [...new Set([...project.technologies, ...(details?.tools || [])])];
@@ -60,9 +58,5 @@ export default function ProjectDetailPage({ project, navigate }: Props) {
     {project.credits && clean(project.credits) && <Section title="Collaborators & attribution"><p>{clean(project.credits)}</p></Section>}
     {links.length > 0 && <Section title="Explore the project"><div className="project-detail-actions">{links.map(link => <a className="showcase-project-action" key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}{arrow}</a>)}</div></Section>}
     {!project.description && !project.about && <p className="project-detail-coming">More project details coming soon.</p>}
-    <nav className="project-detail-pagination" aria-label="Previous and next project">
-      <div>{previous && <Link href={previous.detailPageUrl!} navigate={navigate}><span><small>Previous project</small>{previous.navigationLabel}</span></Link>}</div>
-      <div>{next && <Link href={next.detailPageUrl!} navigate={navigate}><span><small>Next project</small>{next.navigationLabel}</span>{arrow}</Link>}</div>
-    </nav>
   </article>;
 }
