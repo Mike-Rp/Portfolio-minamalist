@@ -1,6 +1,21 @@
 import content from './content/projects.json';
+export type ProjectCaseStudy = {
+  title: string; fullTitle: string; summary: string;
+  information: { label: string; value: string }[];
+  highlights: { value: string; label: string }[];
+  overview: string[]; challenge: string[]; solution: string[]; objectives: string[];
+  interfaces: { title: string; description: string; items: string[] }[];
+  roles: { title: string; description: string }[];
+  workflow: { stages: string[]; description: string };
+  documents: string[];
+  technology: { category: string; items: { name: string; icon?: string }[] }[];
+  methodology: string[]; limitations: string[]; team: string[];
+  galleryCategories: string[];
+};
+export type ProjectClient = { name: string; subtitle?: string; logo?: string; url?: string };
+export type ProjectDetailContent = { overview?: string[]; features?: string[]; highlights?: string[]; builtWith?: { name: string; icon?: string; ink?: boolean }[] };
 export type ProjectDetails = { purpose: string; problem: string; solution: string; year: string | null; contributions: string[]; features: string[]; process: string[]; tools: string[]; deliverables: string[]; prototypeUrl: string | null };
-export type PortfolioProject = { id: string; slug?: string; details?: ProjectDetails; name: string; navigationLabel: string; logo: string | null; coverImage: string | null; videoCover?: { src: string; poster: string; hasAudio: boolean }; category: string; description: string; about: string; role: string; technologies: string[]; imagePath: string | null; plannedImagePath?: string; imageFit: string; imagePosition: string; gallery: string[]; projectUrl: string | null; repositoryUrl: string | null; detailPageUrl?: string | null; placeholder: boolean; featured: boolean; credits?: string | null; source: string };
+export type PortfolioProject = { id: string; slug?: string; details?: ProjectDetails; caseStudy?: ProjectCaseStudy; detailContent?: ProjectDetailContent; client?: ProjectClient; name: string; navigationLabel: string; logo: string | null; coverImage: string | null; videoCover?: { src: string; poster: string; hasAudio: boolean }; category: string; description: string; about: string; role: string; technologies: string[]; imagePath: string | null; plannedImagePath?: string; imageFit: string; imagePosition: string; gallery: string[]; projectUrl: string | null; repositoryUrl: string | null; detailPageUrl?: string | null; placeholder: boolean; featured: boolean; credits?: string | null; source: string };
 // Keep historical records independently of the explicitly ordered public showcases.
 export const allSoftwareProjects: PortfolioProject[] = content.software;
 export const allCreativeProjects: PortfolioProject[] = content.creative;

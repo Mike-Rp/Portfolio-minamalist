@@ -1,10 +1,13 @@
 import { useState, type ReactNode } from 'react';
-import { creativeProjects, softwareProjects, type PortfolioProject } from '../projectData';
+import { type PortfolioProject } from '../projectData';
+import { skillGroups } from '../content/skills';
 import ProjectVideoCover from './ProjectVideoCover';
+import ScrollReveal from './ScrollReveal';
+import './StackSkillsPage.css';
 import './ProjectDetailPage.css';
 
 type Props = { project: PortfolioProject; navigate: (path: string) => void };
-function Link({ href, navigate, children, className = 'showcase-project-action' }: { href: string; navigate: Props['navigate']; children: ReactNode; className?: string }) {
+function Link({ href, navigate, children, className = 'project-detail-text-link' }: { href: string; navigate: Props['navigate']; children: ReactNode; className?: string }) {
   return <a className={className} href={href} onClick={event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault(); navigate(href);
@@ -16,48 +19,45 @@ function Image({ src, alt, cover = false }: { src: string | null; alt: string; c
     : <div className="project-detail-placeholder" role="img" aria-label={`${alt} unavailable`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2" /><path d="M8 21h8m-4-3v3" /></svg><span>Project preview coming soon</span></div>;
 }
 function Section({ title, children }: { title: string; children: ReactNode }) {
-  return <section className="project-detail-section"><h2>{title}</h2>{children}</section>;
+  return <section className="project-detail-section"><ScrollReveal><h2>{title}</h2>{children}</ScrollReveal></section>;
 }
 function List({ title, items }: { title: string; items?: string[] }) {
-  return items?.length ? <Section title={title}><ul>{items.map((item, index) => <li key={index}>{item}</li>)}</ul></Section> : null;
+  return items?.length ? <Section title={title}><BulletList items={items} /></Section> : null;
 }
 const clean = (text: string) => text.replace(/<!--[\s\S]*$/, '').replace('Individual contribution boundaries are not specified in the source.', '').trim();
 const arrow = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg>;
 
+function Paragraphs({ items }: { items: string[] }) { return <>{items.map(text => <p key={text}>{text}</p>)}</>; }
+function BulletList({ items }: { items: string[] }) { return <ul className="project-detail-bullets">{items.map(text => <li key={text}>{text}</li>)}</ul>; }
 export default function ProjectDetailPage({ project, navigate }: Props) {
-  const software = softwareProjects.some(item => item.id === project.id);
-  const categoryProjects = software ? softwareProjects : creativeProjects;
   const details = project.details;
-  const gallery = [...new Set(project.gallery.length ? project.gallery : project.imagePath ? [project.imagePath] : [])];
-  const tools = [...new Set([...project.technologies, ...(details?.tools || [])])];
-  const links = [
-    { label: 'Live website', href: project.projectUrl },
-    { label: 'GitHub repository', href: project.repositoryUrl },
-    { label: 'Figma prototype', href: details?.prototypeUrl },
-  ].filter((link): link is { label: string; href: string } => Boolean(link.href && /^https?:\/\//.test(link.href)));
+  const study = project.caseStudy;
+  const liveUrl = project.projectUrl && /^https?:\/\//.test(project.projectUrl) ? project.projectUrl : null;
+  const client = project.client;
+  const visitUrl = client?.url && /^https?:\/\//.test(client.url) ? client.url : liveUrl;
+  const content = project.detailContent;
+  const overview = content?.overview ?? [clean(project.about || project.description), clean(project.credits || '')].filter(Boolean);
+  const features = content?.features ?? details?.features ?? [];
+  const highlights = content?.highlights ?? [...(details?.contributions || []), ...(details?.deliverables || [])];
+  const knownSkills = new Map(skillGroups.flatMap(group => group.skills).map(skill => [skill.name, skill]));
+  const builtWith = content?.builtWith ?? [...new Set([...project.technologies, ...(details?.tools || [])])].map(name => ({ ...knownSkills.get(name === 'CSS' ? 'CSS3' : name), name }));
   return <article className="portfolio-page project-detail-page">
     <header className="portfolio-page-header project-detail-header">
-      <Link href={`/projects#showcase-${project.id}`} navigate={navigate} className="page-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14" /></svg>Back to Projects</Link>
-      <p className="project-detail-eyebrow">{software ? 'Building Software' : 'Creative Design & UI/UX'} <span>{String(categoryProjects.findIndex(item => item.id === project.id) + 1).padStart(2, '0')} / {String(categoryProjects.length).padStart(2, '0')}</span></p>
-      <div className="project-detail-title">{project.logo && <img src={project.logo} alt="" width={48} height={48} />}<h1 tabIndex={-1}>{project.name}</h1></div>
-      {project.description && <p className="project-detail-intro">{project.description}</p>}
+      <Link href={`/projects#showcase-${project.id}`} navigate={navigate}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14" /></svg>All projects</Link>
+      <ScrollReveal><h1 tabIndex={-1}>{study?.title || project.name}</h1>
+      {(study?.summary || project.description) && <p className="project-detail-intro">{study?.summary || project.description}</p>}
+      </ScrollReveal>
     </header>
+    {client ? <div className="project-detail-client">
+      {client.logo && <img src={client.logo} alt="" width={36} height={36} />}
+      <div className="project-detail-client-copy"><span>{client.name}</span>{client.subtitle && <small>{client.subtitle}</small>}</div>
+      {visitUrl && <a className="project-detail-text-link" href={visitUrl} target="_blank" rel="noopener noreferrer">Visit{arrow}</a>}
+    </div> : liveUrl && <div className="project-detail-client"><a className="project-detail-text-link" href={liveUrl} target="_blank" rel="noopener noreferrer">Visit{arrow}</a></div>}
     <div className="project-detail-cover">{project.videoCover ? <ProjectVideoCover key={project.id} cover={project.videoCover} name={project.name} /> : <Image key={project.coverImage || project.imagePath} src={project.coverImage || project.imagePath} alt={`${project.name} cover`} cover />}</div>
-    <Section title="Project information"><dl>
-      <div><dt>Category</dt><dd>{project.category}</dd></div>
-      {project.role && <div><dt>My role</dt><dd>{project.role}</dd></div>}
-      {details?.year && <div><dt>Year</dt><dd>{details.year}</dd></div>}
-    </dl>{tools.length > 0 && <div className="project-detail-tools"><h3>{software ? 'Technologies & tools' : 'Design tools'}</h3><ul>{tools.map(tool => <li key={tool}>{tool}</li>)}</ul></div>}</Section>
-    {clean(project.about) && <Section title="About the project"><p>{clean(project.about)}</p></Section>}
-    {details?.purpose && <Section title={software ? 'Project purpose' : 'Design objective'}><p>{details.purpose}</p></Section>}
-    {(details?.problem || details?.solution) && <Section title="Problem & solution">{details.problem && <p>{details.problem}</p>}{details.solution && <p>{details.solution}</p>}</Section>}
-    <List title="My contributions" items={details?.contributions} />
-    <List title={software ? 'Key features' : 'Design highlights'} items={details?.features} />
-    <List title={software ? 'Development process' : 'Creative process'} items={details?.process} />
-    <List title="Design deliverables" items={details?.deliverables} />
-    {gallery.length > 0 && <Section title="Project gallery"><div className="project-detail-gallery">{gallery.map((src, i) => <a key={src} href={src} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name} image ${i + 1} at full size`}><Image src={src} alt={`${project.name} — image ${i + 1}`} /></a>)}</div></Section>}
-    {project.credits && clean(project.credits) && <Section title="Collaborators & attribution"><p>{clean(project.credits)}</p></Section>}
-    {links.length > 0 && <Section title="Explore the project"><div className="project-detail-actions">{links.map(link => <a className="showcase-project-action" key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}{arrow}</a>)}</div></Section>}
-    {!project.description && !project.about && <p className="project-detail-coming">More project details coming soon.</p>}
+    {overview.length > 0 && <Section title="Overview"><Paragraphs items={overview} /></Section>}
+    <List title="Features" items={features} />
+    <List title="Highlights" items={highlights} />
+    {builtWith.length > 0 && <Section title="Built With"><ul className="stack-skills-tags">{builtWith.map(item => <li className="stack-skills-tag" key={item.name}>{item.icon && <img src={item.icon} className={item.ink ? 'is-ink' : undefined} alt="" width={18} height={18} loading="lazy" />}<span>{item.name}</span></li>)}</ul></Section>}
+
   </article>;
 }

@@ -350,7 +350,7 @@
       "imageFit": "contain",
       "imagePosition": "center",
       "gallery": [],
-      "projectUrl": null,
+      "projectUrl": "https://360logisticsph.site",
       "repositoryUrl": null,
       "detailPageUrl": "/projects/360-logistics-ph",
       "placeholder": true,
@@ -378,6 +378,317 @@
         "deliverables": [],
         "prototypeUrl": null,
         "contributions": []
+      },
+      "client": {
+        "name": "360° Logistics",
+        "subtitle": "Trucking & Distribution Company",
+        "logo": "/projects/software/360-logistics-ph/logo.png"
+      },
+      "detailContent": {
+        "overview": [
+          "360° Logistics PH is a web-based trucking operations and delivery tracking system developed as a BSIT capstone project at STI College Santa Rosa.",
+          "The platform centralizes dispatch assignments, delivery monitoring, driver coordination, and document management, reducing the company's reliance on WhatsApp, whiteboards, and spreadsheets.",
+          "Developed collaboratively by Mikhail Respicio, Hanna, Kevin, and Kian."
+        ],
+        "features": [
+          "Administrative dashboard and operational analytics",
+          "Truck and driver management",
+          "Dispatch assignment and delivery monitoring",
+          "Mobile driver interface with PIN authentication",
+          "Delivery status updates and photo documentation",
+          "Delay reporting and proof of delivery submission",
+          "Centralized document archive",
+          "Reports, notifications, search, and filtering"
+        ],
+        "highlights": [
+          "Designed for a real logistics company operating approximately 62 trucks and 57 drivers.",
+          "Desktop administrative interface and mobile driver interface.",
+          "Structured six-stage delivery workflow.",
+          "Centralized operational records and delivery documentation.",
+          "Designed to support daily trucking operations across Visayas, Mindanao, and Bicol."
+        ],
+        "builtWith": [
+          {
+            "name": "React",
+            "icon": "/icons/stack/react.svg"
+          },
+          {
+            "name": "TypeScript",
+            "icon": "/projects/software/360-logistics-ph/icons/typescript.svg"
+          },
+          {
+            "name": "Vite",
+            "icon": "/projects/software/360-logistics-ph/icons/vite.svg"
+          },
+          {
+            "name": "Tailwind CSS",
+            "icon": "/icons/stack/tailwindcss.svg"
+          },
+          {
+            "name": "HTML5",
+            "icon": "/icons/stack/html5.svg"
+          },
+          {
+            "name": "CSS3",
+            "icon": "/icons/stack/css3.svg"
+          },
+          {
+            "name": "Supabase",
+            "icon": "/projects/software/360-logistics-ph/icons/supabase.svg"
+          },
+          {
+            "name": "PostgreSQL",
+            "icon": "/projects/software/360-logistics-ph/icons/postgresql.svg"
+          },
+          {
+            "name": "Supabase Storage",
+            "icon": "/projects/software/360-logistics-ph/icons/supabase.svg"
+          },
+          {
+            "name": "pnpm",
+            "icon": "/projects/software/360-logistics-ph/icons/pnpm.svg"
+          },
+          {
+            "name": "Vercel",
+            "icon": "/projects/software/360-logistics-ph/icons/vercel.svg",
+            "ink": true
+          },
+          {
+            "name": "Figma Make",
+            "icon": "/icons/figma.svg"
+          },
+          {
+            "name": "Visual Studio Code",
+            "icon": "/icons/stack/vscode.svg"
+          }
+        ]
+      },
+      "caseStudy": {
+        "title": "360° Logistics PH",
+        "fullTitle": "Web-Based Trucking Operations and Delivery Tracking System for 360° Logistics",
+        "summary": "A centralized trucking operations and delivery tracking system designed to streamline dispatch assignments, delivery monitoring, driver coordination, and document management for 360° Logistics.",
+        "information": [
+          {
+            "label": "Project type",
+            "value": "BSIT Capstone Project"
+          },
+          {
+            "label": "Institution",
+            "value": "STI College Santa Rosa"
+          },
+          {
+            "label": "Client",
+            "value": "360° Logistics"
+          },
+          {
+            "label": "Platform",
+            "value": "Web-based desktop and mobile application"
+          }
+        ],
+        "highlights": [
+          {
+            "value": "≈62",
+            "label": "Trucks"
+          },
+          {
+            "value": "≈57",
+            "label": "Drivers"
+          },
+          {
+            "value": "4–8",
+            "label": "Daily truck dispatches"
+          },
+          {
+            "value": "5–7 days",
+            "label": "Turnaround time"
+          }
+        ],
+        "overview": [
+          "360° Logistics is a Laguna-based B2B and B2C trucking and distribution company established in 2023. The company provides transportation and distribution services across Visayas, Mindanao, and Bicol.",
+          "Developed as a BS Information Technology capstone project at STI College Santa Rosa, the system is designed to centralize the company's trucking operations, improve coordination between administrative personnel and drivers, and organize delivery-related information and documents within a single digital platform.",
+          "The application consists of a desktop-oriented administrative interface and a mobile-oriented driver interface."
+        ],
+        "challenge": [
+          "Before the introduction of the proposed system, 360° Logistics relied on WhatsApp group chats for trip assignments and communication, physical whiteboards for dispatch monitoring, and Excel or Google Sheets for operational records.",
+          "Delivery documents and photographic evidence were also exchanged through messaging platforms, resulting in fragmented information across multiple tools.",
+          "The project addresses the need for a more centralized, organized, and accessible approach to trucking operations and delivery management."
+        ],
+        "solution": [
+          "The system provides a unified platform that connects administrative personnel and drivers through dedicated interfaces.",
+          "Administrative users can manage assignments, monitor delivery progress, track truck availability, and organize operational records.",
+          "Drivers can access assigned deliveries, submit status updates, capture photographic evidence, report delays, and upload required delivery documents using their mobile devices.",
+          "The platform is designed to reduce dependence on manual whiteboards, spreadsheets, and fragmented messaging workflows."
+        ],
+        "objectives": [
+          "Centralize trucking operations, delivery assignments, and document management.",
+          "Support administrative dispatching, truck availability tracking, and delivery monitoring.",
+          "Provide drivers with a mobile interface for assignments, status updates, and document submissions.",
+          "Reduce reliance on whiteboards and messaging applications.",
+          "Improve the organization and accessibility of operational records.",
+          "Evaluate the system’s functionality, usability, and effectiveness."
+        ],
+        "interfaces": [
+          {
+            "title": "Administrative Interface",
+            "description": "Designed primarily for desktop users.",
+            "items": [
+              "Dashboard",
+              "Accounts and Records",
+              "Dispatch and Drivers",
+              "Delivery Monitoring",
+              "Delivery Management",
+              "Document Archive",
+              "Reports and Analytics",
+              "Search and Filtering",
+              "Notifications"
+            ]
+          },
+          {
+            "title": "Driver Interface",
+            "description": "Designed primarily for mobile users.",
+            "items": [
+              "PIN-based authentication",
+              "Driver dashboard",
+              "Assigned delivery information",
+              "Delivery status updates",
+              "Photo capture and submission",
+              "Delay reporting",
+              "Proof of delivery submission",
+              "Delivery document submission"
+            ]
+          }
+        ],
+        "roles": [
+          {
+            "title": "Operations Manager",
+            "description": "Responsible for registering and managing drivers and trucks, resetting driver PINs, and archiving records."
+          },
+          {
+            "title": "Customer Service Representative (CSR)",
+            "description": "Responsible for viewing operational lists, dispatching assignments, and updating delivery information."
+          },
+          {
+            "title": "Driver",
+            "description": "Responsible for accessing assigned deliveries, updating delivery progress, reporting delays, and submitting photographic evidence and required documents."
+          }
+        ],
+        "workflow": {
+          "stages": [
+            "Picked Up",
+            "Loading",
+            "In Transit",
+            "Arrived",
+            "Unloading",
+            "Delivered"
+          ],
+          "description": "Drivers update their delivery status throughout the transportation process, with photographic evidence and timestamps recorded at the required stages."
+        },
+        "documents": [
+          "Proof of Delivery (POD)",
+          "Receiving Acknowledgement Report",
+          "Dispatch Slip",
+          "Sales Invoice",
+          "Bill of Lading",
+          "Waybill / Delivery Receipt"
+        ],
+        "technology": [
+          {
+            "category": "Frontend",
+            "items": [
+              {
+                "name": "React",
+                "icon": "/icons/stack/react.svg"
+              },
+              {
+                "name": "TypeScript",
+                "icon": "/projects/software/360-logistics-ph/icons/typescript.svg"
+              },
+              {
+                "name": "Vite",
+                "icon": "/projects/software/360-logistics-ph/icons/vite.svg"
+              },
+              {
+                "name": "Tailwind CSS",
+                "icon": "/icons/stack/tailwindcss.svg"
+              },
+              {
+                "name": "HTML5",
+                "icon": "/icons/stack/html5.svg"
+              },
+              {
+                "name": "CSS3",
+                "icon": "/icons/stack/css3.svg"
+              }
+            ]
+          },
+          {
+            "category": "Backend and Database",
+            "items": [
+              {
+                "name": "Supabase",
+                "icon": "/projects/software/360-logistics-ph/icons/supabase.svg"
+              },
+              {
+                "name": "PostgreSQL",
+                "icon": "/projects/software/360-logistics-ph/icons/postgresql.svg"
+              },
+              {
+                "name": "Supabase Storage",
+                "icon": "/projects/software/360-logistics-ph/icons/supabase.svg"
+              }
+            ]
+          },
+          {
+            "category": "Development and Deployment",
+            "items": [
+              {
+                "name": "pnpm",
+                "icon": "/projects/software/360-logistics-ph/icons/pnpm.svg"
+              },
+              {
+                "name": "Vercel",
+                "icon": "/projects/software/360-logistics-ph/icons/vercel.svg"
+              },
+              {
+                "name": "Visual Studio Code",
+                "icon": "/icons/stack/vscode.svg"
+              },
+              {
+                "name": "Figma Make",
+                "icon": "/icons/figma.svg"
+              }
+            ]
+          }
+        ],
+        "methodology": [
+          "Agile methodology.",
+          "The application was originally developed and published through Figma Make.",
+          "Vercel is listed as the deployment platform in the project documentation."
+        ],
+        "limitations": [
+          "Requires an active internet connection.",
+          "Does not support offline operation.",
+          "Does not provide live GPS tracking.",
+          "Does not include route optimization.",
+          "Does not support automated dispatching.",
+          "Allows one active assignment per driver.",
+          "Designed exclusively for internal company operations."
+        ],
+        "team": [
+          "Mikhail Respicio",
+          "Hanna",
+          "Kevin",
+          "Kian"
+        ],
+        "galleryCategories": [
+          "Administrative dashboard",
+          "Dispatch management",
+          "Driver management",
+          "Delivery monitoring",
+          "Document archive",
+          "Reports and analytics",
+          "Driver mobile interface"
+        ]
       }
     },
     {
