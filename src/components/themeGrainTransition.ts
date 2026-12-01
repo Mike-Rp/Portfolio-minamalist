@@ -2,6 +2,41 @@ const DURATION = 820;
 const CELL = 7;
 const BAND = 100;
 
+// Document-load entrance shares the theme transition's pixels, band and timing.
+// This runs from the entry point, outside React's StrictMode/remount lifecycle.
+export function revealPageFromPixels() {
+  const overlay = document.getElementById('page-entrance');
+  if (!overlay) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { overlay.remove(); return; }
+  let frame = 0;
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const finish = () => {
+    cancelAnimationFrame(frame);
+    overlay.remove();
+    preference.removeEventListener('change', finish);
+    window.removeEventListener('pagehide', finish);
+  };
+  preference.addEventListener('change', finish);
+  window.addEventListener('pagehide', finish, { once: true });
+  const supported = CSS.supports('mask-composite', 'exclude');
+  let start: number | undefined;
+  const tick = (now: number) => {
+    start ??= now;
+    const progress = Math.min(1, (now - start) / DURATION);
+    try {
+      if (supported) {
+        overlay.style.maskImage = `linear-gradient(white, white), url("${maskAt(progress, innerWidth, innerHeight)}")`;
+        overlay.style.maskComposite = 'exclude';
+        overlay.style.maskSize = '100% 100%';
+        overlay.style.maskRepeat = 'no-repeat';
+      } else overlay.style.opacity = String(1 - progress);
+      if (progress < 1) frame = requestAnimationFrame(tick);
+      else finish();
+    } catch { finish(); }
+  };
+  frame = requestAnimationFrame(tick);
+}
+
 function maskAt(progress: number, width: number, height: number): string {
   if (progress <= 0) return 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg"/%3E';
   const boundary = progress * (height + BAND) - BAND / 2;

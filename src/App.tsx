@@ -18,7 +18,6 @@ import { portraitDitherMask } from './components/portraitDither';
 
 const portraitIntroOnThisLoad = window.location.pathname === '/';
 let portraitIntroUsed = false;
-let pageEntranceUsed = false;
 
 const resumeAssets = import.meta.glob<string>('./assets/resume/*.pdf', { eager: true, query: '?url', import: 'default' });
 const resumeUrl = Object.values(resumeAssets)[0];
@@ -242,19 +241,12 @@ function Statistic({ value, suffix, label, href, pending = false, navigate, redu
 
 export default function App() {
   const reduced = useReducedMotion();
-  const [showPageGrain, setShowPageGrain] = useState(() => !reduced && !pageEntranceUsed);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [pathname, setPathname] = useState(() => window.location.pathname.replace(/\/$/, '') || '/');
   const previousPathname = useRef(pathname);
   const navigate = usePortfolioScroll(pathname, setPathname);
   const openResume = () => { if (resumeUrl) window.open(resumeUrl, '_blank', 'noopener,noreferrer'); };
 
-  useEffect(() => {
-    pageEntranceUsed = true;
-    if (reduced) { setShowPageGrain(false); return; }
-    const timer = setTimeout(() => setShowPageGrain(false), 600);
-    return () => clearTimeout(timer);
-  }, [reduced]);
 
 
   useEffect(() => { const project = pathname.startsWith('/projects/') ? getProjectBySlug(pathname.slice('/projects/'.length)) : undefined; document.title = project ? `${project.name} — Mikhail Respicio — Portfolio` : `${pathname === '/' ? 'Mikhail Respicio' : `${pathname.slice(1).replace(/^[a-z]/, letter => letter.toUpperCase())} — Mikhail Respicio`} — Portfolio`; }, [pathname]);
@@ -267,7 +259,6 @@ export default function App() {
 
   return (
     <>
-    {showPageGrain && <div className="page-entrance-grain" aria-hidden="true" />}
     <ClickSpark sparkColor="currentColor" sparkSize={7} sparkRadius={25} sparkCount={6} sparkWidth={1.4} duration={420} cooldown={600} easing="ease-out" shape="line" randomness={0.1} glow={0} ring={false} layer="front" layerZIndex={30} disabled={reduced} ignoreSelector=".theme-toggle">
     <div className={`site-shell${sidebarCollapsed ? ' sidebar-is-collapsed' : ''}`}>
       <Sidebar onContact={() => navigate('/contact')} collapsed={sidebarCollapsed} onToggleCollapse={() => setSidebarCollapsed(value => !value)} pathname={pathname} navigate={navigate} />
