@@ -1244,6 +1244,84 @@
           }
         ]
       }
+    },
+    {
+      "id": "impostor-game",
+      "name": "Find the Impostor",
+      "category": "Web Application / Interactive Game",
+      "description": "Find the Impostor is an interactive web-based social deduction game designed to bring friends together through an engaging guessing experience. The game encourages players to communicate, think critically, and identify the hidden impostor among the group. With a focus on intuitive navigation, responsive interfaces, and accessible gameplay, the project demonstrates the combination of creative interface design, interactive game mechanics, and modern web development.",
+      "about": "Find the Impostor is an interactive web-based social deduction game designed to bring friends together through an engaging guessing experience. The game encourages players to communicate, think critically, and identify the hidden impostor among the group. With a focus on intuitive navigation, responsive interfaces, and accessible gameplay, the project demonstrates the combination of creative interface design, interactive game mechanics, and modern web development.",
+      "role": "",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Motion"
+      ],
+      "imagePath": null,
+      "imageFit": "contain",
+      "imagePosition": "center",
+      "gallery": [
+        "/projects/software/impostor-game/game-home.png"
+      ],
+      "projectUrl": "https://findtheimpostorgame.vercel.app/",
+      "repositoryUrl": null,
+      "detailPageUrl": "/projects/impostor-game",
+      "placeholder": false,
+      "featured": false,
+      "credits": null,
+      "source": "Project information supplied by Mikhail; technologies verified against private project package.json and category data in src/App.tsx; landing screen captured from live application.",
+      "plannedImagePath": "/projects/software/impostor-game/cover.webp",
+      "logo": "/projects/software/impostor-game/thumbnail.png",
+      "coverImage": "/projects/software/impostor-game/game-home.png",
+      "navigationLabel": "Find the Impostor",
+      "slug": "impostor-game",
+      "details": {
+        "purpose": "",
+        "problem": "",
+        "solution": "",
+        "year": null,
+        "features": [],
+        "process": [],
+        "tools": [],
+        "deliverables": [],
+        "prototypeUrl": null,
+        "contributions": []
+      },
+      "shortDescription": "An interactive social deduction game that challenges players to identify the hidden impostor through communication, observation, and strategic thinking.",
+      "thumbnailImage": "/projects/software/impostor-game/thumbnail.png",
+      "detailContent": {
+        "overview": [
+          "Find the Impostor is an interactive web-based social deduction game designed to bring friends together through an engaging guessing experience. The game encourages players to communicate, think critically, and identify the hidden impostor among the group. With a focus on intuitive navigation, responsive interfaces, and accessible gameplay, the project demonstrates the combination of creative interface design, interactive game mechanics, and modern web development."
+        ],
+        "features": [
+          "Category-based word and clue selection",
+          "Social deduction through communication and observation",
+          "Interactive browser-based game interface"
+        ],
+        "highlights": [
+          "Web application for a shared social guessing experience",
+          "Responsive interface with motion-enhanced presentation"
+        ],
+        "builtWith": [
+          {
+            "name": "React"
+          },
+          {
+            "name": "TypeScript"
+          },
+          {
+            "name": "Vite"
+          },
+          {
+            "name": "Tailwind CSS"
+          },
+          {
+            "name": "Motion"
+          }
+        ]
+      }
     }
   ],
   "creative": [
@@ -1617,45 +1695,6 @@
         "contributions": []
       },
       "thumbnailImage": "/projects/creative/bloom-haven/thumbnail.png"
-    },
-    {
-      "id": "impostor-game",
-      "name": "Impostor Game",
-      "category": "UI Design",
-      "description": "",
-      "about": "",
-      "role": "",
-      "technologies": [],
-      "imagePath": null,
-      "imageFit": "contain",
-      "imagePosition": "center",
-      "gallery": [],
-      "projectUrl": null,
-      "repositoryUrl": null,
-      "detailPageUrl": "/projects/impostor-game",
-      "placeholder": true,
-      "featured": false,
-      "credits": null,
-      "source": "Project title supplied by Mikhail; additional information pending.",
-      "plannedImagePath": "/projects/creative/impostor-game/cover.webp",
-      "logo": "/projects/creative/impostor-game/thumbnail.png",
-      "coverImage": "/projects/creative/impostor-game/cover.png",
-      "navigationLabel": "Impostor Game",
-      "slug": "impostor-game",
-      "details": {
-        "purpose": "",
-        "problem": "",
-        "solution": "",
-        "year": null,
-        "features": [],
-        "process": [],
-        "tools": [],
-        "deliverables": [],
-        "prototypeUrl": null,
-        "contributions": []
-      },
-      "shortDescription": "A game interface concept featuring a playful visual experience.",
-      "thumbnailImage": "/projects/creative/impostor-game/thumbnail.png"
     }
   ],
   "reservedCreativeProject": {
@@ -1673,12 +1712,12 @@
     "digital-modern-pos",
     "gwa-calculator",
     "casinodrop",
-    "tech-service-ph"
+    "tech-service-ph",
+    "impostor-game"
   ],
   "creativeShowcaseIds": [
     "computer-society",
     "icea",
-    "bloom-haven",
-    "impostor-game"
+    "bloom-haven"
   ]
 }
