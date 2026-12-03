@@ -41,6 +41,8 @@ const DriftWall = ({
   const containerRef = useRef(null);
   const planeRef = useRef(null);
   const trackRefs = useRef([]);
+  const sequenceRefs = useRef([]);
+  const previousHeightsRef = useRef([]);
   const rafRef = useRef(null);
 
   const offsetsRef = useRef([]);
@@ -52,6 +54,7 @@ const DriftWall = ({
   const lastTsRef = useRef(null);
 
   const [containerHeight, setContainerHeight] = useState(600);
+  const [sequenceHeights, setSequenceHeights] = useState([]);
   const [activeId, setActiveId] = useState(null);
   const activeIdRef = useRef(null);
   const [reduced, setReduced] = useState(false);
@@ -82,12 +85,25 @@ const DriftWall = ({
 
   const columnMeta = useMemo(() => {
     const unit = tileHeight + gap;
-    return columnItems.map(col => {
-      const copyHeight = Math.max(unit, col.length * unit);
-      const copies = Math.max(2, Math.ceil((containerHeight * 1.6) / copyHeight) + 1);
+    return columnItems.map((col, c) => {
+      const copyHeight = sequenceHeights[c] || Math.max(unit, col.length * unit);
+      // One copy before the viewing window, one full wrap, and enough trailing
+      // copies to fill the perspective-expanded window at every phase.
+      const copies = Math.max(3, Math.ceil((containerHeight * 1.6) / copyHeight) + 2);
       return { copyHeight, copies };
     });
-  }, [columnItems, tileHeight, gap, containerHeight]);
+  }, [columnItems, tileHeight, gap, containerHeight, sequenceHeights]);
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const heights = columnItems.map((_, c) => sequenceRefs.current[c]?.offsetHeight || 0);
+      setSequenceHeights(previous => previous.length === heights.length && heights.every((height, c) => height === previous[c]) ? previous : heights);
+    };
+    const observer = new ResizeObserver(measure);
+    sequenceRefs.current.slice(0, columnItems.length).forEach(sequence => { if (sequence) observer.observe(sequence); });
+    measure();
+    return () => observer.disconnect();
+  }, [columnItems, tileHeight, gap]);
 
   useLayoutEffect(() => {
     if (!containerRef.current) return;
@@ -106,10 +122,17 @@ const DriftWall = ({
     });
   }, [columnItems, speed, direction, variance]);
 
-  useEffect(() => {
-    offsetsRef.current = columnMeta.map((meta, c) => meta.copyHeight * ((c * 0.37) % 1));
-    velocitiesRef.current = columnItems.map(() => 0);
-  }, [columnMeta, columnItems]);
+  useLayoutEffect(() => {
+    offsetsRef.current = columnMeta.map((meta, c) => {
+      const previousHeight = previousHeightsRef.current[c];
+      const phase = previousHeight ? (offsetsRef.current[c] ?? 0) / previousHeight : (c * 0.37) % 1;
+      const offset = ((phase % 1) + 1) % 1 * meta.copyHeight;
+      if (trackRefs.current[c]) trackRefs.current[c].style.transform = `translate3d(0, ${-offset}px, 0)`;
+      return offset;
+    });
+    velocitiesRef.current = columnMeta.map((_, c) => velocitiesRef.current[c] ?? 0);
+    previousHeightsRef.current = columnMeta.map(meta => meta.copyHeight);
+  }, [columnMeta]);
 
   const applyPlaneTransform = useCallback(
     (px, py) => {
@@ -281,11 +304,11 @@ const DriftWall = ({
           const meta = columnMeta[c];
           const copies = Array.from({ length: meta.copies });
           return (
-            <div className="drift-wall__col" key={`col-${c}`}>
+            <div className="drift-wall__col" key={`col-${c}`} style={{ '--dw-sequence-height': `${meta.copyHeight}px` }}>
               <div className="drift-wall__track" ref={el => (trackRefs.current[c] = el)}>
-                {copies.map((_, copyIndex) =>
-                  col.map((item, itemIndex) => renderTile(item, `${c}-${copyIndex}-${itemIndex}`, c))
-                )}
+                {copies.map((_, copyIndex) => <div className="drift-wall__sequence" key={copyIndex} ref={copyIndex === 0 ? el => { sequenceRefs.current[c] = el; } : undefined}>
+                  {col.map((item, itemIndex) => renderTile(item, `${c}-${copyIndex}-${itemIndex}`, c))}
+                </div>)}
               </div>
             </div>
           );

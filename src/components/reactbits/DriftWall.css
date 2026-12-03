@@ -30,6 +30,7 @@
   left: 50%;
   display: flex;
   flex-direction: row;
+  height: 100%;
   transform-style: preserve-3d;
   cursor: pointer;
   transform-origin: 50% 50%;
@@ -43,10 +44,20 @@
 }
 
 .drift-wall__track {
+  position: absolute;
+  top: calc(-1 * var(--dw-sequence-height));
+  left: 0;
+  right: 0;
   display: flex;
   flex-direction: column;
   will-change: transform;
   transform-style: preserve-3d;
+}
+
+.drift-wall__sequence {
+  display: flex;
+  flex-direction: column;
+  flex: none;
 }
 
 .drift-wall__tile {
