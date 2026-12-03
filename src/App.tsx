@@ -1,8 +1,9 @@
+import { applySeo } from './seo/applySeo';
 import BackToTop from './components/BackToTop';
 import ImageLightbox from './components/ImageLightbox';
 import PortfolioFooter from './components/PortfolioFooter';
 import { lockPageScroll, usePortfolioScroll } from './scroll/usePortfolioScroll';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import HalftoneReveal from './components/reactbits/HalftoneReveal';
 import SplitText from './components/reactbits/SplitText';
 import CountUp from './components/reactbits/CountUp';
@@ -11,12 +12,12 @@ import PortfolioActionButton from './components/PortfolioActionButton';
 import DayNightToggle from './components/DayNightToggle';
 import AnimatedList from './components/reactbits/AnimatedList';
 import HomepageSections from './components/HomepageSections';
-import PortfolioPages from './components/PortfolioPages';
 import { footerLinks } from './content/socialLinks';
-import { getProjectBySlug } from './projectData';
 import ScrollReveal from './components/ScrollReveal';
 import profilePhoto from '../imageprofileportfolio.png';
 import { portraitDitherMask } from './components/portraitDither';
+
+const PortfolioPages = lazy(() => import('./components/PortfolioPages'));
 
 const portraitIntroOnThisLoad = window.location.pathname === '/';
 let portraitIntroUsed = false;
@@ -251,11 +252,22 @@ export default function App() {
 
 
 
-  useEffect(() => { const project = pathname.startsWith('/projects/') ? getProjectBySlug(pathname.slice('/projects/'.length)) : undefined; document.title = project ? `${project.name} — Mikhail Respicio — Portfolio` : `${pathname === '/' ? 'Mikhail Respicio' : `${pathname.slice(1).replace(/^[a-z]/, letter => letter.toUpperCase())} — Mikhail Respicio`} — Portfolio`; }, [pathname]);
+  useEffect(() => { applySeo(pathname); }, [pathname]);
   useEffect(() => {
     if (previousPathname.current === pathname) return;
     previousPathname.current = pathname;
-    document.querySelector<HTMLElement>('.portfolio-page-header h1, #hero-title')?.focus({ preventScroll: true });
+    const focusHeading = () => {
+      const heading = document.querySelector<HTMLElement>('.portfolio-page h1, #hero-title');
+      if (!heading) return false;
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      return true;
+    };
+    if (focusHeading()) return;
+    const observer = new MutationObserver(() => { if (focusHeading()) observer.disconnect(); });
+    observer.observe(document.querySelector('.main-page-body') || document.body, { childList: true, subtree: true });
+    const timeout = setTimeout(() => observer.disconnect(), 3000);
+    return () => { observer.disconnect(); clearTimeout(timeout); };
   }, [pathname]);
 
 
@@ -306,7 +318,7 @@ export default function App() {
           </ScrollReveal>
         </section>
         <HomepageSections navigate={navigate} />
-        </> : <PortfolioPages pathname={pathname} navigate={navigate} reduced={reduced} />}
+        </> : <Suspense fallback={<div className="portfolio-page" aria-busy="true" aria-label="Loading page" />}><PortfolioPages pathname={pathname} navigate={navigate} reduced={reduced} /></Suspense>}
         </div>
         <PortfolioFooter />
         <ImageLightbox />

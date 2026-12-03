@@ -1570,57 +1570,83 @@
         "screens": [
           {
             "title": "Home",
-            "image": "/projects/creative/icea/screens/icea-home-page.png"
+            "image": "/projects/creative/icea/screens/icea-home-page.png",
+            "width": 360,
+            "height": 640
           },
           {
             "title": "Popular",
-            "image": "/projects/creative/icea/screens/icea-popular.png"
+            "image": "/projects/creative/icea/screens/icea-popular.png",
+            "width": 360,
+            "height": 640
           },
           {
             "title": "Cart",
-            "image": "/projects/creative/icea/screens/icea-add-to-cart.png"
+            "image": "/projects/creative/icea/screens/icea-add-to-cart.png",
+            "width": 360,
+            "height": 640
           },
           {
             "title": "Notifications",
-            "image": "/projects/creative/icea/screens/icea-notif.png"
+            "image": "/projects/creative/icea/screens/icea-notif.png",
+            "width": 360,
+            "height": 640
           },
           {
             "title": "Profile",
-            "image": "/projects/creative/icea/screens/icea-profile.png"
+            "image": "/projects/creative/icea/screens/icea-profile.png",
+            "width": 360,
+            "height": 640
           }
         ],
         "boards": [
           {
             "title": "Main phone mockup",
-            "image": "/projects/creative/icea/boards/rectangle-51.png"
+            "image": "/projects/creative/icea/boards/rectangle-51.png",
+            "width": 1356,
+            "height": 1270
           },
           {
             "title": "Presentation banner",
-            "image": "/projects/creative/icea/boards/frame-67.png"
+            "image": "/projects/creative/icea/boards/frame-67.png",
+            "width": 1356,
+            "height": 376
           },
           {
             "title": "Visual identity banner",
-            "image": "/projects/creative/icea/boards/frame-68.png"
+            "image": "/projects/creative/icea/boards/frame-68.png",
+            "width": 1356,
+            "height": 376
           },
           {
             "title": "UI component presentation",
-            "image": "/projects/creative/icea/boards/prototype.png"
+            "image": "/projects/creative/icea/boards/prototype.png",
+            "width": 933,
+            "height": 694
           },
           {
             "title": "Interface details",
-            "image": "/projects/creative/icea/boards/frame-69.png"
+            "image": "/projects/creative/icea/boards/frame-69.png",
+            "width": 397,
+            "height": 694
           },
           {
             "title": "Design presentation",
-            "image": "/projects/creative/icea/boards/gr49.png"
+            "image": "/projects/creative/icea/boards/gr49.png",
+            "width": 1356,
+            "height": 1270
           },
           {
             "title": "Component board",
-            "image": "/projects/creative/icea/boards/frame-70.png"
+            "image": "/projects/creative/icea/boards/frame-70.png",
+            "width": 1356,
+            "height": 837
           },
           {
             "title": "Additional mobile presentation",
-            "image": "/projects/creative/icea/boards/gr50.png"
+            "image": "/projects/creative/icea/boards/gr50.png",
+            "width": 1356,
+            "height": 1270
           }
         ],
         "video": "/projects/creative/icea/media/vid123.mp4"

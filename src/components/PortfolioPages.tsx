@@ -7,6 +7,7 @@ import ProjectsShowcase from './ProjectsShowcase';
 import ScrollReveal from './ScrollReveal';
 import ProjectDetailPage from './ProjectDetailPage';
 import { getProjectBySlug } from '../projectData';
+import { footerLinks } from '../content/socialLinks';
 
 type Props = { pathname: string; navigate: (path: string) => void; reduced: boolean };
 
@@ -92,8 +93,7 @@ export default function PortfolioPages({ pathname, navigate, reduced }: Props) {
 
   if (pathname === '/contact') return <PageFrame title="Contact" navigate={navigate}>
     <section className="page-section" aria-labelledby="contact-page-title"><ScrollReveal><h2 id="contact-page-title">Connect</h2>
-      <a className="page-contact-row" href="https://github.com/Mike-Rp" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span>github.com/Mike-Rp ↗</span></a>
-      <p className="page-empty">Email and LinkedIn details have not been added yet.</p>
+      {footerLinks.map(link => <a className="page-contact-row" key={link.href} href={link.href} target={link.href.startsWith('https:') ? '_blank' : undefined} rel={link.href.startsWith('https:') ? 'noopener noreferrer' : undefined}><span>{link.label}</span><span>{link.href.replace(/^mailto:|^https?:\/\//, '')}</span></a>)}
     </ScrollReveal>
     </section>
   </PageFrame>;

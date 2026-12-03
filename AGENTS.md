@@ -12,3 +12,7 @@
 - Always test light and dark modes on mobile and desktop after changes.
 - Back navigation must respect the originating page, preserving scroll positions and relevant query/filter state. Never assume a project was opened from All Projects.
 - Every update must retain responsive layouts and consistent centralized theme styling.
+
+- Every new public page must have unique SEO metadata in src/seo/pages.mjs. Every indexable project must remain in the shared selected project collection so the build includes it in the sitemap.
+- Maintain accurate structured data and verified canonical/social URLs. Never invent credentials, ratings, verification tokens, or indexing guarantees.
+- Always verify mobile responsiveness and both themes. Preserve contextual navigation, image lightbox behavior, and scroll restoration when changing SEO or rendering.

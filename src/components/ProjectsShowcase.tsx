@@ -220,10 +220,10 @@ export default function ProjectsShowcase({ navigate }: { navigate: (path: string
 
   return <div ref={rootRef} className="projects-showcase" aria-label="Portfolio projects">
     <ProjectNavigation showcaseRef={rootRef} bindings={bindings} />
-    <section ref={softwareRef} className="showcase-section software-section" aria-labelledby="software-showcase-title">
+    <section id="building-software" ref={softwareRef} className="showcase-section software-section" aria-labelledby="software-showcase-title">
       <SectionHeading /><div className="software-showcase-list">{softwareProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} navigate={navigate} />)}</div>
     </section>
-    <section ref={designRef} className="showcase-section creative-section" aria-labelledby="design-showcase-title">
+    <section id="creative-design" ref={designRef} className="showcase-section creative-section" aria-labelledby="design-showcase-title">
       <SectionHeading design />
       <div className="software-showcase-list">{creativeProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} navigate={navigate} design />)}</div>
     </section>

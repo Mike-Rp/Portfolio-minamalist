@@ -1,0 +1,9 @@
+{
+  "origin": "https://www.respiciomikhail.site",
+  "name": "Mikhail Respicio",
+  "roles": ["Software Developer", "UI/UX Designer", "Graphic Designer"],
+  "profileImage": "/seo/profile.png",
+  "sharingImage": "/seo/social-preview.png",
+  "sameAs": ["https://github.com/Mike-Rp"],
+  "skills": ["Web Development", "UI/UX Design", "Graphic Design", "React", "TypeScript", "Figma", "Adobe Photoshop", "Adobe Illustrator"]
+}
