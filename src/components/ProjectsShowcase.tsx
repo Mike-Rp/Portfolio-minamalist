@@ -28,6 +28,9 @@ function Preview({ project, index, design = false }: { project: PortfolioProject
 function ProjectCard({ project, index, design = false, navigate }: { project: PortfolioProject; index: number; design?: boolean; navigate: (path: string) => void }) {
   const destination = project.detailPageUrl!;
   const description = getProjectShortDescription(project);
+  const tags = design
+    ? project.detailContent?.builtWith?.map(tool => tool.name) ?? [...new Set([...project.technologies, ...(project.details?.tools || [])])]
+    : project.technologies;
   const label = <>View Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" /></svg></>;
   return <article className={`software-showcase-card${design ? ' creative-project-card' : ''}`} id={`showcase-${project.id}`} aria-labelledby={`project-${project.id}`}>
     <Preview project={project} index={index} design={design} />
@@ -36,7 +39,7 @@ function ProjectCard({ project, index, design = false, navigate }: { project: Po
       {design && <p className="showcase-category">{project.category}</p>}
       {description && <p className="showcase-description">{description}</p>}
       <div className="showcase-card-bottom">
-        <ul className="showcase-tags" aria-label="Technologies">{project.technologies.map(tag => <li key={tag}>{tag}</li>)}</ul>
+        <ul className="showcase-tags" aria-label={design ? 'Design tools' : 'Technologies'}>{tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
         <a className="showcase-project-action" href={destination} onClick={event => {
           if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
           event.preventDefault(); navigate(destination);
