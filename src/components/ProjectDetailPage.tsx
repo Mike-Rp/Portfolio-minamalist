@@ -7,6 +7,7 @@ import './StackSkillsPage.css';
 import './ProjectDetailPage.css';
 import './ComputerSocietyShowcase.css';
 
+const BloomHavenCaseStudy = lazy(() => import('./BloomHavenCaseStudy'));
 const IceaShowcase = lazy(() => import('./IceaShowcase'));
 const ComputerSocietyShowcase = lazy(() => import('./ComputerSocietyShowcase'));
 
@@ -47,6 +48,7 @@ export default function ProjectDetailPage({ project, navigate }: Props) {
   const highlights = content?.highlights ?? [...(details?.contributions || []), ...(details?.deliverables || [])];
   const knownSkills = new Map(skillGroups.flatMap(group => group.skills).map(skill => [skill.name, skill]));
   const builtWith = content?.builtWith ?? [...new Set([...project.technologies, ...(details?.tools || [])])].map(name => ({ ...knownSkills.get(name === 'CSS' ? 'CSS3' : name), name }));
+  if (project.id === 'bloom-haven') return <Suspense fallback={<article className="portfolio-page" aria-label="Loading Bloom Haven case study" />}><BloomHavenCaseStudy project={project} navigate={navigate} /></Suspense>;
   return <article className={`portfolio-page project-detail-page${interactive ? ' computer-society-detail' : ''}`}>
     <header className="portfolio-page-header project-detail-header">
       <Link href={`/projects#showcase-${project.id}`} navigate={navigate}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14" /></svg>All projects</Link>
