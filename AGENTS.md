@@ -8,3 +8,7 @@
 - Prioritize accessibility, visible keyboard focus, touch targets, reduced motion, performance, and usability.
 - Reuse shared scrolling, navigation, media viewers, and global controls rather than creating competing implementations.
 - Run the production build and report verification limits honestly.
+
+- Always test light and dark modes on mobile and desktop after changes.
+- Back navigation must respect the originating page, preserving scroll positions and relevant query/filter state. Never assume a project was opened from All Projects.
+- Every update must retain responsive layouts and consistent centralized theme styling.

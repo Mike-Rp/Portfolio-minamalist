@@ -1,3 +1,4 @@
+import ProjectBackLink from './ProjectBackLink';
 import type { PortfolioProject } from '../projectData';
 import ScrollReveal from './ScrollReveal';
 import './BloomHavenCaseStudy.css';
@@ -6,7 +7,7 @@ export default function BloomHavenCaseStudy({project,navigate}:{project:Portfoli
  const link=(path:string)=>({href:path,onClick:(e:React.MouseEvent<HTMLAnchorElement>)=>{if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();navigate(path);}}});
  const artwork=(index:number,eager=false)=><figure><a href={project.gallery[index]} data-image-gallery-link aria-label={`Open full-resolution artwork: ${captions[index]}`}><img src={project.gallery[index]} alt={captions[index]} loading={eager?'eager':'lazy'} /></a><figcaption>{captions[index]} ↗</figcaption></figure>;
  return <article className="portfolio-page bloom-case">
-  <a className="project-detail-text-link" {...link('/projects#showcase-bloom-haven')}>← All projects</a>
+  <ProjectBackLink navigate={navigate} />
   <header className="bloom-hero"><ScrollReveal><p className="bloom-eyebrow">01 / UI/UX DESIGN · ECOMMERCE APP</p><h1>Bloom Haven</h1><p className="bloom-lead">A considered mobile shopping concept, expressed through a soft visual identity and a cohesive family of interfaces.</p><dl><div><dt>Discipline</dt><dd>Mobile UI/UX design</dd></div><div><dt>Project</dt><dd>UI design concept</dd></div><div><dt>Designer</dt><dd>Mikhail Respicio</dd></div></dl></ScrollReveal>{artwork(1,true)}</header>
   <section><ScrollReveal><p className="bloom-eyebrow">02 / PROJECT OVERVIEW</p><h2>A softer approach to discovery.</h2><p>Bloom Haven is an ecommerce application UI design concept exploring product discovery, favorites, and account navigation. The original presentation brings a consistent visual language to mobile shopping screens, interface components, and branded mockups.</p><p>This case study presents the interface designs and their intended interactions, rather than a developed or commercially deployed shopping application.</p></ScrollReveal></section>
   <section><ScrollReveal><p className="bloom-eyebrow">03 / DESIGN DIRECTION</p><h2>Soft color. Clear structure.</h2><p>The original identity pairs blush-pink surfaces with dark text and white space. The typography board identifies Poppins for the interface, while the wordmark uses a contrasting serif treatment. Rounded product imagery and repeated card patterns create continuity across the screens.</p></ScrollReveal>{artwork(2)}<div className="bloom-art-pair">{artwork(3)}{artwork(4)}</div></section>

@@ -1,3 +1,4 @@
+import { usePageExpansion } from '../scroll/usePageExpansion';
 import ContributionCalendar from './ContributionCalendar';
 import ExperiencePreview from './ExperienceRows';
 import { useEffect, useState } from 'react';
@@ -15,7 +16,7 @@ function SectionHeading({ id, children, count }: { id: string; children: string;
 }
 
 function ExperienceSection() {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, toggleExpanded] = usePageExpansion('home-experience');
   useEffect(() => {
     const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => cancelAnimationFrame(frame);
@@ -26,7 +27,7 @@ function ExperienceSection() {
     <div id="experience-list">
       <ExperiencePreview limit={expanded ? experience.length : 3} />
     </div>
-    <button className="editorial-more" type="button" aria-expanded={expanded} aria-controls="experience-list" onClick={() => setExpanded(value => !value)}>{expanded ? 'Show less' : `+ ${experience.length - 3} more`}</button>
+    <button className="editorial-more" type="button" aria-expanded={expanded} aria-controls="experience-list" onClick={toggleExpanded}>{expanded ? 'Show less' : `+ ${experience.length - 3} more`}</button>
     <div className="education-block">
       <h3 className="editorial-subheading">Education</h3>
       <div className="experience-row"><div><h4>BS Information Technology</h4><p>STI College</p></div><time>2023</time></div>
@@ -40,7 +41,7 @@ function ProjectArrow() {
 }
 
 function ProjectsSection({ navigate }: { navigate: (path: string) => void }) {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, toggleExpanded] = usePageExpansion('home-projects');
   useEffect(() => {
     const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => cancelAnimationFrame(frame);
@@ -60,7 +61,7 @@ function ProjectsSection({ navigate }: { navigate: (path: string) => void }) {
         <ProjectArrow />
       </a>)}
     </div>
-    <button className="editorial-more" type="button" aria-expanded={expanded} aria-controls="projects-list" onClick={() => setExpanded(value => !value)}>{expanded ? 'Show less' : `+ ${projects.length - 3} more`}</button>
+    <button className="editorial-more" type="button" aria-expanded={expanded} aria-controls="projects-list" onClick={toggleExpanded}>{expanded ? 'Show less' : `+ ${projects.length - 3} more`}</button>
     </ScrollReveal>
   </section>;
 }

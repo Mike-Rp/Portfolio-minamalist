@@ -1,3 +1,4 @@
+import ProjectBackLink from './ProjectBackLink';
 import { lazy, Suspense, useState, type ReactNode } from 'react';
 import { allCreativeProjects, getProjectShortDescription, type PortfolioProject } from '../projectData';
 import { skillGroups } from '../content/skills';
@@ -12,12 +13,6 @@ const IceaShowcase = lazy(() => import('./IceaShowcase'));
 const ComputerSocietyShowcase = lazy(() => import('./ComputerSocietyShowcase'));
 
 type Props = { project: PortfolioProject; navigate: (path: string) => void };
-function Link({ href, navigate, children, className = 'project-detail-text-link' }: { href: string; navigate: Props['navigate']; children: ReactNode; className?: string }) {
-  return <a className={className} href={href} onClick={event => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault(); navigate(href);
-  }}>{children}</a>;
-}
 function Image({ src, alt, cover = false }: { src: string | null; alt: string; cover?: boolean }) {
   const [failed, setFailed] = useState(false);
   return src && !failed ? <img src={src} alt={alt} loading={cover ? 'eager' : 'lazy'} onError={() => setFailed(true)} />
@@ -51,7 +46,7 @@ export default function ProjectDetailPage({ project, navigate }: Props) {
   if (project.id === 'bloom-haven') return <Suspense fallback={<article className="portfolio-page" aria-label="Loading Bloom Haven case study" />}><BloomHavenCaseStudy project={project} navigate={navigate} /></Suspense>;
   return <article className={`portfolio-page project-detail-page${interactive ? ' computer-society-detail' : ''}`}>
     <header className="portfolio-page-header project-detail-header">
-      <Link href={`/projects#showcase-${project.id}`} navigate={navigate}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14" /></svg>All projects</Link>
+      <ProjectBackLink navigate={navigate} />
       {interactive && <Suspense fallback={<div className="computer-society-showcase" aria-label="Loading Computer Society showcase" />}><ComputerSocietyShowcase project={project} /></Suspense>}
       <ScrollReveal><h1 tabIndex={-1}>{study?.title || project.name}</h1>
       {description && <p className="project-detail-intro">{description}</p>}
