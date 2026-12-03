@@ -1,3 +1,4 @@
+import ImageLightbox from './components/ImageLightbox';
 import PortfolioFooter from './components/PortfolioFooter';
 import { lockPageScroll, usePortfolioScroll } from './scroll/usePortfolioScroll';
 import { useEffect, useRef, useState } from 'react';
@@ -307,6 +308,7 @@ export default function App() {
         </> : <PortfolioPages pathname={pathname} navigate={navigate} reduced={reduced} />}
         </div>
         <PortfolioFooter />
+        <ImageLightbox />
       </main>
     </div>
     </ClickSpark>

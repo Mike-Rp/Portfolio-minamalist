@@ -67,7 +67,7 @@ export default function ProjectDetailPage({ project, navigate }: Props) {
     {project.id === 'icea' && project.iceaMedia && <Suspense fallback={null}><IceaShowcase media={project.iceaMedia} /></Suspense>}
     <List title="Features" items={features} />
     <List title="Highlights" items={highlights} />
-    {project.id === 'impostor-game' && <Section title="Application showcase"><div className="project-detail-gallery">{project.gallery.map(src => <a key={src} href={src} target="_blank" rel="noopener noreferrer"><img src={src} alt="Find the Impostor live application landing screen" loading="lazy" /></a>)}</div></Section>}
+    {project.id === 'impostor-game' && <Section title="Application showcase"><div className="project-detail-gallery">{project.gallery.map(src => <a key={src} href={src} data-image-gallery-link><img src={src} alt="Find the Impostor live application landing screen" loading="lazy" /></a>)}</div></Section>}
     {builtWith.length > 0 && <Section title={allCreativeProjects.some(item => item.id === project.id) ? 'Designed With' : 'Built With'}>{content?.builtWithLabel && <p className="project-detail-presentation-label">{content.builtWithLabel}</p>}<ul className="stack-skills-tags">{builtWith.map(item => <li className="stack-skills-tag" key={item.name}>{item.icon && <img src={item.icon} className={item.ink ? 'is-ink' : undefined} alt="" width={18} height={18} loading="lazy" />}<span>{item.name}</span></li>)}</ul></Section>}
 
   </article>;

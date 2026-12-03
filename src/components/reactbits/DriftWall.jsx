@@ -272,7 +272,7 @@ const DriftWall = ({
     };
     if (item.href) {
       return (
-        <a key={id} href={item.href} target="_blank" rel="noreferrer noopener" {...commonProps}>
+        <a key={id} href={item.href} data-image-gallery-link {...commonProps}>
           {inner}
         </a>
       );

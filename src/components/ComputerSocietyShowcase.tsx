@@ -27,7 +27,7 @@ export default function ComputerSocietyShowcase({ project }: { project: Portfoli
         : <Lanyard {...project.lanyard} orientation="portrait" imageFit="contain" finish="glossy" metal="silver" size={.6} strapLength={.26} strapWidth={.65} damping={.7} elasticity={.4} breeze={reduced ? 0 : .12} intro={!reduced} onUnsupported={() => setUnsupported(true)} />}
     </div>
     <div className={`computer-society-drift${reduced ? ' is-reduced' : ''}`}>
-      {reduced ? <div className="computer-society-static-gallery" aria-label="Computer Society artwork" data-native-scroll>{artwork.map(item => <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer"><img src={item.image} alt={item.title} loading="lazy" width={150} height={150} /></a>)}</div>
+      {reduced ? <div className="computer-society-static-gallery" aria-label="Computer Society artwork" data-native-scroll>{artwork.map(item => <a key={item.href} href={item.href} data-image-gallery-link><img src={item.image} alt={item.title} loading="lazy" width={150} height={150} /></a>)}</div>
         : <DriftWall items={artwork} columns={mobile ? 2 : 3} tileWidth={mobile ? 135 : 150} tileHeight={mobile ? 180 : 200} gap={12} radius={8} tilt={mobile ? 8 : 16} turn={mobile ? -6 : -14} perspective={1200} depth={mobile ? 40 : 100} speed={24} direction="up" variance={.35} parallax={mobile ? 0 : .4} pauseOnHover lift={40} fade={.35} dim={.9} grayscale={false} overlayColor="transparent" />}
     </div>
   </div>;

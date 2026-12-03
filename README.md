@@ -24,3 +24,6 @@ Open the local URL printed by Vite. Run `npm run build` for a production build.
 - An About section for **More about me**.
 
 Until these are supplied, the controls explain what is missing instead of navigating to a placeholder destination. The About, Projects, Experience, and Contact sidebar items are labels for future phases.
+
+## Image inspection standard
+Image inspection uses the shared ImageLightbox in the application layout. Link gallery thumbnails to their full-resolution image URL; the global viewer intercepts image links and groups them within the nearest article or data-image-gallery container. Do not use raw-image new-tab handlers. External project, repository, and social links retain normal navigation.
