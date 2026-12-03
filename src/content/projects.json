@@ -550,7 +550,14 @@
       "description": "",
       "about": "",
       "role": "",
-      "technologies": [],
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Supabase",
+        "PostgreSQL"
+      ],
       "imagePath": null,
       "imageFit": "contain",
       "imagePosition": "center",
@@ -1248,7 +1255,11 @@
       "description": "Graphic design work for Computer Society, including social media designs, sports banners, and organization shirts.",
       "about": "Graphic design work for Computer Society, including social media designs, sports banners, and organization shirts.",
       "role": "Designer",
-      "technologies": [],
+      "technologies": [
+        "Figma",
+        "Adobe Photoshop",
+        "Adobe Illustrator"
+      ],
       "imagePath": "/projects/creative/computer-society/computer-society-01.png",
       "imageFit": "contain",
       "imagePosition": "center",
