@@ -4,22 +4,23 @@
       "id": "ocaa",
       "name": "OCAA — One Call Away Appointment System",
       "category": "Building Software",
-      "shortDescription": "Medical appointment booking system designed to simplify scheduling and improve accessibility.",
-      "description": "A group thesis project for booking medical appointments, updated to simplify scheduling and improve accessibility.",
-      "about": "The One Call Away Appointment (OCAA) system is a health appointment website created to make medical scheduling simple, fast, and reliable. It was originally developed by our group of four members as part of our thesis project, aiming to provide an easier way for patients to connect with doctors and manage their medical appointments online. This current version of OCAA is an improved and more advanced update of our original thesis project. We enhanced its design, usability, and features to make it more accessible, especially for elderly users and those who are not familiar with technology. The system focuses on convenience by reducing unnecessary steps and making appointment booking clear and effortless. Through this project, our goal is to create a practical and user-friendly platform that bridges the gap between patients and healthcare providers. By combining innovation and care, OCAA represents our commitment to improving digital healthcare access for everyone.",
+      "shortDescription": "A web-based healthcare appointment and patient management system.",
+      "description": "A web-based healthcare appointment and patient management system.",
+      "about": "One Call Away Appointment (OCAA) is a web-based healthcare appointment system designed to simplify access to local medical services. The project brings patient registration, appointment information, doctor-related information, and administrative interfaces into a centralized platform.\n\nDeveloped collaboratively as an academic project.\n\nSome appointment dashboard elements use sample data; not every appointment feature is fully integrated with the backend.",
       "role": "Full-Stack Developer & UI/UX Designer",
       "technologies": [
         "HTML5",
         "CSS3",
         "JavaScript",
-        "SQL",
-        "Figma"
+        "Tailwind CSS",
+        "PHP",
+        "MySQL"
       ],
       "imagePath": null,
       "imageFit": "contain",
       "imagePosition": "center",
       "gallery": [],
-      "projectUrl": null,
+      "projectUrl": "https://ocaaprjct.ct.ws/",
       "repositoryUrl": null,
       "detailPageUrl": "/projects/ocaa",
       "placeholder": false,
@@ -44,7 +45,57 @@
         "prototypeUrl": null,
         "contributions": []
       },
-      "thumbnailImage": "/projects/software/ocaa/thumbnail.png"
+      "thumbnailImage": "/projects/software/ocaa/thumbnail.png",
+      "projectType": "Collaborative Academic Project",
+      "detailContent": {
+        "overview": [
+          "One Call Away Appointment (OCAA) is a web-based healthcare appointment system designed to simplify access to local medical services. The project brings patient registration, appointment information, doctor-related information, and administrative interfaces into a centralized platform.",
+          "Developed collaboratively as an academic project.",
+          "Some appointment dashboard elements use sample data; not every appointment feature is fully integrated with the backend."
+        ],
+        "features": [
+          "Patient registration and login",
+          "Phone number-based account authentication",
+          "Appointment dashboard",
+          "Appointment status and history interfaces",
+          "Medical professional information",
+          "Appointment reminders interface",
+          "Separate administrative login"
+        ],
+        "highlights": [
+          "Healthcare-focused user interface",
+          "Centralized appointment information",
+          "Philippine mobile number input validation",
+          "Separate patient and administrative interfaces",
+          "Collaborative academic software development"
+        ],
+        "builtWith": [
+          {
+            "name": "HTML5",
+            "icon": "/icons/stack/html5.svg"
+          },
+          {
+            "name": "CSS3",
+            "icon": "/icons/stack/css3.svg"
+          },
+          {
+            "name": "JavaScript",
+            "icon": "/icons/stack/javascript.svg"
+          },
+          {
+            "name": "Tailwind CSS",
+            "icon": "/icons/stack/tailwindcss.svg"
+          },
+          {
+            "name": "PHP",
+            "icon": "/icons/stack/php.svg"
+          },
+          {
+            "name": "MySQL",
+            "icon": "/icons/stack/mysql.svg"
+          }
+        ]
+      }
     },
     {
       "id": "graphic-task",
@@ -134,15 +185,15 @@
       "id": "casinodrop",
       "name": "CasinoDrop",
       "category": "Building Software",
-      "shortDescription": "Responsive affiliate landing page designed in Figma and developed for CasinoDrop.",
-      "description": "A responsive affiliate landing page designed in Figma and developed and deployed by Mikhail.",
-      "about": "The Affiliate Landing Page is a fully responsive and modern static website designed to attract and engage users interested in affiliate programs. The page focuses on visual clarity and persuasive design to guide visitors toward taking action and joining as affiliates. This project involved designing the user interface and experience in Figma and developing the site using HTML, Tailwind CSS, and JavaScript. The responsive layout ensures optimal display across all screen sizes, while smooth transitions and structured sections enhance overall usability. Key features include clear call-to-action sections, scroll-based navigation, and fast-loading performance optimized for both desktop and mobile. The website was coded and deployed by me and is live for public access via GitHub Pages. <!--",
+      "shortDescription": "A responsive brand landing page with custom graphics and motion design.",
+      "description": "A responsive brand landing page with custom graphics and motion design.",
+      "about": "CasinoDrop is a branded landing page that combines frontend development, graphic design, and motion graphics into a cohesive digital presentation. The website showcases the brand's identity through custom visual assets, animated elements, structured content sections, and responsive layouts.",
       "role": "Full-Stack Developer & UI/UX Designer",
       "technologies": [
         "HTML5",
-        "CSS",
+        "CSS3",
         "Tailwind CSS",
-        "Figma"
+        "GitHub Pages"
       ],
       "imagePath": null,
       "imageFit": "contain",
@@ -172,21 +223,62 @@
         "prototypeUrl": null,
         "contributions": []
       },
-      "thumbnailImage": "/projects/software/casinodrop/thumbnail.png"
+      "thumbnailImage": "/projects/software/casinodrop/thumbnail.png",
+      "projectType": "Landing Page & Brand Design",
+      "detailContent": {
+        "overview": [
+          "CasinoDrop is a branded landing page that combines frontend development, graphic design, and motion graphics into a cohesive digital presentation. The website showcases the brand's identity through custom visual assets, animated elements, structured content sections, and responsive layouts."
+        ],
+        "features": [
+          "Responsive landing page",
+          "Custom branded graphics",
+          "Animated interface elements",
+          "Horizontally animated content sections",
+          "Embedded promotional video",
+          "Social media navigation",
+          "Structured brand information sections"
+        ],
+        "highlights": [
+          "Integration of graphic design and frontend development",
+          "Consistent visual branding",
+          "Motion-enhanced presentation",
+          "Responsive content organization",
+          "Custom CSS animations"
+        ],
+        "builtWith": [
+          {
+            "name": "HTML5",
+            "icon": "/icons/stack/html5.svg"
+          },
+          {
+            "name": "CSS3",
+            "icon": "/icons/stack/css3.svg"
+          },
+          {
+            "name": "Tailwind CSS",
+            "icon": "/icons/stack/tailwindcss.svg"
+          },
+          {
+            "name": "GitHub Pages"
+          }
+        ]
+      }
     },
     {
       "id": "tech-service-ph",
       "name": "Tech Service PH",
       "category": "Building Software",
-      "shortDescription": "Computer repair service landing page showcasing services, contact information, and testimonials.",
-      "description": "A computer repair service landing page presenting services, contact information, and customer testimonials.",
-      "about": "Simple Website Landing page for Tech Service Ph. A company that provides computer repair services. The landing page showcases their services, contact information, and customer testimonials.",
+      "shortDescription": "A business website showcasing coffee machine repair and maintenance services.",
+      "description": "A business website showcasing coffee machine repair and maintenance services.",
+      "about": "Tech Service PH is a responsive business website designed to showcase professional coffee machine repair, preventive maintenance, installation, and calibration services in the Philippines.\n\nThe website organizes service information, previous work, customer reviews, and contact details into an accessible online business presence.\n\nThe contact form uses mailto to open the visitor's email application.",
       "role": "Full-Stack Developer & UI/UX Designer",
       "technologies": [
         "HTML5",
-        "CSS",
+        "CSS3",
         "JavaScript",
-        "Figma"
+        "Font Awesome",
+        "Google Fonts",
+        "GitHub Pages"
       ],
       "imagePath": null,
       "imageFit": "contain",
@@ -216,7 +308,59 @@
         "prototypeUrl": null,
         "contributions": []
       },
-      "thumbnailImage": "/projects/software/tech-service-ph/thumbnail.png"
+      "thumbnailImage": "/projects/software/tech-service-ph/thumbnail.png",
+      "projectType": "Business Service Website",
+      "detailContent": {
+        "overview": [
+          "Tech Service PH is a responsive business website designed to showcase professional coffee machine repair, preventive maintenance, installation, and calibration services in the Philippines.",
+          "The website organizes service information, previous work, customer reviews, and contact details into an accessible online business presence.",
+          "The contact form uses mailto to open the visitor's email application."
+        ],
+        "features": [
+          "Service information and presentation",
+          "Coffee machine repair and maintenance sections",
+          "Expandable project gallery",
+          "Full-size gallery image viewer",
+          "Customer review carousel",
+          "Contact information and email inquiry form",
+          "Responsive mobile navigation",
+          "Smooth scrolling and reveal animations"
+        ],
+        "highlights": [
+          "Service-oriented business website",
+          "Visual presentation of previous repair and maintenance work",
+          "Organized customer inquiry experience",
+          "Responsive desktop and mobile layout",
+          "Lightweight frontend implementation"
+        ],
+        "builtWith": [
+          {
+            "name": "HTML5",
+            "icon": "/icons/stack/html5.svg"
+          },
+          {
+            "name": "CSS3",
+            "icon": "/icons/stack/css3.svg"
+          },
+          {
+            "name": "JavaScript",
+            "icon": "/icons/stack/javascript.svg"
+          },
+          {
+            "name": "Font Awesome",
+            "icon": "/icons/stack/fontawesome.svg",
+            "ink": true
+          },
+          {
+            "name": "Google Fonts",
+            "icon": "/icons/stack/googlefonts.svg",
+            "ink": true
+          },
+          {
+            "name": "GitHub Pages"
+          }
+        ]
+      }
     },
     {
       "id": "alarm-task",
@@ -250,15 +394,17 @@
       "id": "gwa-calculator",
       "name": "GWA Calculator",
       "category": "Building Software",
-      "shortDescription": "Grade and credit-unit calculator for STI College students.",
-      "description": "A grade and credit-unit calculator for STI College students. Originally developed by limtechlabs; Mikhail made enhancements and adjustments to functionality and user experience.",
-      "about": "The GWA CALCULATOR is a web-based application designed specifically for STI College students to help them easily calculate their General Weighted Average (GWA). This tool simplifies the process of determining academic performance by allowing students to input their grades and credit units for each subject, providing an accurate GWA calculation. I want to give credits to limtechlabs, the original developer of this project. I only made some enhancements and adjustments to improve its functionality and user experience.",
+      "shortDescription": "A student-friendly calculator for subject grades and overall GWA.",
+      "description": "A student-friendly calculator for subject grades and overall GWA.",
+      "about": "GWA Calculator is a web-based academic utility designed to help STI College students calculate their subject grades and overall General Weighted Average. It provides a convenient interface for entering grading-period results, converting grades, and maintaining academic records directly within the browser.\n\nOriginal developer: limtechlabs. Enhancements and adjustments: Mikhail Respicio.",
       "role": "Enhancements and adjustments",
       "technologies": [
         "HTML5",
         "CSS3",
         "JavaScript",
-        "Figma"
+        "LocalStorage API",
+        "Font Awesome",
+        "GitHub Pages"
       ],
       "imagePath": null,
       "imageFit": "contain",
@@ -288,7 +434,57 @@
         "prototypeUrl": null,
         "contributions": []
       },
-      "thumbnailImage": "/projects/software/gwa-calculator/thumbnail.png"
+      "thumbnailImage": "/projects/software/gwa-calculator/thumbnail.png",
+      "projectType": "Educational Web Utility",
+      "detailContent": {
+        "overview": [
+          "GWA Calculator is a web-based academic utility designed to help STI College students calculate their subject grades and overall General Weighted Average. It provides a convenient interface for entering grading-period results, converting grades, and maintaining academic records directly within the browser.",
+          "Original developer: limtechlabs. Enhancements and adjustments: Mikhail Respicio."
+        ],
+        "features": [
+          "Prelim, Midterm, Pre-Finals, and Finals grade inputs",
+          "Subject grade calculation",
+          "GWA conversion table",
+          "Grade remarks and result display",
+          "Saved subject records",
+          "Overall GWA calculation",
+          "Record deletion and input validation",
+          "Light and dark mode",
+          "Browser-based local storage"
+        ],
+        "highlights": [
+          "Designed around STI College grading periods",
+          "Simple and accessible calculation interface",
+          "Persistent academic records using local storage",
+          "No account registration required",
+          "Lightweight browser-based implementation"
+        ],
+        "builtWith": [
+          {
+            "name": "HTML5",
+            "icon": "/icons/stack/html5.svg"
+          },
+          {
+            "name": "CSS3",
+            "icon": "/icons/stack/css3.svg"
+          },
+          {
+            "name": "JavaScript",
+            "icon": "/icons/stack/javascript.svg"
+          },
+          {
+            "name": "LocalStorage API"
+          },
+          {
+            "name": "Font Awesome",
+            "icon": "/icons/stack/fontawesome.svg",
+            "ink": true
+          },
+          {
+            "name": "GitHub Pages"
+          }
+        ]
+      }
     },
     {
       "id": "calculator-troll",
@@ -705,15 +901,23 @@
       "id": "badminton-corner",
       "name": "Badminton Corner",
       "category": "Building Software",
-      "description": "",
-      "about": "",
+      "description": "An e-commerce platform for badminton equipment and accessories.",
+      "about": "Badminton Corner is a specialized e-commerce platform designed for badminton enthusiasts. It provides an organized shopping experience for discovering products, exploring brands, managing shopping carts, and placing orders, alongside an administrative interface for store management.",
       "role": "",
-      "technologies": [],
+      "technologies": [
+        "Angular",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "RxJS",
+        "Supabase",
+        "Vercel"
+      ],
       "imagePath": null,
       "imageFit": "contain",
       "imagePosition": "center",
       "gallery": [],
-      "projectUrl": null,
+      "projectUrl": "https://badminton-corner.vercel.app/",
       "repositoryUrl": null,
       "detailPageUrl": "/projects/badminton-corner",
       "placeholder": true,
@@ -738,21 +942,84 @@
         "contributions": []
       },
       "thumbnailImage": "/projects/software/badminton-corner/thumbnail.png",
-      "shortDescription": "Online badminton racket storefront with product browsing and filtering."
+      "shortDescription": "An e-commerce platform for badminton equipment and accessories.",
+      "projectType": "E-commerce Web Application",
+      "detailContent": {
+        "overview": [
+          "Badminton Corner is a specialized e-commerce platform designed for badminton enthusiasts. It provides an organized shopping experience for discovering products, exploring brands, managing shopping carts, and placing orders, alongside an administrative interface for store management."
+        ],
+        "features": [
+          "Product catalog and brand browsing",
+          "Product search, filtering, and sorting",
+          "Product quick-view interface",
+          "Customer registration and authentication",
+          "Shopping cart and order placement",
+          "Customer profile and order information",
+          "Administrative product and order management"
+        ],
+        "highlights": [
+          "Badminton-focused e-commerce experience",
+          "Dedicated customer and administrator interfaces",
+          "Product filtering by brand, skill level, and flexibility",
+          "Supabase integration",
+          "Component-based Angular architecture"
+        ],
+        "builtWith": [
+          {
+            "name": "Angular",
+            "icon": "/icons/stack/angular.svg"
+          },
+          {
+            "name": "TypeScript",
+            "icon": "/projects/software/360-logistics-ph/icons/typescript.svg"
+          },
+          {
+            "name": "HTML5",
+            "icon": "/icons/stack/html5.svg"
+          },
+          {
+            "name": "CSS3",
+            "icon": "/icons/stack/css3.svg"
+          },
+          {
+            "name": "RxJS",
+            "icon": "/icons/stack/rxjs.svg"
+          },
+          {
+            "name": "Supabase",
+            "icon": "/projects/software/360-logistics-ph/icons/supabase.svg"
+          },
+          {
+            "name": "Vercel",
+            "icon": "/projects/software/360-logistics-ph/icons/vercel.svg",
+            "ink": true
+          }
+        ]
+      }
     },
     {
       "id": "incentrax",
       "name": "Incentrax",
       "category": "Building Software",
-      "description": "",
-      "about": "",
+      "description": "A gamified Telegram Mini App for tasks, rewards, and user engagement.",
+      "about": "Incentrax is a mobile-first Telegram Mini App that combines gamified interactions, digital rewards, social tasks, and referral features. The application provides a centralized interface for user engagement, supported by Telegram integration and a Supabase backend.\n\nSome displayed features contain demonstration data.",
       "role": "",
-      "technologies": [],
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Supabase",
+        "React Router",
+        "Telegram Mini Apps SDK / Web App API",
+        "Lucide",
+        "Vercel"
+      ],
       "imagePath": null,
       "imageFit": "contain",
       "imagePosition": "center",
       "gallery": [],
-      "projectUrl": null,
+      "projectUrl": "https://incentrax.vercel.app/",
       "repositoryUrl": null,
       "detailPageUrl": "/projects/incentrax",
       "placeholder": true,
@@ -777,21 +1044,95 @@
         "contributions": []
       },
       "thumbnailImage": "/projects/software/incentrax/thumbnail.png",
-      "shortDescription": "Gamified rewards app featuring tasks, daily check-ins, and referral tracking."
+      "shortDescription": "A gamified Telegram Mini App for tasks, rewards, and user engagement.",
+      "projectType": "Telegram Mini Application",
+      "detailContent": {
+        "overview": [
+          "Incentrax is a mobile-first Telegram Mini App that combines gamified interactions, digital rewards, social tasks, and referral features. The application provides a centralized interface for user engagement, supported by Telegram integration and a Supabase backend.",
+          "Some displayed features contain demonstration data."
+        ],
+        "features": [
+          "Telegram Mini App integration",
+          "Interactive tap-based gameplay",
+          "Coin and reward tracking",
+          "Daily activities and social tasks",
+          "Referral system",
+          "User dashboard",
+          "Support and frequently asked questions",
+          "Administrative management interface"
+        ],
+        "highlights": [
+          "Mobile-first application design",
+          "Gamified user engagement",
+          "Telegram-integrated user experience",
+          "Supabase-backed user and activity records",
+          "Dedicated user and administrative interfaces"
+        ],
+        "builtWith": [
+          {
+            "name": "React",
+            "icon": "/icons/stack/react.svg"
+          },
+          {
+            "name": "TypeScript",
+            "icon": "/projects/software/360-logistics-ph/icons/typescript.svg"
+          },
+          {
+            "name": "Vite",
+            "icon": "/projects/software/360-logistics-ph/icons/vite.svg"
+          },
+          {
+            "name": "Tailwind CSS",
+            "icon": "/icons/stack/tailwindcss.svg"
+          },
+          {
+            "name": "Supabase",
+            "icon": "/projects/software/360-logistics-ph/icons/supabase.svg"
+          },
+          {
+            "name": "React Router",
+            "icon": "/icons/stack/reactrouter.svg"
+          },
+          {
+            "name": "Telegram Mini Apps SDK / Web App API"
+          },
+          {
+            "name": "Lucide"
+          },
+          {
+            "name": "Vercel",
+            "icon": "/projects/software/360-logistics-ph/icons/vercel.svg",
+            "ink": true
+          }
+        ]
+      }
     },
     {
       "id": "digital-modern-pos",
       "name": "Digital Modern POS for Printing Shop",
       "category": "Building Software",
-      "description": "",
-      "about": "",
+      "description": "A centralized point-of-sale, print production, and inventory management system.",
+      "about": "DigitalShift is a specialized business management system designed for Camayo Magic Touch Computer Services. It combines point-of-sale operations, printing service orders, production queues, and inventory management within a single platform tailored to the workflows of a printing business.",
       "role": "",
-      "technologies": [],
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Supabase",
+        "PostgreSQL",
+        "Radix UI",
+        "React Router",
+        "Recharts",
+        "Lucide",
+        "pnpm",
+        "Vercel"
+      ],
       "imagePath": null,
       "imageFit": "contain",
       "imagePosition": "center",
       "gallery": [],
-      "projectUrl": null,
+      "projectUrl": "https://digital-shift-camayo-magic-touch.vercel.app/",
       "repositoryUrl": null,
       "detailPageUrl": "/projects/printing-shop-pos",
       "placeholder": true,
@@ -816,7 +1157,86 @@
         "contributions": []
       },
       "thumbnailImage": "/projects/software/digital-modern-pos/thumbnail.png",
-      "shortDescription": "Digital point-of-sale interface for managing printing shop sales and operations."
+      "shortDescription": "A centralized point-of-sale, print production, and inventory management system.",
+      "projectType": "Business Management System",
+      "productName": "DigitalShift",
+      "client": {
+        "name": "Camayo Magic Touch Computer Services",
+        "subtitle": "DigitalShift · Business Management System",
+        "logo": "/projects/software/digital-modern-pos/logo.png"
+      },
+      "detailContent": {
+        "overview": [
+          "DigitalShift is a specialized business management system designed for Camayo Magic Touch Computer Services. It combines point-of-sale operations, printing service orders, production queues, and inventory management within a single platform tailored to the workflows of a printing business."
+        ],
+        "features": [
+          "Point-of-sale and order processing",
+          "Printing service catalog and pricing configuration",
+          "Print job and production queue management",
+          "Inventory and material tracking",
+          "Cash and bank transfer payment recording",
+          "Artwork and payment proof attachments",
+          "Manager and employee permissions",
+          "Operational dashboard and reporting interfaces"
+        ],
+        "highlights": [
+          "Designed for printing-service business workflows",
+          "Connected sales, production, and inventory operations",
+          "Material consumption and waste tracking",
+          "Configurable service pricing and specifications",
+          "Role-based access management",
+          "Supabase-backed business records"
+        ],
+        "builtWith": [
+          {
+            "name": "React",
+            "icon": "/icons/stack/react.svg"
+          },
+          {
+            "name": "TypeScript",
+            "icon": "/projects/software/360-logistics-ph/icons/typescript.svg"
+          },
+          {
+            "name": "Vite",
+            "icon": "/projects/software/360-logistics-ph/icons/vite.svg"
+          },
+          {
+            "name": "Tailwind CSS",
+            "icon": "/icons/stack/tailwindcss.svg"
+          },
+          {
+            "name": "Supabase",
+            "icon": "/projects/software/360-logistics-ph/icons/supabase.svg"
+          },
+          {
+            "name": "PostgreSQL",
+            "icon": "/projects/software/360-logistics-ph/icons/postgresql.svg"
+          },
+          {
+            "name": "Radix UI",
+            "ink": true
+          },
+          {
+            "name": "React Router",
+            "icon": "/icons/stack/reactrouter.svg"
+          },
+          {
+            "name": "Recharts"
+          },
+          {
+            "name": "Lucide"
+          },
+          {
+            "name": "pnpm",
+            "icon": "/projects/software/360-logistics-ph/icons/pnpm.svg"
+          },
+          {
+            "name": "Vercel",
+            "icon": "/projects/software/360-logistics-ph/icons/vercel.svg",
+            "ink": true
+          }
+        ]
+      }
     }
   ],
   "creative": [

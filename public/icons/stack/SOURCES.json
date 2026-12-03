@@ -78,5 +78,25 @@
   {
     "id": "slack",
     "source": "slack/slack-original.svg"
+  },
+  {
+    "id": "angular",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/angular/angular-original.svg"
+  },
+  {
+    "id": "rxjs",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/rxjs/rxjs-original.svg"
+  },
+  {
+    "id": "reactrouter",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/reactrouter/reactrouter-original.svg"
+  },
+  {
+    "id": "fontawesome",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/fontawesome.svg"
+  },
+  {
+    "id": "googlefonts",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/googlefonts.svg"
   }
 ]

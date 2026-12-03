@@ -34,7 +34,7 @@ export default function ProjectDetailPage({ project, navigate }: Props) {
   const study = project.caseStudy;
   const description = getProjectShortDescription(project);
   const liveUrl = project.projectUrl && /^https?:\/\//.test(project.projectUrl) ? project.projectUrl : null;
-  const client = project.client || (project.logo ? { name: project.name, subtitle: project.category, logo: project.logo } : undefined);
+  const client = project.client || (project.logo ? { name: project.productName || project.name, subtitle: project.projectType || project.category, logo: project.logo } : undefined);
   const visitUrl = client?.url && /^https?:\/\//.test(client.url) ? client.url : liveUrl;
   const content = project.detailContent;
   const overview = content?.overview ?? [clean(project.about || project.description), clean(project.credits || '')].filter(Boolean);
