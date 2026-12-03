@@ -1436,28 +1436,28 @@
       "id": "icea",
       "name": "ICEA",
       "category": "UI Design",
-      "shortDescription": "An e-commerce app UI focused on a streamlined shopping experience.",
+      "shortDescription": "A mobile e-commerce UI concept for furniture shopping.",
       "description": "A user interface design showcase for an ecommerce application.",
       "about": "A user interface design showcase for an ecommerce application.",
       "role": "Designer",
       "technologies": [],
-      "imagePath": "/projects/creative/icea/icea-01.png",
+      "imagePath": "/projects/creative/icea/boards/rectangle-51.png",
       "imageFit": "contain",
       "imagePosition": "center",
       "gallery": [
-        "/projects/creative/icea/icea-01.png",
-        "/projects/creative/icea/icea-02.png",
-        "/projects/creative/icea/icea-03.png",
-        "/projects/creative/icea/icea-04.png",
-        "/projects/creative/icea/icea-05.png",
-        "/projects/creative/icea/icea-06.png",
-        "/projects/creative/icea/icea-07.png",
-        "/projects/creative/icea/icea-08.png",
-        "/projects/creative/icea/icea-09.png",
-        "/projects/creative/icea/icea-10.png",
-        "/projects/creative/icea/icea-11.png",
-        "/projects/creative/icea/icea-12.png",
-        "/projects/creative/icea/icea-13.png"
+        "/projects/creative/icea/boards/rectangle-51.png",
+        "/projects/creative/icea/boards/frame-67.png",
+        "/projects/creative/icea/boards/frame-68.png",
+        "/projects/creative/icea/boards/prototype.png",
+        "/projects/creative/icea/boards/frame-69.png",
+        "/projects/creative/icea/boards/gr49.png",
+        "/projects/creative/icea/boards/frame-70.png",
+        "/projects/creative/icea/boards/gr50.png",
+        "/projects/creative/icea/screens/icea-home-page.png",
+        "/projects/creative/icea/screens/icea-popular.png",
+        "/projects/creative/icea/screens/icea-add-to-cart.png",
+        "/projects/creative/icea/screens/icea-notif.png",
+        "/projects/creative/icea/screens/icea-profile.png"
       ],
       "projectUrl": null,
       "repositoryUrl": null,
@@ -1482,7 +1482,94 @@
         "prototypeUrl": null,
         "contributions": []
       },
-      "thumbnailImage": "/projects/creative/icea/thumbnail.png"
+      "thumbnailImage": "/projects/creative/icea/thumbnail.png",
+      "client": {
+        "name": "ICEA E-commerce App",
+        "subtitle": "Mobile UI Design",
+        "logo": "/projects/creative/icea/thumbnail.png"
+      },
+      "iceaMedia": {
+        "screens": [
+          {
+            "title": "Home",
+            "image": "/projects/creative/icea/screens/icea-home-page.png"
+          },
+          {
+            "title": "Popular",
+            "image": "/projects/creative/icea/screens/icea-popular.png"
+          },
+          {
+            "title": "Cart",
+            "image": "/projects/creative/icea/screens/icea-add-to-cart.png"
+          },
+          {
+            "title": "Notifications",
+            "image": "/projects/creative/icea/screens/icea-notif.png"
+          },
+          {
+            "title": "Profile",
+            "image": "/projects/creative/icea/screens/icea-profile.png"
+          }
+        ],
+        "boards": [
+          {
+            "title": "Main phone mockup",
+            "image": "/projects/creative/icea/boards/rectangle-51.png"
+          },
+          {
+            "title": "Presentation banner",
+            "image": "/projects/creative/icea/boards/frame-67.png"
+          },
+          {
+            "title": "Visual identity banner",
+            "image": "/projects/creative/icea/boards/frame-68.png"
+          },
+          {
+            "title": "UI component presentation",
+            "image": "/projects/creative/icea/boards/prototype.png"
+          },
+          {
+            "title": "Interface details",
+            "image": "/projects/creative/icea/boards/frame-69.png"
+          },
+          {
+            "title": "Design presentation",
+            "image": "/projects/creative/icea/boards/gr49.png"
+          },
+          {
+            "title": "Component board",
+            "image": "/projects/creative/icea/boards/frame-70.png"
+          },
+          {
+            "title": "Additional mobile presentation",
+            "image": "/projects/creative/icea/boards/gr50.png"
+          }
+        ],
+        "video": "/projects/creative/icea/media/vid123.mp4"
+      },
+      "detailContent": {
+        "overview": [
+          "ICEA is a mobile e-commerce UI design concept focused on furniture shopping. The project explores a cohesive mobile shopping experience through product discovery, category navigation, shopping cart interfaces, order notifications, and customer profile management.",
+          "I designed the user interface, visual components, and mobile screen layouts to present a clean and approachable furniture shopping experience."
+        ],
+        "features": [
+          "Furniture discovery and product browsing interfaces",
+          "Search and category navigation",
+          "Product cards with pricing and cart actions",
+          "Shopping cart with quantity controls and checkout interface",
+          "Order shipment notification designs",
+          "Customer profile and account-related interfaces",
+          "Custom icons, loading indicators, and navigation states"
+        ],
+        "highlights": [
+          "Cohesive forest-green and white visual identity",
+          "Mobile-first interface design",
+          "Consistent product card and navigation components",
+          "Five detailed mobile application screens",
+          "Reusable interface component and state designs",
+          "Original mobile mockups and video demonstration"
+        ]
+      }
     },
     {
       "id": "bloom-haven",

@@ -7,6 +7,7 @@ import './StackSkillsPage.css';
 import './ProjectDetailPage.css';
 import './ComputerSocietyShowcase.css';
 
+const IceaShowcase = lazy(() => import('./IceaShowcase'));
 const ComputerSocietyShowcase = lazy(() => import('./ComputerSocietyShowcase'));
 
 type Props = { project: PortfolioProject; navigate: (path: string) => void };
@@ -61,6 +62,7 @@ export default function ProjectDetailPage({ project, navigate }: Props) {
     </div> : liveUrl && <div className="project-detail-client"><a className="project-detail-text-link" href={liveUrl} target="_blank" rel="noopener noreferrer">Visit{arrow}</a></div>}
     {!interactive && <div className="project-detail-cover">{project.videoCover ? <ProjectVideoCover key={project.id} cover={project.videoCover} name={project.name} /> : <Image key={project.coverImage || project.imagePath} src={project.coverImage || project.imagePath} alt={`${project.name} cover`} cover />}</div>}
     {overview.length > 0 && <Section title="Overview"><Paragraphs items={overview} /></Section>}
+    {project.id === 'icea' && project.iceaMedia && <Suspense fallback={null}><IceaShowcase media={project.iceaMedia} /></Suspense>}
     <List title="Features" items={features} />
     <List title="Highlights" items={highlights} />
     {builtWith.length > 0 && <Section title={allCreativeProjects.some(item => item.id === project.id) ? 'Designed With' : 'Built With'}>{content?.builtWithLabel && <p className="project-detail-presentation-label">{content.builtWithLabel}</p>}<ul className="stack-skills-tags">{builtWith.map(item => <li className="stack-skills-tag" key={item.name}>{item.icon && <img src={item.icon} className={item.ink ? 'is-ink' : undefined} alt="" width={18} height={18} loading="lazy" />}<span>{item.name}</span></li>)}</ul></Section>}
