@@ -1,3 +1,4 @@
+import BackToTop from './components/BackToTop';
 import ImageLightbox from './components/ImageLightbox';
 import PortfolioFooter from './components/PortfolioFooter';
 import { lockPageScroll, usePortfolioScroll } from './scroll/usePortfolioScroll';
@@ -102,7 +103,7 @@ function Sidebar({ onContact, collapsed, onToggleCollapse, pathname, navigate }:
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
       }
     };
-    const desktop = matchMedia('(min-width: 901px)');
+    const desktop = matchMedia('(min-width: 1200px)');
     const closeOnDesktop = () => { if (desktop.matches) setOpen(false); };
     desktop.addEventListener('change', closeOnDesktop);
     window.addEventListener('keydown', closeOnEscape);
@@ -309,6 +310,7 @@ export default function App() {
         </div>
         <PortfolioFooter />
         <ImageLightbox />
+        <BackToTop />
       </main>
     </div>
     </ClickSpark>
