@@ -1,10 +1,13 @@
-import { useState, type ReactNode } from 'react';
-import { getProjectShortDescription, type PortfolioProject } from '../projectData';
+import { lazy, Suspense, useState, type ReactNode } from 'react';
+import { allCreativeProjects, getProjectShortDescription, type PortfolioProject } from '../projectData';
 import { skillGroups } from '../content/skills';
 import ProjectVideoCover from './ProjectVideoCover';
 import ScrollReveal from './ScrollReveal';
 import './StackSkillsPage.css';
 import './ProjectDetailPage.css';
+import './ComputerSocietyShowcase.css';
+
+const ComputerSocietyShowcase = lazy(() => import('./ComputerSocietyShowcase'));
 
 type Props = { project: PortfolioProject; navigate: (path: string) => void };
 function Link({ href, navigate, children, className = 'project-detail-text-link' }: { href: string; navigate: Props['navigate']; children: ReactNode; className?: string }) {
@@ -32,6 +35,7 @@ function BulletList({ items }: { items: string[] }) { return <ul className="proj
 export default function ProjectDetailPage({ project, navigate }: Props) {
   const details = project.details;
   const study = project.caseStudy;
+  const interactive = project.id === 'computer-society' && !!project.lanyard;
   const description = getProjectShortDescription(project);
   const liveUrl = project.projectUrl && /^https?:\/\//.test(project.projectUrl) ? project.projectUrl : null;
   const client = project.client || (project.logo ? { name: project.productName || project.name, subtitle: project.projectType || project.category, logo: project.logo } : undefined);
@@ -42,9 +46,10 @@ export default function ProjectDetailPage({ project, navigate }: Props) {
   const highlights = content?.highlights ?? [...(details?.contributions || []), ...(details?.deliverables || [])];
   const knownSkills = new Map(skillGroups.flatMap(group => group.skills).map(skill => [skill.name, skill]));
   const builtWith = content?.builtWith ?? [...new Set([...project.technologies, ...(details?.tools || [])])].map(name => ({ ...knownSkills.get(name === 'CSS' ? 'CSS3' : name), name }));
-  return <article className="portfolio-page project-detail-page">
+  return <article className={`portfolio-page project-detail-page${interactive ? ' computer-society-detail' : ''}`}>
     <header className="portfolio-page-header project-detail-header">
       <Link href={`/projects#showcase-${project.id}`} navigate={navigate}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14" /></svg>All projects</Link>
+      {interactive && <Suspense fallback={<div className="computer-society-showcase" aria-label="Loading Computer Society showcase" />}><ComputerSocietyShowcase project={project} /></Suspense>}
       <ScrollReveal><h1 tabIndex={-1}>{study?.title || project.name}</h1>
       {description && <p className="project-detail-intro">{description}</p>}
       </ScrollReveal>
@@ -54,11 +59,11 @@ export default function ProjectDetailPage({ project, navigate }: Props) {
       <div className="project-detail-client-copy"><span>{client.name}</span>{client.subtitle && <small>{client.subtitle}</small>}</div>
       {visitUrl && <a className="project-detail-text-link" href={visitUrl} target="_blank" rel="noopener noreferrer">Visit{arrow}</a>}
     </div> : liveUrl && <div className="project-detail-client"><a className="project-detail-text-link" href={liveUrl} target="_blank" rel="noopener noreferrer">Visit{arrow}</a></div>}
-    <div className="project-detail-cover">{project.videoCover ? <ProjectVideoCover key={project.id} cover={project.videoCover} name={project.name} /> : <Image key={project.coverImage || project.imagePath} src={project.coverImage || project.imagePath} alt={`${project.name} cover`} cover />}</div>
+    {!interactive && <div className="project-detail-cover">{project.videoCover ? <ProjectVideoCover key={project.id} cover={project.videoCover} name={project.name} /> : <Image key={project.coverImage || project.imagePath} src={project.coverImage || project.imagePath} alt={`${project.name} cover`} cover />}</div>}
     {overview.length > 0 && <Section title="Overview"><Paragraphs items={overview} /></Section>}
     <List title="Features" items={features} />
     <List title="Highlights" items={highlights} />
-    {builtWith.length > 0 && <Section title="Built With"><ul className="stack-skills-tags">{builtWith.map(item => <li className="stack-skills-tag" key={item.name}>{item.icon && <img src={item.icon} className={item.ink ? 'is-ink' : undefined} alt="" width={18} height={18} loading="lazy" />}<span>{item.name}</span></li>)}</ul></Section>}
+    {builtWith.length > 0 && <Section title={allCreativeProjects.some(item => item.id === project.id) ? 'Designed With' : 'Built With'}>{content?.builtWithLabel && <p className="project-detail-presentation-label">{content.builtWithLabel}</p>}<ul className="stack-skills-tags">{builtWith.map(item => <li className="stack-skills-tag" key={item.name}>{item.icon && <img src={item.icon} className={item.ink ? 'is-ink' : undefined} alt="" width={18} height={18} loading="lazy" />}<span>{item.name}</span></li>)}</ul></Section>}
 
   </article>;
 }

@@ -1298,7 +1298,128 @@
         "prototypeUrl": null,
         "contributions": []
       },
-      "thumbnailImage": "/projects/creative/computer-society/thumbnail.png"
+      "lanyard": {
+        "frontImage": "/projects/creative/computer-society/card-front.png",
+        "backImage": "/projects/creative/computer-society/card-back.png",
+        "strapImage": "/projects/creative/computer-society/strap.png"
+      },
+      "thumbnailImage": "/projects/creative/computer-society/thumbnail.png",
+      "interactiveGallery": [
+        {
+          "image": "/projects/creative/computer-society/previews/artwork-01.jpg",
+          "title": "Enrollment announcement",
+          "href": "/projects/creative/computer-society/computer-society-01.png"
+        },
+        {
+          "image": "/projects/creative/computer-society/previews/artwork-02.jpg",
+          "title": "Back-to-school countdown — five days",
+          "href": "/projects/creative/computer-society/computer-society-02.png"
+        },
+        {
+          "image": "/projects/creative/computer-society/previews/artwork-03.jpg",
+          "title": "Back-to-school countdown — six days",
+          "href": "/projects/creative/computer-society/computer-society-03.png"
+        },
+        {
+          "image": "/projects/creative/computer-society/previews/artwork-04.jpg",
+          "title": "Back-to-school essentials",
+          "href": "/projects/creative/computer-society/computer-society-04.png"
+        },
+        {
+          "image": "/projects/creative/computer-society/previews/artwork-05.jpg",
+          "title": "Mobile Legends tournament",
+          "href": "/projects/creative/computer-society/computer-society-05.png"
+        },
+        {
+          "image": "/projects/creative/computer-society/previews/artwork-06.jpg",
+          "title": "Welcome back STIers",
+          "href": "/projects/creative/computer-society/computer-society-06.png"
+        },
+        {
+          "image": "/projects/creative/computer-society/previews/artwork-07.jpg",
+          "title": "Back-to-school countdown — two days",
+          "href": "/projects/creative/computer-society/computer-society-07.png"
+        },
+        {
+          "image": "/projects/creative/computer-society/previews/artwork-08.jpg",
+          "title": "Back-to-school countdown — seven days",
+          "href": "/projects/creative/computer-society/computer-society-08.png"
+        },
+        {
+          "image": "/projects/creative/computer-society/previews/artwork-09.jpg",
+          "title": "Back-to-school countdown — four days",
+          "href": "/projects/creative/computer-society/computer-society-09.png"
+        },
+        {
+          "image": "/projects/creative/computer-society/previews/artwork-10.jpg",
+          "title": "Valorant team announcement",
+          "href": "/projects/creative/computer-society/computer-society-10.png"
+        },
+        {
+          "image": "/projects/creative/computer-society/previews/artwork-11.jpg",
+          "title": "Valorant game-day graphic",
+          "href": "/projects/creative/computer-society/computer-society-11.png"
+        },
+        {
+          "image": "/projects/creative/computer-society/previews/artwork-12.jpg",
+          "title": "STI Sports Cup national qualifiers",
+          "href": "/projects/creative/computer-society/computer-society-12.png"
+        },
+        {
+          "image": "/projects/creative/computer-society/previews/artwork-13.jpg",
+          "title": "Volleyball tryout announcement",
+          "href": "/projects/creative/computer-society/computer-society-13.png"
+        },
+        {
+          "image": "/projects/creative/computer-society/previews/artwork-14.jpg",
+          "title": "Chess tryout announcement",
+          "href": "/projects/creative/computer-society/computer-society-14.png"
+        },
+        {
+          "image": "/projects/creative/computer-society/previews/artwork-15.jpg",
+          "title": "Basketball tryout announcement",
+          "href": "/projects/creative/computer-society/computer-society-15.png"
+        }
+      ],
+      "detailContent": {
+        "overview": [
+          "A collection of graphic design and visual communication work created for Computer Society, a student organization at STI College.",
+          "The project showcases my contributions to the organization's visual identity, social media content, and promotional materials."
+        ],
+        "features": [
+          "Social media publication designs.",
+          "Organization branding and visual assets.",
+          "Event and promotional graphics.",
+          "Digital communication materials.",
+          "Interactive presentation of selected design work."
+        ],
+        "highlights": [
+          "Created for a student organization.",
+          "Consistent visual communication and branding.",
+          "Graphic design and social media management experience.",
+          "Interactive 3D presentation and animated artwork gallery."
+        ],
+        "builtWith": [
+          {
+            "name": "Figma",
+            "icon": "/icons/figma.svg"
+          },
+          {
+            "name": "Adobe Photoshop",
+            "icon": "/icons/stack/photoshop.svg"
+          },
+          {
+            "name": "Adobe Illustrator",
+            "icon": "/icons/stack/illustrator.svg"
+          }
+        ]
+      },
+      "client": {
+        "name": "Computer Society",
+        "subtitle": "Student Organization · Graphic Design",
+        "logo": "/projects/creative/computer-society/thumbnail.png",
+        "url": "https://www.facebook.com/share/1DptAsk6Mh/?mibextid=wwXIfr"
+      }
     },
     {
       "id": "icea",

@@ -1,0 +1,28 @@
+.computer-society-showcase { display: grid; grid-template-columns: minmax(0, 35fr) minmax(0, 65fr); gap: 20px; width: 100%; height: 480px; }
+.computer-society-lanyard, .computer-society-drift { min-width: 0; height: 100%; }
+.computer-society-showcase .lanyard:focus-visible { outline: 2px solid var(--color-ink); outline-offset: -3px; border-radius: 8px; }
+.computer-society-showcase .drift-wall__inner { background: transparent; }
+.computer-society-showcase .drift-wall {
+  --dw-scale: .95;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+}
+.computer-society-showcase .drift-wall__plane { width: 100%; }
+.computer-society-showcase .drift-wall__col { flex: 1 1 0; min-width: 0; }
+.computer-society-showcase .drift-wall__tile img { object-fit: contain; object-position: center; filter: none; }
+.computer-society-showcase .drift-wall__tile:focus-visible .drift-wall__inner { box-shadow: 0 0 0 2px var(--color-ink); }
+.computer-society-card-fallback { display: grid; place-items: center; width: 100%; height: 100%; padding: 16px; border: 0; background: transparent; cursor: pointer; }
+.computer-society-card-fallback img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+.computer-society-card-fallback:focus-visible { outline: 2px solid var(--color-ink); outline-offset: -3px; }
+.computer-society-static-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 4px; max-height: 100%; overflow-y: auto; }
+.computer-society-static-gallery a { min-width: 0; border-radius: 8px; }
+.computer-society-static-gallery img { display: block; width: 100%; height: 150px; object-fit: contain; border-radius: 8px; }
+.computer-society-static-gallery a:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+.computer-society-detail .project-detail-header { margin-bottom: 40px; }
+.computer-society-detail .project-detail-presentation-label { font-size: 14px; margin-bottom: 16px; }
+@media (max-width: 700px) {
+  .computer-society-showcase { height: auto; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .computer-society-lanyard { height: 350px; }
+  .computer-society-drift { height: 300px; }
+  .computer-society-static-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
