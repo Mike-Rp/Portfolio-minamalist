@@ -12,7 +12,7 @@ Each route has its own HTML document in `dist`, including metadata readable with
 
 The build creates `sitemap.xml` and `robots.txt`. Vercel preview builds emit noindex metadata and disallow crawling; runtime metadata also prevents indexing hosts other than the configured canonical host. Canonicals remove query strings and fragments. The production origin is editable in `src/seo/site.json`.
 
-The favicon uses the existing professional portrait because no separate personal logo asset is configured. The sharing preview uses that same portrait and portfolio identity. Project sharing images reuse real covers/posters. Replace these assets if a dedicated personal logo is supplied.
+The favicon uses the user-confirmed 512 × 512 square portrait supplied as the official website icon. Multi-size ICO and PNG icons, mobile touch icons, and a browser manifest are generated from that original; the separate Person profile photograph remains unchanged. The sharing preview uses that same portrait and portfolio identity. Project sharing images reuse real covers/posters. Replace these assets if a dedicated personal logo is supplied.
 
 Person, ProfilePage, WebSite, BreadcrumbList, CreativeWork, and SoftwareApplication entities use verified portfolio content. No ratings, prices, employers, individual group-project authorship, or awards were invented. GWA Calculator retains limtechlabs as its original creator. Only the verified personal GitHub profile is included in Person.sameAs.
 

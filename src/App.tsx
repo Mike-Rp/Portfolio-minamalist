@@ -14,7 +14,8 @@ import AnimatedList from './components/reactbits/AnimatedList';
 import HomepageSections from './components/HomepageSections';
 import { footerLinks } from './content/socialLinks';
 import ScrollReveal from './components/ScrollReveal';
-import profilePhoto from '../imageprofileportfolio.png';
+import siteIdentity from './seo/site.json';
+const profilePhoto = siteIdentity.profileImage;
 import { portraitDitherMask } from './components/portraitDither';
 
 const PortfolioPages = lazy(() => import('./components/PortfolioPages'));

@@ -17,7 +17,7 @@ export function getSeo(path) {
  if(!page)return {path,title:'Page not found — Mikhail Respicio',description:'This portfolio page is unavailable. Explore Mikhail Respicio’s software and design projects.',name:'Page not found',image:site.sharingImage,noindex:true,schema:{'@context':'https://schema.org','@graph':[]}};
  const url=site.origin+page.path,personId=site.origin+'/#person',websiteId=site.origin+'/#website';
  const person={'@type':'Person','@id':personId,name:site.name,url:site.origin+'/',image:site.origin+site.profileImage,jobTitle:site.roles,knowsAbout:site.skills,sameAs:site.sameAs};
- const website={'@type':'WebSite','@id':websiteId,url:site.origin+'/',name:`${site.name} — Portfolio`,inLanguage:'en',publisher:{'@id':personId}};
+ const website={'@type':'WebSite','@id':websiteId,url:site.origin+'/',name:site.name,alternateName:`${site.name} — Portfolio`,inLanguage:'en',publisher:{'@id':personId}};
  const crumbs=[{name:'Home',item:site.origin+'/'}];if(page.path!=='/'){if(page.project)crumbs.push({name:'Projects',item:site.origin+'/projects'});crumbs.push({name:page.name,item:url});}
  const breadcrumb={'@type':'BreadcrumbList','@id':url+'#breadcrumbs',itemListElement:crumbs.map((crumb,index)=>({'@type':'ListItem',position:index+1,...crumb}))};
  const profile=page.path==='/'||page.path==='/about';

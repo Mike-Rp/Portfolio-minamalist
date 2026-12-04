@@ -1,0 +1,20 @@
+{
+  "name": "Mikhail Respicio",
+  "short_name": "Mikhail Respicio",
+  "start_url": "/",
+  "display": "browser",
+  "icons": [
+    {
+      "src": "/seo/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/seo/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
