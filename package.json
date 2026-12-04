@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "check:seo": "node scripts/validate-seo.mjs",
     "test:contact": "node --test tests/contact.test.mjs",
-    "dev:contact:mock": "node scripts/dev-contact.mjs --mock"
+    "dev:contact:mock": "node scripts/dev-contact.mjs --mock",
+    "preview:contact-email": "node scripts/preview-contact-email.mjs --serve"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

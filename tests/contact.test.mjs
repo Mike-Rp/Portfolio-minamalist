@@ -2,9 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createContactHandler } from '../server/contact.mjs';
 import { mockDelivery } from '../scripts/contact-mock.mjs';
+import { contactEmails, professionalInbox } from '../server/contact-email.mjs';
 
 const origin = 'https://www.respiciomikhail.site';
-const env = { NODE_ENV: 'production', RESEND_API_KEY: 'mock-secret-not-a-real-key', CONTACT_FROM_EMAIL: 'Mikhail Respicio <contact@example.com>', CONTACT_TO_EMAIL: 'owner@example.com' };
+const env = { NODE_ENV: 'production', RESEND_API_KEY: 'mock-secret-not-a-real-key', CONTACT_FROM_EMAIL: 'Mikhail Respicio <contact@mail.respiciomikhail.site>', CONTACT_TO_EMAIL: 'owner@example.com' };
 const fields = { firstName: 'Anne-Marie', lastName: "O'Connor", email: 'visitor@example.com', message: 'Hello! I would love to discuss a project.', website: '' };
 function fixture() {
   let clock = 1_800_000_000_000;
@@ -22,8 +23,8 @@ test('sends inquiry and confirmation to fixed destinations with correct reply-to
   assert.equal(f.delivery.deliveries.length, 2);
   const [a, b] = f.delivery.deliveries.map(d => d.payload);
   assert.deepEqual(a.to, [env.CONTACT_TO_EMAIL]); assert.equal(a.reply_to, fields.email);
-  assert.equal(b.reply_to, env.CONTACT_TO_EMAIL); assert.deepEqual(b.to, [fields.email]);
-  assert(a.html.includes('&lt;script&gt;')); assert(!a.html.includes('<script>')); assert(!b.html.includes('alert'));
+  assert.equal(b.reply_to, professionalInbox); assert.deepEqual(b.to, [fields.email]);
+  assert(a.html.includes('&lt;script&gt;')); assert(!a.html.includes('<script>')); assert(b.html.includes('&lt;script&gt;')); assert(!b.html.includes('<script>'));
   assert.equal(a.from, env.CONTACT_FROM_EMAIL);
 });
 test('deduplicates retries and rate limits different messages across cold starts', async () => {
@@ -86,4 +87,51 @@ test('missing credentials and provider failures never produce fake success or le
   }
   const missing = createContactHandler({ env: { NODE_ENV: 'production' } });
   assert.equal((await missing(f.request('POST', body))).status, 503);
+});
+
+test('public confirmation uses named professional sender and verified professional Reply-To only', () => {
+  const privateInbox = 'private-owner@gmail.com';
+  for (const from of [professionalInbox, `Old Display Name <${professionalInbox}>`]) {
+    const emails = contactEmails(fields, from, privateInbox);
+    assert.equal(emails.confirmation.from, `Mikhail Respicio <${professionalInbox}>`);
+    assert.equal(emails.inquiry.from, `Mikhail Respicio <${professionalInbox}>`);
+    assert.equal(emails.confirmation.reply_to, professionalInbox);
+    assert(!JSON.stringify(emails.confirmation).includes(privateInbox));
+    assert.deepEqual(emails.inquiry.to, [privateInbox]);
+    assert.equal(emails.inquiry.reply_to, fields.email);
+  }
+  assert.throws(() => contactEmails(fields, privateInbox, privateInbox), { status: 503 });
+});
+
+test('confirmation quotes actual message safely, keeps line breaks, and has plain-text fallback', () => {
+  const message = 'First line\n\n<script>alert("safe")</script>\n<img src=x onerror=alert(1)>\n& "quotes"';
+  const email = contactEmails({ ...fields, firstName: '<script>name</script>', message }, professionalInbox, env.CONTACT_TO_EMAIL).confirmation;
+  assert(email.html.includes('&lt;script&gt;name&lt;/script&gt;'));
+  assert(email.html.includes('First line<br /><br />&lt;script&gt;'));
+  assert(!email.html.includes('<script>')); assert(!/<img[^>]*onerror/.test(email.html));
+  assert(email.text.includes(message));
+  assert.equal(email.subject, 'Got your message — Mikhail Respicio');
+  assert(email.html.includes('Thanks for reaching out.'));
+  assert(email.html.includes('Message received'));
+});
+
+test('long messages have break opportunities, absolute portrait URL and only verified social links', () => {
+  const message = 'X'.repeat(5000);
+  const email = contactEmails({ ...fields, message }, professionalInbox, env.CONTACT_TO_EMAIL).confirmation;
+  assert(email.html.includes('&#8203;')); assert(email.html.includes('table-layout:fixed'));
+  assert(email.html.includes('overflow-wrap:anywhere')); assert(email.text.includes(message));
+  const images = [...email.html.matchAll(/src="([^"]+)"/g)].map(m => m[1]);
+  assert(images.length > 0); assert(images.every(url => url === origin + '/seo/profile.png'));
+  assert(email.html.includes('https://github.com/Mike-Rp')); assert(!email.html.includes('linkedin.com'));
+  assert(email.html.includes(`© ${new Date().getUTCFullYear()} Mikhail Respicio.`));
+  assert(email.html.includes('v:roundrect')); assert(email.html.includes('role="presentation"'));
+  assert(Buffer.byteLength(email.html) < 102_400);
+});
+
+test('misconfigured private sender fails closed without sending either email', async () => {
+  const f = fixture(); const body = await prepared(f);
+  const handler = createContactHandler({ env: { ...env, CONTACT_FROM_EMAIL: 'private-owner@gmail.com' }, now: () => Number(body.ticket.split('.')[0]) + 3000, fetchEmail: f.delivery.fetch, log: { error() {} } });
+  const response = await handler(f.request('POST', body));
+  assert.equal(response.status, 503); assert.equal(f.delivery.deliveries.length, 0);
+  assert(!(await response.text()).includes('gmail.com'));
 });

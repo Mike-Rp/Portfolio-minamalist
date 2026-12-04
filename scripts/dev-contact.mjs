@@ -4,7 +4,7 @@ import { createContactHandler } from '../server/contact.mjs';
 import { mockDelivery } from './contact-mock.mjs';
 
 const mock = process.argv.includes('--mock');
-const env = mock ? { NODE_ENV: 'development', RESEND_API_KEY: 'local-test-not-a-real-key', CONTACT_FROM_EMAIL: 'Mikhail Respicio <preview@example.com>', CONTACT_TO_EMAIL: 'inbox@example.com' } : { ...process.env, NODE_ENV: 'development' };
+const env = mock ? { NODE_ENV: 'development', RESEND_API_KEY: 'local-test-not-a-real-key', CONTACT_FROM_EMAIL: 'contact@mail.respiciomikhail.site', CONTACT_TO_EMAIL: 'inbox@example.com' } : { ...process.env, NODE_ENV: 'development' };
 const transport = mockDelivery();
 const handler = createContactHandler({ env, ...(mock ? { fetchEmail: transport.fetch } : {}) });
 createServer(async (req, res) => {
