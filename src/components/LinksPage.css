@@ -1,0 +1,20 @@
+.links-page { display: flex; flex-direction: column; gap: 88px; max-width: 640px; font-family: Figtree, sans-serif; }
+.links-header { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.links-header h1 { margin: 0; color: var(--color-ink); font-size: 34px; line-height: 1.15; font-weight: 500; letter-spacing: -.025em; }
+.links-header p { margin: 0; color: var(--color-muted); font-size: 17px; font-weight: 400; line-height: 1.65; }
+.links-back { display: inline-flex; align-items: center; gap: 6px; color: var(--caption); font-size: 14px; line-height: 24px; text-decoration: none; }
+.links-back:hover { color: var(--color-ink); }
+.links-group { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.links-group h2 { margin: 0; color: var(--caption); font-size: 14px; font-weight: 500; line-height: 1.5; }
+.links-row { display: flex; align-items: center; gap: 20px; padding: 18px 0; min-height: 76px; border-top: 1px solid var(--color-line); text-decoration: none; color: var(--color-ink); }
+.links-icon { display: flex; align-items: center; justify-content: center; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 10px; background: var(--photo-bg); color: var(--caption); }
+.links-row-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.links-row-title { font-size: 16px; font-weight: 500; }
+.links-row-sub { color: var(--caption); font-size: 14px; font-weight: 400; overflow-wrap: anywhere; }
+.links-row-arrow { display: flex; flex: none; color: var(--caption); }
+.links-row:hover .links-row-title { text-decoration: underline; text-underline-offset: 3px; }
+.links-row:hover .links-icon, .links-row:hover .links-row-arrow { color: var(--color-ink); }
+.links-icon, .links-row-arrow, .links-back { transition: color 140ms ease; }
+@media (max-width: 1199px) { .links-back { min-height: 44px; } }
+@media (max-width: 700px) { .links-page { gap: 56px; } .links-header h1 { font-size: 28px; } .links-row { gap: 14px; padding-block: 16px; } }
+@media (prefers-reduced-motion: reduce) { .links-icon, .links-row-arrow, .links-back { transition: none; } }

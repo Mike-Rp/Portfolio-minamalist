@@ -5,17 +5,19 @@ import {publicPages,getSeo,site} from '../src/seo/pages.mjs';
 import {experience} from '../src/content/experience.ts';
 import {skillGroups} from '../src/content/skills.ts';
 import certificates from '../src/content/certifications.json' with {type:'json'};
+import { linkGroups } from '../src/content/socialLinks.ts';
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const preview=process.env.VERCEL_ENV && process.env.VERCEL_ENV!=='production';
 const shell=fs.readFileSync('dist/index.html','utf8').replace(/<!-- portfolio-seo:start -->[\s\S]*?<!-- portfolio-seo:end -->/g,'').replace(/<!-- portfolio-fallback:start -->[\s\S]*?<!-- portfolio-fallback:end -->/g,'').replace(/<title>[\s\S]*?<\/title>/,'').replace(/<meta name="description"[^>]*>/,'');
-const links=[['/','Home'],['/about','About Me'],['/projects','All Projects'],['/projects#building-software','Building Software'],['/projects#creative-design','Creative Design'],['/experience','Experience'],['/stack','Stack & Skills'],['/certifications','Certifications'],['/contact','Contact']];
+const links=[['/','Home'],['/about','About Me'],['/projects','All Projects'],['/projects#building-software','Building Software'],['/projects#creative-design','Creative Design'],['/experience','Experience'],['/stack','Stack & Skills'],['/certifications','Certifications'],['/contact','Contact'],['/links','Links']];
 const nav=`<nav aria-label="Portfolio">${links.map(([href,label])=>`<a href="${href}">${esc(label)}</a>`).join(' · ')}</nav>`;
 function additionalContent(page){
  if(page.path==='/'||page.path==='/projects')return ['software','creative'].map(category=>`<section id="${category==='software'?'building-software':'creative-design'}"><h2>${category==='software'?'Building Software':'Creative Design &amp; UI/UX'}</h2><ul>${publicPages.filter(p=>p.project&&p.kind===category).map(p=>`<li><a href="${p.path}">${esc(p.name)}</a> — ${esc(p.description)}</li>`).join('')}</ul></section>`).join('');
  if(page.path==='/experience')return experience.map(item=>`<section><h2>${esc(item.role)}</h2><p>${esc(item.organization)} · ${item.startYear}–${item.endYear}</p><ul>${item.responsibilities.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`).join('');
  if(page.path==='/stack')return skillGroups.map(group=>`<section><h2>${esc(group.category)}</h2><p>${group.skills.map(s=>esc(s.name)).join(', ')}</p></section>`).join('');
  if(page.path==='/certifications')return `<ul>${certificates.map(c=>`<li>${esc(c.title||c.name)}${c.issuer?' — '+esc(c.issuer):''}${c.date?' · '+esc(c.date):''}</li>`).join('')}</ul>`;
- if(page.path==='/contact')return '<p><a href="mailto:liudormikhail13@gmail.com">Email Mikhail Respicio</a></p>';
+ if(page.path==='/contact')return `<p><a href="mailto:${esc(site.contactEmail)}">Email Mikhail Respicio</a></p>`;
+ if(page.path==='/links')return linkGroups.filter(group=>group.items.length).map(group=>`<section><h2>${esc(group.title)}</h2><ul>${group.items.map(link=>`<li><a href="${esc(link.href)}"${link.href.startsWith('https://')?' target="_blank" rel="noopener noreferrer"':''}>${esc(link.label)}</a> — ${esc(link.detail)}</li>`).join('')}</ul></section>`).join('');
  return '';
 }
 function render(page){const canonical=site.origin+page.path;const meta=(key,value,property=false)=>`<meta ${property?'property':'name'}="${key}" content="${esc(value)}">`;

@@ -8,6 +8,7 @@ import ScrollReveal from './ScrollReveal';
 import ProjectDetailPage from './ProjectDetailPage';
 import { getProjectBySlug } from '../projectData';
 import ContactForm from './ContactForm';
+import LinksPage from './LinksPage';
 
 type Props = { pathname: string; navigate: (path: string) => void; reduced: boolean };
 
@@ -70,6 +71,7 @@ function AboutPage({ navigate }: { navigate: Props['navigate'] }) {
 }
 
 export default function PortfolioPages({ pathname, navigate, reduced }: Props) {
+  if (pathname === '/links') return <LinksPage navigate={navigate} />;
   if (pathname === '/about') return <AboutPage navigate={navigate} />;
 
   if (pathname === '/projects') return <PageFrame title="Projects" navigate={navigate} className="projects-page">

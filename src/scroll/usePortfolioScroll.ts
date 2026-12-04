@@ -4,6 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import 'lenis/dist/lenis.css';
 import type { ProjectOrigin } from './projectOrigin';
+import { pageBackDestination, type PageOrigin } from './pageOrigin';
 
 let smoother: Lenis | null = null;
 let locked = false;
@@ -152,6 +153,11 @@ export function usePortfolioScroll(pathname: string, setPathname: Dispatch<SetSt
   }, [pathname, revision]);
 
   return useCallback((path: string) => {
+    if (path === '@page-back') {
+      const back = pageBackDestination();
+      if (back.depth > 0 && back.depth < history.length) { history.go(-back.depth); return; }
+      path = back.path;
+    }
     if (path === '@project-back') {
       const origin = history.state?.projectOrigin as ProjectOrigin | undefined;
       if (origin?.depth && origin.depth < history.length) { history.go(-origin.depth); return; }
@@ -169,7 +175,8 @@ export function usePortfolioScroll(pathname: string, setPathname: Dispatch<SetSt
     }
     if (location.pathname + location.search + location.hash !== destination.pathname + destination.search + destination.hash) {
       key.current = locationKey();
-      history.pushState({ portfolioScrollKey: key.current, portfolioScrollTop: 0, projectOrigin: origin }, '', path);
+      const pageOrigin: PageOrigin | undefined = destination.pathname === '/links' ? { route: location.pathname + location.search + location.hash, depth: 1 } : undefined;
+      history.pushState({ portfolioScrollKey: key.current, portfolioScrollTop: 0, projectOrigin: origin, pageOrigin }, '', path);
     }
     restoring.current = true;
     pending.current = 0;

@@ -4,7 +4,7 @@ Canonical production origin: **https://www.respiciomikhail.site**. Verified from
 
 ## What the build produces
 
-Run `npm run build`. The shared registry in `src/seo/pages.mjs` supplies unique titles, descriptions, canonical URLs, Open Graph/Twitter cards, and JSON-LD for all 19 existing public routes. Selected projects automatically enter the sitemap. Nonexistent Blog pages are excluded.
+Run `npm run build`. The shared registry in `src/seo/pages.mjs` supplies unique titles, descriptions, canonical URLs, Open Graph/Twitter cards, and JSON-LD for all 20 existing public routes, including `/links`. Selected projects automatically enter the sitemap. Nonexistent Blog pages are excluded.
 
 Each route has its own HTML document in `dist`, including metadata readable without JavaScript, plus a semantic no-JavaScript fallback made from real content. The interactive React UI remains client-rendered; this is **not full visual prerendering**. This avoids replacing the browser-dependent animation architecture. Use Search Console's rendered-page inspection after deployment to confirm Google's rendered content. Full browser prerendering can be added later if rendered-page diagnostics show a need.
 
@@ -14,7 +14,7 @@ The build creates `sitemap.xml` and `robots.txt`. Vercel preview builds emit noi
 
 The favicon uses the user-confirmed 512 × 512 square portrait supplied as the official website icon. Multi-size ICO and PNG icons, mobile touch icons, and a browser manifest are generated from that original; the separate Person profile photograph remains unchanged. The sharing preview uses that same portrait and portfolio identity. Project sharing images reuse real covers/posters. Replace these assets if a dedicated personal logo is supplied.
 
-Person, ProfilePage, WebSite, BreadcrumbList, CreativeWork, and SoftwareApplication entities use verified portfolio content. No ratings, prices, employers, individual group-project authorship, or awards were invented. GWA Calculator retains limtechlabs as its original creator. Only the verified personal GitHub profile is included in Person.sameAs.
+Person, ProfilePage, WebSite, BreadcrumbList, CreativeWork, and SoftwareApplication entities use verified portfolio content. No ratings, prices, employers, individual group-project authorship, or awards were invented. GWA Calculator retains limtechlabs as its original creator. Person.sameAs includes the owner-provided GitHub, LinkedIn and Facebook profiles. Official profile URLs and the public contact address are centralized in `src/seo/site.json`; `src/content/socialLinks.ts` derives the categorized Links page, footer order and dynamic sidebar count. Empty Community links remain available but are not rendered. The footer's existing text-only presentation is unchanged. The `/links` production rewrite serves its generated HTML document directly.
 
 ## Google Search Console: manual steps after deployment
 

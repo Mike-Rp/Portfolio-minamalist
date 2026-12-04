@@ -37,7 +37,7 @@ const portfolioNavigation: SidebarItem[] = [
 ];
 const exploreNavigation: SidebarItem[] = [
   { label: 'Blog', icon: 'blog' },
-  { label: 'GitHub', href: 'https://github.com/Mike-Rp', icon: 'github', external: true },
+  { label: 'Links', href: '/links', icon: 'links' },
 ];
 const portfolioLabels = portfolioNavigation.map(item => item.label);
 const exploreLabels = exploreNavigation.map(item => item.label);
@@ -46,6 +46,7 @@ function SidebarIcon({ name }: { name: string }) {
   const paths: Record<string, React.ReactNode> = {
     home: <><path d="m2.5 8 5.5-5 5.5 5v5.5H2.5z" /><path d="M6 13.5V9h4v4.5" /></>,
     blog: <><rect x="3" y="2" width="10" height="12" rx="1.5" /><path d="M5.5 5.25h5M5.5 8h5M5.5 10.75h3.5" /></>,
+    links: <path d="M6.5 9.5l3-3M7 4.5l1-1a2.8 2.8 0 014 4l-1 1M9 11.5l-1 1a2.8 2.8 0 01-4-4l1-1" />,
     about: <><circle cx="8" cy="5" r="2.25" /><path d="M3.25 13.25c.5-2.5 2.1-3.75 4.75-3.75s4.25 1.25 4.75 3.75" /></>,
     projects: <><rect x="2" y="2.5" width="5" height="5" rx=".7" /><rect x="9" y="2.5" width="5" height="5" rx=".7" /><rect x="2" y="9.5" width="5" height="4" rx=".7" /><rect x="9" y="9.5" width="5" height="4" rx=".7" /></>,
     experience: <><rect x="2" y="5" width="12" height="8" rx="1" /><path d="M5.5 5V3.5h5V5M2 8.5c4 2 8 2 12 0" /></>,
