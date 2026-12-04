@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build && node scripts/build-seo.mjs",
     "preview": "vite preview",
-    "check:seo": "node scripts/validate-seo.mjs"
+    "check:seo": "node scripts/validate-seo.mjs",
+    "test:contact": "node --test tests/contact.test.mjs",
+    "dev:contact:mock": "node scripts/dev-contact.mjs --mock"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

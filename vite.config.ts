@@ -4,4 +4,6 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  server: { proxy: { '/api/contact': 'http://127.0.0.1:3001' } },
+  preview: { proxy: { '/api/contact': 'http://127.0.0.1:3001' } },
 });

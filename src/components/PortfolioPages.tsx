@@ -7,7 +7,7 @@ import ProjectsShowcase from './ProjectsShowcase';
 import ScrollReveal from './ScrollReveal';
 import ProjectDetailPage from './ProjectDetailPage';
 import { getProjectBySlug } from '../projectData';
-import { footerLinks } from '../content/socialLinks';
+import ContactForm from './ContactForm';
 
 type Props = { pathname: string; navigate: (path: string) => void; reduced: boolean };
 
@@ -91,11 +91,8 @@ export default function PortfolioPages({ pathname, navigate, reduced }: Props) {
 
   if (pathname === '/certifications') return <PageFrame title="Certifications" navigate={navigate}><CertificationsPage reduced={reduced} /></PageFrame>;
 
-  if (pathname === '/contact') return <PageFrame title="Contact" navigate={navigate}>
-    <section className="page-section" aria-labelledby="contact-page-title"><ScrollReveal><h2 id="contact-page-title">Connect</h2>
-      {footerLinks.map(link => <a className="page-contact-row" key={link.href} href={link.href} target={link.href.startsWith('https:') ? '_blank' : undefined} rel={link.href.startsWith('https:') ? 'noopener noreferrer' : undefined}><span>{link.label}</span><span>{link.href.replace(/^mailto:|^https?:\/\//, '')}</span></a>)}
-    </ScrollReveal>
-    </section>
+  if (pathname === '/contact') return <PageFrame title="Contact" navigate={navigate} className="contact-page">
+    <ContactForm />
   </PageFrame>;
 
   return <PageFrame title="Page not found" navigate={navigate}><p className="page-empty">This page is not available.</p></PageFrame>;

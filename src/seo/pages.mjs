@@ -9,7 +9,7 @@ const sections = [
  ['/experience', 'Professional Experience — Mikhail Respicio', 'Explore Mikhail Respicio’s experience in Telegram Mini Apps, graphic design, motion design, web development, social media management, and video editing.'],
  ['/stack', 'Stack & Skills — Mikhail Respicio', 'Discover the frontend technologies, backend tools, design software, and creative disciplines Mikhail Respicio uses to build digital experiences.'],
  ['/certifications', 'Certifications & Learning — Mikhail Respicio', 'View Mikhail Respicio’s documented learning milestones across development, technology, graphic design, and UI/UX, with original certificate links.'],
- ['/contact', 'Contact Mikhail Respicio — Software & Design', 'Connect with Mikhail Respicio about software development, UI/UX design, and graphic design. Find verified contact details and professional profile links.'],
+ ['/contact', 'Contact Mikhail Respicio — Software & Design', 'Contact Mikhail Respicio about software development, UI/UX design, or graphic design. Send a message directly through the portfolio contact form.'],
 ];
 export const publicPages = [...sections.map(([path,title,description])=>({path,title,description,name:path==='/'?site.name:title.split(' — ')[0],image:site.sharingImage})), ...selected.map(project=>({path:project.detailPageUrl,kind:content.softwareShowcaseIds.includes(project.id)?'software':'creative',title:`${project.name} — Mikhail Respicio`,description:project.shortDescription || project.about || project.description,name:project.name,image:project.videoCover?.poster || project.coverImage || project.thumbnailImage || site.sharingImage,project}))];
 export function getSeo(path) {
