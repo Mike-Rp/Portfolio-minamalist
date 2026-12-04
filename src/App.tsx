@@ -53,6 +53,7 @@ function SidebarIcon({ name }: { name: string }) {
     stack: <><path d="m8 2 6 3.2-6 3.2-6-3.2zM2 8l6 3.2L14 8M2 10.8 8 14l6-3.2" /></>,
     certifications: <><circle cx="8" cy="6" r="3.5" /><path d="m5.7 9-1 5 3.3-1.8 3.3 1.8-1-5" /></>,
     github: <><path d="M5.2 12.8c-2.1.5-2.1-1.1-3.1-1.4m9.8 1.4v-2.1c0-.7.1-1.1.5-1.5 1.5-.2 2.6-.9 2.6-3.3 0-.8-.3-1.5-.8-2.1.1-.5.1-1.2-.2-1.8 0 0-.7-.2-2.2.8a8.4 8.4 0 0 0-4.1 0c-1.5-1-2.2-.8-2.2-.8-.3.6-.3 1.3-.2 1.8-.5.6-.8 1.3-.8 2.1 0 2.4 1.1 3.1 2.6 3.3.4.4.5.8.5 1.5v2.1" /></>,
+    facebook: <path d="M10.8 2H9a3 3 0 0 0-3 3v2H4v3h2v4h3v-4h2l.5-3H9V5a.7.7 0 0 1 .7-.7h1.1z" />,
     linkedin: <><rect x="2" y="2" width="12" height="12" rx="1.5" /><path d="M5 7v4M5 5v.1M8 11V7m0 1.2c.5-.8 1-1.2 1.9-1.2 1.3 0 1.7.9 1.7 2.2V11" /></>,
   };
   return <svg className="sidebar-nav-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
@@ -147,7 +148,7 @@ function Sidebar({ onContact, contactOpen, contactTrigger, collapsed, onToggleCo
             <div className="sidebar-nav-divider" role="separator" />
             {navigationGroup('Explore', exploreNavigation)}
           </nav>
-          <div className="sidebar-foot"><p className="sidebar-caption">GMT+8</p><div className="sidebar-foot-actions"><DayNightToggle /><button className="sidebar-foot-icon" type="button" aria-label="Email unavailable" title="Email address not configured" disabled><MailIcon /></button><button className="sidebar-foot-icon" type="button" aria-label="LinkedIn unavailable" title="LinkedIn URL not configured" disabled><SidebarIcon name="linkedin" /></button></div></div>
+          <div className="sidebar-foot"><p className="sidebar-caption">GMT+8</p><div className="sidebar-foot-actions"><DayNightToggle />{footerLinks.map(link => <a key={link.id} className="sidebar-foot-icon" href={link.href} aria-label={link.label} title={link.label} target={link.href.startsWith('https://') ? '_blank' : undefined} rel={link.href.startsWith('https://') ? 'noopener noreferrer' : undefined}>{link.icon === 'mail' ? <MailIcon /> : <SidebarIcon name={link.icon} />}</a>)}</div></div>
         </div>
       </aside>
     </>

@@ -124,7 +124,12 @@ a { color: inherit; }
 .sidebar-foot { display: flex; align-items: center; gap: 10px; margin: auto -12px 0; padding: 10px 14px 10px 18px; border-top: 1px solid var(--sidebar-panel-line); }
 .sidebar-caption { flex: 1; margin: 0; color: var(--caption); font-size: 12px; }
 .sidebar-foot-actions { display: flex; align-items: center; gap: 4px; }
-.sidebar-foot-icon { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--sidebar-panel-line); border-radius: 10px; background: transparent; color: var(--color-muted); }
+.sidebar-foot-icon { display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 32px; padding: 0; border: 1px solid var(--sidebar-panel-line); border-radius: 10px; background: transparent; color: var(--color-muted); opacity: 1; cursor: pointer; text-decoration: none; transition: background 140ms ease, color 140ms ease; }
+.sidebar-foot-icon:hover { background: var(--nav-current-bg); color: var(--color-ink); }
+.sidebar-foot-icon:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+.sidebar-foot .sidebar-caption { flex-shrink: 0; }
+@media (max-width: 1199px) { .sidebar-foot { flex-wrap: wrap; } .sidebar-foot .sidebar-foot-actions { margin-left: auto; } .sidebar-foot .sidebar-foot-icon, .sidebar-foot .theme-toggle { width: 44px; height: 44px; flex-basis: 44px; } }
+@media (prefers-reduced-motion: reduce) { .sidebar-foot-icon { transition: none; } }
 .sidebar-foot-icon svg { width: 16px; height: 16px; }
 .sidebar-foot-icon:disabled { opacity: .45; cursor: not-allowed; }
 .sidebar.is-collapsed .sidebar-panel { padding-inline: 7px; }
