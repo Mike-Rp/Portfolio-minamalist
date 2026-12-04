@@ -149,7 +149,7 @@ function Sidebar({ onContact, contactOpen, contactTrigger, collapsed, onToggleCo
             <div className="sidebar-nav-divider" role="separator" />
             {navigationGroup('Explore', exploreNavigation)}
           </nav>
-          <div className="sidebar-foot"><p className="sidebar-caption">GMT+8</p><SidebarFooterActions><DayNightToggle /><span className="sidebar-foot-divider" aria-hidden="true" />{footerLinks.map(link => <a key={link.id} className="sidebar-foot-icon" href={link.href} aria-label={link.label} target={link.href.startsWith('https://') ? '_blank' : undefined} rel={link.href.startsWith('https://') ? 'noopener noreferrer' : undefined}>{link.icon === 'mail' ? <MailIcon /> : <SidebarIcon name={link.icon} />}</a>)}</SidebarFooterActions></div>
+          <div className="sidebar-foot"><p className="sidebar-caption">GMT+8</p><SidebarFooterActions><DayNightToggle /><span className="sidebar-foot-divider" aria-hidden="true" />{footerLinks.filter(link => link.id === 'email' || link.id === 'linkedin').map(link => <a key={link.id} className="sidebar-foot-icon" href={link.href} aria-label={link.label} target={link.href.startsWith('https://') ? '_blank' : undefined} rel={link.href.startsWith('https://') ? 'noopener noreferrer' : undefined}>{link.icon === 'mail' ? <MailIcon /> : <SidebarIcon name={link.icon} />}</a>)}</SidebarFooterActions></div>
         </div>
       </aside>
     </>
