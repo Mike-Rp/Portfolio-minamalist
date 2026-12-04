@@ -46,11 +46,28 @@ function jumpTo(top: number) {
   else window.scrollTo({ top, left: 0, behavior: 'instant' });
 }
 
+function categoryAnchor() {
+  return location.pathname === '/projects' && ['#building-software', '#creative-design'].includes(location.hash) ? location.hash.slice(1) : null;
+}
+
+function categoryTarget(id: string) {
+  const section = document.getElementById(id);
+  if (!section) return null;
+  const pin = ScrollTrigger.getAll().find(trigger => trigger.trigger === section && trigger.vars.pin);
+  if (pin) return pin.start; // Existing pin offset keeps the entire heading visible.
+  const header = document.querySelector<HTMLElement>('.mobile-sidebar-bar');
+  const overlay = header && getComputedStyle(header).display !== 'none' ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+  const padding = Math.max(16, Math.min(28, innerHeight * .025));
+  return Math.max(0, section.getBoundingClientRect().top + scrollY - overlay - padding);
+}
+
 // One document scroller, shared by every route. Native touch/reduced-motion fallback.
 export function usePortfolioScroll(pathname: string, setPathname: Dispatch<SetStateAction<string>>) {
   const positions = useRef(new Map<string, number>());
   const key = useRef('');
   const pending = useRef<number | null>(null);
+  const pendingCategory = useRef<string | null>(null);
+  const handledLocation = useRef(location.href);
   const restoring = useRef(false);
   const [revision, setRevision] = useState(0);
   const locationKey = () => crypto.randomUUID();
@@ -102,7 +119,12 @@ export function usePortfolioScroll(pathname: string, setPathname: Dispatch<SetSt
     history.replaceState({ ...history.state, portfolioScrollKey: key.current }, '');
     const stored = history.state?.portfolioScrollTop;
     positions.current.set(key.current, typeof stored === 'number' ? stored : window.scrollY);
-    if (typeof stored === 'number') { pending.current = stored; restoring.current = true; }
+    const anchor = categoryAnchor();
+    if (anchor && (history.state?.portfolioCategoryPending || typeof stored !== 'number')) {
+      pending.current = 0; pendingCategory.current = anchor; restoring.current = true;
+      document.documentElement.dataset.projectCategoryPending = 'true';
+    } else if (typeof stored === 'number') { pending.current = stored; restoring.current = true; }
+    if (anchor && pending.current !== null) document.documentElement.dataset.projectCategoryPending = 'true';
     let lastWrite = 0;
     const persist = () => {
       if (!restoring.current) history.replaceState({ ...history.state, portfolioScrollTop: window.scrollY }, '');
@@ -114,19 +136,33 @@ export function usePortfolioScroll(pathname: string, setPathname: Dispatch<SetSt
       if (performance.now() - lastWrite >= 500) { lastWrite = performance.now(); persist(); }
     };
     const onPop = () => {
-      key.current = history.state?.portfolioScrollKey || locationKey();
-      pending.current = positions.current.get(key.current) ?? history.state?.portfolioScrollTop ?? 0;
+      const anchor = categoryAnchor();
+      const nativeHashEntry = anchor && (history.state?.portfolioScrollKey === key.current || !history.state?.portfolioScrollKey);
+      key.current = nativeHashEntry ? locationKey() : history.state?.portfolioScrollKey || locationKey();
+      const stored = nativeHashEntry ? undefined : positions.current.get(key.current) ?? history.state?.portfolioScrollTop;
+      pendingCategory.current = anchor && (nativeHashEntry || history.state?.portfolioCategoryPending || typeof stored !== 'number') ? anchor : null;
+      pending.current = stored ?? 0;
+      if (nativeHashEntry) {
+        const previous = new URL(handledLocation.current);
+        history.replaceState({ ...history.state, portfolioScrollKey: key.current, portfolioScrollTop: 0, portfolioCategoryPending: true, pageOrigin: { route: previous.pathname + previous.search + previous.hash, depth: 1 } }, '');
+      }
+      if (anchor) document.documentElement.dataset.projectCategoryPending = 'true';
+      else delete document.documentElement.dataset.projectCategoryPending;
+      handledLocation.current = location.href;
       restoring.current = true;
       setPathname(location.pathname.replace(/\/$/, '') || '/');
       setRevision(value => value + 1);
     };
+    const onHash = () => { if (handledLocation.current !== location.href) onPop(); };
     window.addEventListener('scroll', save, { passive: true });
     window.addEventListener('popstate', onPop);
+    window.addEventListener('hashchange', onHash);
     window.addEventListener('pagehide', persist);
     return () => {
       history.scrollRestoration = previousRestoration;
       window.removeEventListener('scroll', save);
       window.removeEventListener('popstate', onPop);
+      window.removeEventListener('hashchange', onHash);
       window.removeEventListener('pagehide', persist);
     };
   }, [setPathname]);
@@ -134,10 +170,18 @@ export function usePortfolioScroll(pathname: string, setPathname: Dispatch<SetSt
   useLayoutEffect(() => {
     if (pending.current === null) return;
     const target = pending.current;
+    const anchor = pendingCategory.current;
     pending.current = null;
+    pendingCategory.current = null;
+    if (anchor) document.documentElement.dataset.projectCategoryPending = 'true';
     restoring.current = true;
     let frame = 0, tries = 0, stable = 0, previousHeight = 0;
     const restore = () => {
+      // Lazy route code and responsive GSAP pin spacers must exist before either
+      // anchor positioning or saved project scroll positions can be restored.
+      if (pathname === '/projects' && document.querySelector<HTMLElement>('.projects-showcase')?.dataset.projectScrollReady !== 'true') {
+        frame = requestAnimationFrame(restore); return;
+      }
       const height = document.documentElement.scrollHeight;
       stable = height === previousHeight ? stable + 1 : 0;
       previousHeight = height;
@@ -145,8 +189,18 @@ export function usePortfolioScroll(pathname: string, setPathname: Dispatch<SetSt
         frame = requestAnimationFrame(restore); return;
       }
       ScrollTrigger.refresh();
-      jumpTo(target);
+      const destination = anchor ? categoryTarget(anchor) : target;
+      jumpTo(destination ?? target);
+      ScrollTrigger.update();
       restoring.current = false;
+      delete document.documentElement.dataset.projectCategoryPending;
+      if (anchor) {
+        const heading = document.getElementById(anchor)?.querySelector('h2');
+        if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+      }
+      history.replaceState({ ...history.state, portfolioScrollTop: window.scrollY, portfolioCategoryPending: false }, '');
+      positions.current.set(key.current, window.scrollY);
+      window.dispatchEvent(new Event('portfolio:scroll-restored'));
     };
     frame = requestAnimationFrame(restore);
     return () => cancelAnimationFrame(frame);
@@ -164,6 +218,7 @@ export function usePortfolioScroll(pathname: string, setPathname: Dispatch<SetSt
       path = origin?.route || '/projects';
     }
     const destination = new URL(path, location.origin);
+    const anchor = destination.pathname === '/projects' && ['#building-software', '#creative-design'].includes(destination.hash) ? destination.hash.slice(1) : null;
     positions.current.set(key.current, window.scrollY);
     history.replaceState({ ...history.state, portfolioScrollTop: window.scrollY }, '');
     let origin: ProjectOrigin | undefined;
@@ -175,11 +230,15 @@ export function usePortfolioScroll(pathname: string, setPathname: Dispatch<SetSt
     }
     if (location.pathname + location.search + location.hash !== destination.pathname + destination.search + destination.hash) {
       key.current = locationKey();
-      const pageOrigin: PageOrigin | undefined = destination.pathname === '/links' ? { route: location.pathname + location.search + location.hash, depth: 1 } : undefined;
-      history.pushState({ portfolioScrollKey: key.current, portfolioScrollTop: 0, projectOrigin: origin, pageOrigin }, '', path);
+      const pageOrigin: PageOrigin | undefined = destination.pathname === '/links' || anchor ? { route: location.pathname + location.search + location.hash, depth: 1 } : undefined;
+      history.pushState({ portfolioScrollKey: key.current, portfolioScrollTop: 0, projectOrigin: origin, pageOrigin, portfolioCategoryPending: Boolean(anchor) }, '', path);
     }
     restoring.current = true;
     pending.current = 0;
+    pendingCategory.current = anchor;
+    handledLocation.current = location.href;
+    if (anchor) document.documentElement.dataset.projectCategoryPending = 'true';
+    else delete document.documentElement.dataset.projectCategoryPending;
     jumpTo(0); // Cancel outgoing wheel momentum before changing the route.
     setPathname(destination.pathname);
     setRevision(value => value + 1);

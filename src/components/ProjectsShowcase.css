@@ -1,5 +1,6 @@
 .projects-page .portfolio-page-header h1 { font-weight: 600; }
 .projects-showcase, .showcase-section { min-width: 0; }
+html[data-project-category-pending] .projects-page { visibility: hidden; }
 .showcase-section + .showcase-section { margin-top: 64px; }
 .showcase-section-heading { padding: 8px 0 0; margin-bottom: 32px; }
 .showcase-section-heading h2 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0; color: var(--color-ink); font-size: 24px; font-weight: 600; line-height: 1.25; }

@@ -86,8 +86,10 @@ export default function ProjectNavigation({ showcaseRef, bindings }: {
       if (pinned) { setActive(pinned.id); return; }
       // Native/reduced-motion layout: track the card nearest the upper reading area.
       const readingLine = innerHeight * .32;
-      let current = projects[0].id;
-      for (const project of projects) {
+      const section = [...root.querySelectorAll<HTMLElement>('.showcase-section')].filter(element => element.getBoundingClientRect().top <= readingLine).at(-1);
+      const sectionProjects = section?.id === 'creative-design' ? groups[1].projects : groups[0].projects;
+      let current = sectionProjects[0].id;
+      for (const project of sectionProjects) {
         const element = document.getElementById(`showcase-${project.id}`);
         if (element && element.getBoundingClientRect().top <= readingLine) current = project.id;
       }
@@ -108,6 +110,7 @@ export default function ProjectNavigation({ showcaseRef, bindings }: {
     window.addEventListener('keydown', interrupt);
     window.addEventListener('pointerdown', interrupt);
     window.addEventListener('scroll', track, { passive: true });
+    window.addEventListener('portfolio:scroll-restored', track);
     const observer = new ResizeObserver(position);
     observer.observe(root);
     if (sidebar) observer.observe(sidebar);
@@ -117,6 +120,7 @@ export default function ProjectNavigation({ showcaseRef, bindings }: {
     return () => {
       observer.disconnect(); window.removeEventListener('resize', position);
       window.removeEventListener('scroll', track);
+      window.removeEventListener('portfolio:scroll-restored', track);
       ScrollTrigger.removeEventListener('refresh', refresh);
       clearTimeout(selectionTimer.current);
       window.removeEventListener('wheel', interrupt);

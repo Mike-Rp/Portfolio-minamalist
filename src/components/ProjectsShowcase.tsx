@@ -105,6 +105,7 @@ export default function ProjectsShowcase({ navigate }: { navigate: (path: string
     const root = rootRef.current;
     const sections = [softwareRef.current, designRef.current];
     if (!root || sections.some(section => !section)) return;
+    delete root.dataset.projectScrollReady;
     const media = gsap.matchMedia();
     media.add('(min-width: 901px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)', () => {
       const context = gsap.context(() => {}, root);
@@ -215,7 +216,19 @@ export default function ProjectsShowcase({ navigate }: { navigate: (path: string
         root.querySelectorAll<HTMLElement>('.software-showcase-card').forEach(card => { card.inert = false; });
       };
     });
-    return () => media.revert();
+    let disposed = false;
+    let readyFrame = 0;
+    const ready = () => {
+      if (disposed) return;
+      readyFrame = requestAnimationFrame(() => {
+        if (disposed) return;
+        ScrollTrigger.refresh();
+        root.dataset.projectScrollReady = 'true';
+      });
+    };
+    if (document.fonts.status === 'loading') void document.fonts.ready.then(ready);
+    else ready();
+    return () => { disposed = true; cancelAnimationFrame(readyFrame); delete root.dataset.projectScrollReady; media.revert(); };
   }, [layoutRevision]);
 
   return <div ref={rootRef} className="projects-showcase" aria-label="Portfolio projects">
