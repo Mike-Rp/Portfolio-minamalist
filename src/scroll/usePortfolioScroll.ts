@@ -7,6 +7,8 @@ import type { ProjectOrigin } from './projectOrigin';
 
 let smoother: Lenis | null = null;
 let locked = false;
+let lockCount = 0;
+let overflowBeforeLock = '';
 
 // Public navigation uses the existing document scroller, including its easing.
 export function scrollPortfolioTo(top: number, immediate = false) {
@@ -20,13 +22,19 @@ export function scrollPortfolioTo(top: number, immediate = false) {
 
 export function lockPageScroll() {
   const root = document.documentElement;
-  const previous = root.style.overflow;
+  if (lockCount === 0) overflowBeforeLock = root.style.overflow;
+  lockCount += 1;
   locked = true;
   smoother?.stop();
   root.style.overflow = 'hidden';
+  let released = false;
   return () => {
+    if (released) return;
+    released = true;
+    lockCount -= 1;
+    if (lockCount > 0) return;
     locked = false;
-    root.style.overflow = previous;
+    root.style.overflow = overflowBeforeLock;
     smoother?.start();
   };
 }

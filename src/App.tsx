@@ -1,9 +1,10 @@
 import { applySeo } from './seo/applySeo';
 import BackToTop from './components/BackToTop';
 import ImageLightbox from './components/ImageLightbox';
+import ContactPopover from './components/ContactPopover';
 import PortfolioFooter from './components/PortfolioFooter';
 import { lockPageScroll, usePortfolioScroll } from './scroll/usePortfolioScroll';
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type RefObject } from 'react';
 import HalftoneReveal from './components/reactbits/HalftoneReveal';
 import SplitText from './components/reactbits/SplitText';
 import CountUp from './components/reactbits/CountUp';
@@ -77,7 +78,7 @@ function MailIcon() {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="1.5" /><path d="m3 6 9 7 9-7" strokeLinejoin="round" /></svg>;
 }
 
-function Sidebar({ onContact, collapsed, onToggleCollapse, pathname, navigate }: { onContact: () => void; collapsed: boolean; onToggleCollapse: () => void; pathname: string; navigate: (path: string) => void }) {
+function Sidebar({ onContact, contactOpen, contactTrigger, collapsed, onToggleCollapse, pathname, navigate }: { onContact: () => void; contactOpen: boolean; contactTrigger: RefObject<HTMLButtonElement | null>; collapsed: boolean; onToggleCollapse: () => void; pathname: string; navigate: (path: string) => void }) {
   const navigationPath = pathname.startsWith('/projects/') ? '/projects' : pathname;
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -139,7 +140,7 @@ function Sidebar({ onContact, collapsed, onToggleCollapse, pathname, navigate }:
             <button className="sidebar-collapse" type="button" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!collapsed} title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} onClick={onToggleCollapse}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="1.75" y="2.25" width="12.5" height="11.5" rx="2" /><path d="M6 2.5v11M9.5 6.25 7.75 8l1.75 1.75" /></svg></button>
             <button ref={closeRef} className="sidebar-close" type="button" aria-label="Close navigation" onClick={() => { setOpen(false); triggerRef.current?.focus(); }}>×</button>
           </div>
-          <button className={`sidebar-contact${pathname === '/contact' ? ' is-current' : ''}`} type="button" aria-label="Contact" aria-current={pathname === '/contact' ? 'page' : undefined} title={collapsed ? 'Contact' : undefined} onClick={() => { onContact(); closeMobileNavigation(false); }}><MailIcon /><span>Contact</span></button>
+          <button ref={contactTrigger} className={`sidebar-contact${contactOpen || pathname === '/contact' ? ' is-current' : ''}`} type="button" aria-label="Contact" aria-haspopup="dialog" aria-expanded={contactOpen} aria-controls="global-contact-popover" title={collapsed ? 'Contact' : undefined} onClick={() => { closeMobileNavigation(false); onContact(); }}><MailIcon /><span>Contact</span></button>
           <nav id="primary-navigation" className="sidebar-nav" data-native-scroll aria-label="Sidebar navigation">
             {navigationGroup('Portfolio', portfolioNavigation)}
             <div className="sidebar-nav-divider" role="separator" />
@@ -246,6 +247,8 @@ function Statistic({ value, suffix, label, href, pending = false, navigate, redu
 export default function App() {
   const reduced = useReducedMotion();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
+  const contactTrigger = useRef<HTMLButtonElement>(null);
   const [pathname, setPathname] = useState(() => window.location.pathname.replace(/\/$/, '') || '/');
   const previousPathname = useRef(pathname);
   const navigate = usePortfolioScroll(pathname, setPathname);
@@ -276,7 +279,10 @@ export default function App() {
     <>
     <ClickSpark sparkColor="currentColor" sparkSize={7} sparkRadius={25} sparkCount={6} sparkWidth={1.4} duration={420} cooldown={600} easing="ease-out" shape="line" randomness={0.1} glow={0} ring={false} layer="front" layerZIndex={30} disabled={reduced} ignoreSelector=".theme-toggle">
     <div className={`site-shell${sidebarCollapsed ? ' sidebar-is-collapsed' : ''}`}>
-      <Sidebar onContact={() => navigate('/contact')} collapsed={sidebarCollapsed} onToggleCollapse={() => setSidebarCollapsed(value => !value)} pathname={pathname} navigate={navigate} />
+      <Sidebar onContact={() => {
+        if (!contactOpen && document.querySelector('dialog[open]')) return;
+        setContactOpen(value => !value);
+      }} contactOpen={contactOpen} contactTrigger={contactTrigger} collapsed={sidebarCollapsed} onToggleCollapse={() => setSidebarCollapsed(value => !value)} pathname={pathname} navigate={navigate} />
       <main id={pathname === '/' ? 'home' : undefined} className="main-content">
         <div className="main-page-body">
         {pathname === '/' ? <>
@@ -324,6 +330,7 @@ export default function App() {
         <PortfolioFooter />
         <ImageLightbox />
         <BackToTop />
+        <ContactPopover open={contactOpen} trigger={contactTrigger} onClose={() => setContactOpen(false)} pathname={pathname} />
       </main>
     </div>
     </ClickSpark>

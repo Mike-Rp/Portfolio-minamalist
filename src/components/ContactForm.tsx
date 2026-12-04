@@ -1,11 +1,14 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import './ContactForm.css';
 
 type Ticket = { ticket: string; mock?: boolean };
 type Submission = { firstName: string; lastName: string; email: string; message: string; website: string; ticket: string };
 type Result = { status?: 'sent' | 'confirmation_pending'; message: string };
 
-export default function ContactForm() {
+export default function ContactForm({ compact = false, active = true }: { compact?: boolean; active?: boolean }) {
+  const id = useId();
+  const isActive = useRef(active);
+  isActive.current = active;
   const [busy, setBusy] = useState(false);
   const [ready, setReady] = useState(false);
   const [mock, setMock] = useState(false);
@@ -52,7 +55,7 @@ export default function ContactForm() {
       setResult(data);
       if (data.status === 'confirmation_pending') pending.current = payload;
       else { pending.current = null; form.current?.reset(); }
-      requestAnimationFrame(() => status.current?.focus({ preventScroll: true }));
+      requestAnimationFrame(() => { if (isActive.current) status.current?.focus({ preventScroll: true }); });
     } catch (reason) {
       if (alive.current) setError(reason instanceof Error ? reason.message : 'Something went wrong. Please try again.');
     } finally {
@@ -61,21 +64,20 @@ export default function ContactForm() {
     }
   }
 
-  return <section className="contact-content" aria-label="Send Mikhail a message">
-    <p className="contact-intro">Have an idea, a project, or just want to say hello? I'd love to hear from you.</p>
+  return <section className={`contact-content${compact ? ' is-compact' : ''}`} aria-label="Send Mikhail a message">
+    {!compact && <p className="contact-intro">Have an idea, a project, or just want to say hello? I'd love to hear from you.</p>}
     {mock && <p className="contact-test-note" role="status">Local preview: email delivery is simulated. No emails will be sent.</p>}
     <form ref={form} className="contact-form" onSubmit={submit} aria-busy={busy}>
       <fieldset disabled={busy || Boolean(result)}>
         <legend className="contact-sr-only">Your contact details and message</legend>
         <div className="contact-names">
-          <label htmlFor="contact-first">First name<input id="contact-first" name="firstName" autoComplete="given-name" maxLength={80} required placeholder="First name" /></label>
-          <label htmlFor="contact-last">Last name<input id="contact-last" name="lastName" autoComplete="family-name" maxLength={80} required placeholder="Last name" /></label>
+          <label htmlFor={`${id}-first`}>First name<input id={`${id}-first`} name="firstName" autoComplete="given-name" maxLength={80} required placeholder="First name" /></label>
+          <label htmlFor={`${id}-last`}>Last name<input id={`${id}-last`} name="lastName" autoComplete="family-name" maxLength={80} required placeholder="Last name" /></label>
         </div>
-        <label htmlFor="contact-email">Email<input id="contact-email" name="email" type="email" autoComplete="email" inputMode="email" autoCapitalize="none" spellCheck={false} maxLength={254} required placeholder="you@example.com" /></label>
-        <label htmlFor="contact-message">Message<textarea id="contact-message" name="message" autoComplete="off" minLength={10} maxLength={5000} rows={6} required placeholder="Tell me what's on your mind…" aria-describedby="contact-note" /></label>
-        <div className="contact-trap" aria-hidden="true"><label htmlFor="contact-website">Leave this field empty<input id="contact-website" name="website" tabIndex={-1} autoComplete="off" /></label></div>
+        <label htmlFor={`${id}-email`}>Email<input id={`${id}-email`} name="email" type="email" autoComplete="email" inputMode="email" autoCapitalize="none" spellCheck={false} maxLength={254} required placeholder="you@example.com" /></label>
+        <label htmlFor={`${id}-message`}>Message<textarea id={`${id}-message`} name="message" autoComplete="off" minLength={10} maxLength={5000} rows={6} required placeholder="Tell me what's on your mind…" aria-describedby={`${id}-note`} /></label>
+        <div className="contact-trap" aria-hidden="true"><label htmlFor={`${id}-website`}>Leave this field empty<input id={`${id}-website`} name="website" tabIndex={-1} autoComplete="off" /></label></div>
       </fieldset>
-      <p id="contact-note" className="contact-note">This will be sent to my email. A confirmation email will be sent to the email you provided.</p>
       <div className="contact-feedback" aria-live="polite" aria-atomic="true">
         {error && <p role="alert">{error}</p>}
         {result && <div ref={status} tabIndex={-1} className="contact-result">{mock ? 'Local test completed. No real email was sent.' : result.message}</div>}
@@ -85,10 +87,13 @@ export default function ContactForm() {
         const request = prepare(); ticket.current = request;
         request.then(data => { if (alive.current) { setReady(true); setMock(Boolean(data.mock)); } }).catch(reason => { if (alive.current) setError(reason.message); });
       }}>Reload form</button>}
+      <div className="contact-form-footer">
+      <p id={`${id}-note`} className="contact-note">This will be sent to my email. A confirmation email will be sent to the email you provided.</p>
       {result?.status !== 'sent' && <button className="contact-send" type="submit" disabled={busy || !ready}>
-        <span>{busy ? 'Sending…' : result?.status === 'confirmation_pending' ? 'Retry confirmation' : 'Send message'}</span>
+        <span>{busy ? 'Sending…' : result?.status === 'confirmation_pending' ? 'Retry confirmation' : compact ? 'Send' : 'Send message'}</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
       </button>}
+      </div>
     </form>
   </section>;
 }
