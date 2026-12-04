@@ -143,8 +143,7 @@ export function usePortfolioScroll(pathname: string, setPathname: Dispatch<SetSt
       pendingCategory.current = anchor && (nativeHashEntry || history.state?.portfolioCategoryPending || typeof stored !== 'number') ? anchor : null;
       pending.current = stored ?? 0;
       if (nativeHashEntry) {
-        const previous = new URL(handledLocation.current);
-        history.replaceState({ ...history.state, portfolioScrollKey: key.current, portfolioScrollTop: 0, portfolioCategoryPending: true, pageOrigin: { route: previous.pathname + previous.search + previous.hash, depth: 1 } }, '');
+        history.replaceState({ ...history.state, portfolioScrollKey: key.current, portfolioScrollTop: 0, portfolioCategoryPending: true, pageOrigin: undefined }, '');
       }
       if (anchor) document.documentElement.dataset.projectCategoryPending = 'true';
       else delete document.documentElement.dataset.projectCategoryPending;
@@ -230,7 +229,7 @@ export function usePortfolioScroll(pathname: string, setPathname: Dispatch<SetSt
     }
     if (location.pathname + location.search + location.hash !== destination.pathname + destination.search + destination.hash) {
       key.current = locationKey();
-      const pageOrigin: PageOrigin | undefined = destination.pathname === '/links' || destination.pathname === '/blog' || destination.pathname.startsWith('/blog/') || anchor ? { route: location.pathname + location.search + location.hash, depth: 1 } : undefined;
+      const pageOrigin: PageOrigin | undefined = destination.pathname.startsWith('/blog/') ? { route: location.pathname + location.search + location.hash, depth: 1 } : undefined;
       history.pushState({ portfolioScrollKey: key.current, portfolioScrollTop: 0, projectOrigin: origin, pageOrigin, portfolioCategoryPending: Boolean(anchor) }, '', path);
     }
     restoring.current = true;

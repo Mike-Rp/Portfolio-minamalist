@@ -9,7 +9,7 @@ function Link({ href, navigate, children, className }: { href: string; navigate:
 }
 export default function BlogPage({ navigate, post }: { navigate: (path: string) => void; post?: Post }) {
  const back = pageBackDestination();
- const origin = history.state?.pageOrigin;
+ const origin = post ? history.state?.pageOrigin : undefined;
  const backPath = post && !origin ? '/blog' : back.path;
  const backLabel = post && !origin ? 'All posts' : back.label;
  return <article className="portfolio-page blog-page">

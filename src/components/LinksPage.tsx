@@ -1,5 +1,4 @@
 import { linkGroups, type LinkItem } from '../content/socialLinks';
-import { pageBackDestination } from '../scroll/pageOrigin';
 import './LinksPage.css';
 
 // Icon paths and row structure ported from the supplied portfolio-skill.md.
@@ -27,12 +26,12 @@ function LinkRows({ title, items }: { title: string; items: LinkItem[] }) {
 }
 
 export default function LinksPage({ navigate }: { navigate: (path: string) => void }) {
-  const back = pageBackDestination();
+  const back = { path: '/', label: 'Home' };
   return <div className="portfolio-page links-page">
     <header className="links-header">
       <a href={back.path} className="links-back" onClick={event => {
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault(); navigate('@page-back');
+        event.preventDefault(); navigate('/');
       }}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" /></svg>{back.label}</a>
       <h1 tabIndex={-1}>Links</h1>
       <p>Where to find me online.</p>

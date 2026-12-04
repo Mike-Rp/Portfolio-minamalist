@@ -11,7 +11,6 @@ import ContactForm from './ContactForm';
 import LinksPage from './LinksPage';
 import BlogPage from './BlogPage';
 import { visiblePosts } from '../blogData';
-import { pageBackDestination } from '../scroll/pageOrigin';
 
 type Props = { pathname: string; navigate: (path: string) => void; reduced: boolean };
 
@@ -23,11 +22,11 @@ function InternalLink({ href, children, navigate, className }: { href: string; c
   }}>{children}</a>;
 }
 
-function PageFrame({ title, children, navigate, className, contextualBack = false }: { title: string; children: React.ReactNode; navigate: Props['navigate']; className?: string; contextualBack?: boolean }) {
-  const back = contextualBack ? pageBackDestination() : { path: '/', label: 'Home' };
+function PageFrame({ title, children, navigate, className }: { title: string; children: React.ReactNode; navigate: Props['navigate']; className?: string }) {
+  const back = { path: '/', label: 'Home' };
   return <div className={`portfolio-page${className ? ` ${className}` : ''}`}>
     <header className="portfolio-page-header">
-      <InternalLink href={back.path} navigate={contextualBack ? () => navigate('@page-back') : navigate} className="page-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14" /></svg>{back.label}</InternalLink>
+      <InternalLink href={back.path} navigate={navigate} className="page-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14" /></svg>{back.label}</InternalLink>
       <h1 tabIndex={-1}>{title}</h1>
     </header>
     {children}
@@ -81,7 +80,7 @@ export default function PortfolioPages({ pathname, navigate, reduced }: Props) {
   if (pathname === '/links') return <LinksPage navigate={navigate} />;
   if (pathname === '/about') return <AboutPage navigate={navigate} />;
 
-  if (pathname === '/projects') return <PageFrame title="Projects" navigate={navigate} className="projects-page" contextualBack>
+  if (pathname === '/projects') return <PageFrame title="Projects" navigate={navigate} className="projects-page">
     <ProjectsShowcase navigate={navigate} />
   </PageFrame>;
 
