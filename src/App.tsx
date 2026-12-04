@@ -161,7 +161,7 @@ function MobileHomeControls() {
   return <div className="mobile-home-controls" aria-label="Theme and social links">
     <p className="sidebar-caption">GMT+8</p>
     <div className="sidebar-foot-actions"><DayNightToggle />
-      {email ? <a className="sidebar-foot-icon" href={email.href} aria-label="Email"><MailIcon /></a>
+      {email ? <a className="sidebar-foot-icon" href={email.href} target="_blank" rel="noopener noreferrer" aria-label="Email"><MailIcon /></a>
         : <button className="sidebar-foot-icon" type="button" aria-label="Email unavailable" disabled><MailIcon /></button>}
       {linkedin ? <a className="sidebar-foot-icon" href={linkedin.href} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><SidebarIcon name="linkedin" /></a>
         : <button className="sidebar-foot-icon" type="button" aria-label="LinkedIn unavailable" title="LinkedIn URL not configured" disabled><SidebarIcon name="linkedin" /></button>}

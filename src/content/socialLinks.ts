@@ -14,7 +14,7 @@ export const COMMUNITY_LINKS: LinkItem[] = [];
 export const WORK_LINKS: LinkItem[] = [
   ...profileLink('linkedin.com', 'LinkedIn', 'linkedin'),
   ...profileLink('github.com', 'GitHub', 'github'),
-  ...(identity.contactEmail ? [{ id: 'email', label: 'Email', href: `mailto:${identity.contactEmail}`, detail: identity.contactEmail, icon: 'mail' as const }] : []),
+  ...(identity.contactEmail ? [{ id: 'email', label: 'Email', href: `https://mail.google.com/mail/?view=cm&fs=1&to=${identity.contactEmail}`, detail: identity.contactEmail, icon: 'mail' as const }] : []),
 ];
 export const linkGroups = [
   { title: 'Social', items: SOCIAL_LINKS },
