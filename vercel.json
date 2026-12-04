@@ -2,7 +2,8 @@
   "trailingSlash": false,
   "rewrites": [
     {"source":"/projects/:slug","destination":"/projects/:slug/index.html"},
-    {"source":"/:page(about|projects|experience|stack|certifications|contact|links)","destination":"/:page/index.html"}
+    {"source":"/blog/:slug","destination":"/blog/:slug/index.html"},
+    {"source":"/:page(about|projects|experience|stack|certifications|contact|links|blog)","destination":"/:page/index.html"}
   ],
   "headers": [
     {"source":"/sitemap.xml","headers":[{"key":"Content-Type","value":"application/xml; charset=utf-8"}]},

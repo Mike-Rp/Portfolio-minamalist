@@ -9,6 +9,8 @@ import ProjectDetailPage from './ProjectDetailPage';
 import { getProjectBySlug } from '../projectData';
 import ContactForm from './ContactForm';
 import LinksPage from './LinksPage';
+import BlogPage from './BlogPage';
+import { visiblePosts } from '../blogData';
 import { pageBackDestination } from '../scroll/pageOrigin';
 
 type Props = { pathname: string; navigate: (path: string) => void; reduced: boolean };
@@ -73,6 +75,9 @@ function AboutPage({ navigate }: { navigate: Props['navigate'] }) {
 }
 
 export default function PortfolioPages({ pathname, navigate, reduced }: Props) {
+  if (pathname === '/blog') return <BlogPage navigate={navigate} />;
+  const post = visiblePosts.find(post => pathname === `/blog/${post.slug}`);
+  if (post) return <BlogPage navigate={navigate} post={post} />;
   if (pathname === '/links') return <LinksPage navigate={navigate} />;
   if (pathname === '/about') return <AboutPage navigate={navigate} />;
 

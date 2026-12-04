@@ -36,7 +36,7 @@ const portfolioNavigation: SidebarItem[] = [
   { label: 'Certifications', href: '/certifications', icon: 'certifications' },
 ];
 const exploreNavigation: SidebarItem[] = [
-  { label: 'Blog', icon: 'blog' },
+  { label: 'Blog', icon: 'blog', href: '/blog' },
   { label: 'Links', href: '/links', icon: 'links' },
 ];
 const portfolioLabels = portfolioNavigation.map(item => item.label);
@@ -80,7 +80,7 @@ function MailIcon() {
 }
 
 function Sidebar({ onContact, contactOpen, contactTrigger, collapsed, onToggleCollapse, pathname, navigate }: { onContact: () => void; contactOpen: boolean; contactTrigger: RefObject<HTMLButtonElement | null>; collapsed: boolean; onToggleCollapse: () => void; pathname: string; navigate: (path: string) => void }) {
-  const navigationPath = pathname.startsWith('/projects/') ? '/projects' : pathname;
+  const navigationPath = pathname.startsWith('/projects/') ? '/projects' : pathname.startsWith('/blog/') ? '/blog' : pathname;
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
