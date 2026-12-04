@@ -29,6 +29,7 @@
   --color-ink: #111111;
   --color-muted: #505460;
   --color-line: #d8dbe0;
+  --green-ink: light-dark(#1e6b3a, #5fd08a);
   --sidebar-width: 309px;
   --overlay-scrim: #00000061;
   --sidebar-shell: #f0f0ee;

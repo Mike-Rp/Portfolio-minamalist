@@ -7,7 +7,20 @@
 }
 .contact-page { font-family: Figtree, sans-serif; }
 .contact-page .portfolio-page-header h1 { font-family: inherit; font-weight: 500; letter-spacing: -.025em; }
-.contact-content { max-width: 620px; }
+.contact-content { position: relative; max-width: 620px; }
+.contact-form-view { opacity: 1; visibility: visible; transition: opacity 180ms ease, visibility 0s; }
+.contact-content.is-sent .contact-form-view { opacity: 0; visibility: hidden; transition: opacity 180ms ease, visibility 0s 180ms; pointer-events: none; }
+.contact-success { position: absolute; inset: 0; display: grid; place-items: center; z-index: 1; outline: none; color: var(--green-ink); text-align: center; }
+.contact-success-content { display: flex; flex-direction: column; align-items: center; gap: 10px; animation: contact-success-in 220ms 180ms ease-out both; }
+.contact-success-graphic { display: block; width: 80px; height: 80px; }
+.contact-success-circle, .contact-success-check { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.contact-success-circle { animation: contact-success-draw 500ms 180ms ease-out forwards; }
+.contact-success-check { animation: contact-success-draw 300ms 500ms ease-out forwards; }
+.contact-success-label { margin: 0; color: var(--color-ink); font: 500 16px/1.4 Figtree, sans-serif; animation: contact-success-in 200ms 600ms ease-out both; }
+.contact-loading { animation: contact-loading-spin 900ms linear infinite; }
+@keyframes contact-success-in { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: scale(1); } }
+@keyframes contact-success-draw { to { stroke-dashoffset: 0; } }
+@keyframes contact-loading-spin { to { transform: rotate(360deg); } }
 .contact-intro { margin: 0 0 36px; color: var(--color-muted); font-size: 17px; font-weight: 400; line-height: 1.65; max-width: 510px; }
 .contact-form { display: flex; flex-direction: column; gap: 16px; }
 .contact-form-footer { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
@@ -39,4 +52,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .contact-form input, .contact-form textarea, .contact-send { transition: none; }
+  .contact-form-view, .contact-content.is-sent .contact-form-view { transition: none; }
+  .contact-success-content, .contact-success-label, .contact-success-circle, .contact-success-check, .contact-loading { animation: none; }
+  .contact-success-circle, .contact-success-check { stroke-dashoffset: 0; }
 }

@@ -12,6 +12,9 @@ export default function ContactPopover({ open, trigger, onClose, pathname }: Pro
   const [sheet, setSheet] = useState(() => matchMedia('(max-width: 1199px)').matches);
   const [closing, setClosing] = useState(false);
   const [position, setPosition] = useState<CSSProperties>({});
+  const [sentHeight, setSentHeight] = useState<number>();
+  const [hasSent, setHasSent] = useState(false);
+  const lastPanelHeight = useRef(0);
   const restoreFocus = useRef(true);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -33,6 +36,22 @@ export default function ContactPopover({ open, trigger, onClose, pathname }: Pro
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
     else setClosing(true);
   }, [finish]);
+  const deliveryState = useCallback((state: 'sending' | 'sent' | 'idle') => {
+    if (state === 'sending') setSentHeight(dialog.current?.getBoundingClientRect().height || lastPanelHeight.current || undefined);
+    else if (state === 'sent') setHasSent(true);
+    else setSentHeight(undefined);
+  }, []);
+
+  useEffect(() => {
+    if (!open) {
+      if (hasSent) { setVisited(false); setHasSent(false); setSentHeight(undefined); }
+      return;
+    }
+    if (!hasSent || closing) return;
+    // Start the 2.5-second hold after the short outgoing form fade.
+    const timer = setTimeout(() => close(), matchMedia('(prefers-reduced-motion: reduce)').matches ? 2500 : 2680);
+    return () => clearTimeout(timer);
+  }, [open, hasSent, closing, close]);
 
   useEffect(() => {
     const query = matchMedia('(max-width: 1199px)');
@@ -58,6 +77,7 @@ export default function ContactPopover({ open, trigger, onClose, pathname }: Pro
       const sidebar = trigger.current?.closest('.sidebar')?.getBoundingClientRect();
       const panelWidth = sheet ? Math.min(560, width) : Math.min(430, width - 24);
       const panelHeight = Math.min(panel.offsetHeight, maxHeight);
+      if (panel.offsetHeight) lastPanelHeight.current = panel.offsetHeight;
       const next: CSSProperties = {
         width: panelWidth, maxHeight,
         left: sheet ? left + (width - panelWidth) / 2 : Math.max(left + 12, Math.min((sidebar?.right || bounds?.right || 12) + 12, left + width - panelWidth - 12)),
@@ -116,7 +136,7 @@ export default function ContactPopover({ open, trigger, onClose, pathname }: Pro
     return () => clearTimeout(timer);
   }, [closing, finish]);
 
-  return createPortal(<dialog ref={dialog} id="global-contact-popover" className={`contact-popover${sheet ? ' is-sheet' : ''}`} style={position} aria-label="Contact Mikhail Respicio" aria-modal={sheet || undefined} data-native-scroll data-closing={closing || undefined}
+  return createPortal(<dialog ref={dialog} id="global-contact-popover" className={`contact-popover${sheet ? ' is-sheet' : ''}`} style={{ ...position, height: sentHeight }} aria-label="Contact Mikhail Respicio" aria-modal={sheet || undefined} data-native-scroll data-closing={closing || undefined}
     onCancel={event => { event.preventDefault(); close(); }}
     onClick={event => {
       if (!sheet || event.target !== event.currentTarget) return;
@@ -133,7 +153,7 @@ export default function ContactPopover({ open, trigger, onClose, pathname }: Pro
     <div className="contact-popover-shell">
       <div className="contact-popover-top"><span className="contact-popover-handle" aria-hidden="true" /><button type="button" className="contact-popover-close" aria-label="Close contact form" onClick={() => close()}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg></button></div>
       <div className="contact-popover-body" data-native-scroll>
-        {(visited || open) && <ContactForm compact active={open && !closing} />}
+        {(visited || open) && <ContactForm compact active={open && !closing} onDeliveryState={deliveryState} />}
       </div>
     </div>
   </dialog>, document.body);
