@@ -14,7 +14,7 @@ import DayNightToggle from './components/DayNightToggle';
 import SidebarFooterActions from './components/SidebarFooterActions';
 import AnimatedList from './components/reactbits/AnimatedList';
 import HomepageSections from './components/HomepageSections';
-import { footerLinks } from './content/socialLinks';
+import { footerLinks, officialLinks } from './content/socialLinks';
 import ScrollReveal from './components/ScrollReveal';
 import siteIdentity from './seo/site.json';
 const profilePhoto = siteIdentity.profileImage;
@@ -120,7 +120,7 @@ function Sidebar({ onContact, contactOpen, contactTrigger, collapsed, onToggleCo
       <p className="sidebar-group-label">{label}</p>
       <AnimatedList items={items === portfolioNavigation ? portfolioLabels : exploreLabels} selectedIndex={items.findIndex(item => item.href === navigationPath)} selectOnClick={false} frame={false} showGradients={false} displayScrollbar={false} enableArrowNavigation={false} selectOnHover={false} animation="slide" animateOnce stagger={0.035} width="100%" maxHeight="none" gap={2} className="sidebar-list" renderItem={(_, index) => {
         const item = items[index];
-        const content = <><SidebarIcon name={item.icon} /><span className="sidebar-item-label">{item.label}</span></>;
+        const content = <><SidebarIcon name={item.icon} /><span className="sidebar-item-label">{item.label}</span>{item.href === '/links' && <span className="sidebar-link-count">{String(officialLinks.length).padStart(2, '0')}</span>}</>;
         return item.href
           ? <a className={`nav-item${navigationPath === item.href ? ' is-current' : ''}`} href={item.href} title={collapsed ? item.label : undefined} aria-label={item.label} aria-current={navigationPath === item.href ? 'page' : undefined} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener noreferrer' : undefined} onClick={event => { if (!item.external && !event.ctrlKey && !event.metaKey && !event.shiftKey && event.button === 0) { event.preventDefault(); navigate(item.href!); closeMobileNavigation(false); } }}>{content}</a>
           : <span className="nav-item is-pending" aria-disabled="true" title={`${item.label} is planned for a future phase`}>{content}</span>;
