@@ -25,8 +25,7 @@ const PortfolioPages = lazy(() => import('./components/PortfolioPages'));
 const portraitIntroOnThisLoad = window.location.pathname === '/';
 let portraitIntroUsed = false;
 
-const resumeAssets = import.meta.glob<string>('./assets/resume/*.pdf', { eager: true, query: '?url', import: 'default' });
-const resumeUrl = Object.values(resumeAssets)[0];
+const resumeUrl = '/resume/Mikhail_Respicio_Resume.pdf?v=296bd9d07b10';
 
 type SidebarItem = { label: string; href?: string; icon: string; external?: boolean };
 const portfolioNavigation: SidebarItem[] = [
