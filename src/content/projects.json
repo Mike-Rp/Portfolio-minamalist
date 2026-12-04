@@ -1274,7 +1274,7 @@
       "source": "Project information supplied by Mikhail; technologies verified against private project package.json and category data in src/App.tsx; landing screen captured from live application.",
       "plannedImagePath": "/projects/software/impostor-game/cover.webp",
       "logo": "/projects/software/impostor-game/thumbnail.png",
-      "coverImage": "/projects/software/impostor-game/game-home.png",
+      "coverImage": "/projects/software/impostor-game/original-cover.png",
       "navigationLabel": "Find the Impostor",
       "slug": "impostor-game",
       "details": {
