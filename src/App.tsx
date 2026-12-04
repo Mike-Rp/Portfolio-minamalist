@@ -323,7 +323,7 @@ export default function App() {
           <ScrollReveal className="statistics" aria-label="Portfolio statistics">
             <Statistic value={5} suffix={'+\u00a0yrs'} label="Creative Design" href="/projects#creative-design" navigate={navigate} reduced={reduced} />
             <Statistic value={2} suffix={'+\u00a0yrs'} label="Building Software" href="/projects#building-software" navigate={navigate} reduced={reduced} />
-            <Statistic value={2} suffix="×" label="Hackathon Winner" pending navigate={navigate} reduced={reduced} />
+            <Statistic value={2} suffix="×" label="Hackathon Winner" href="/blog/hackathon-journey" navigate={navigate} reduced={reduced} />
           </ScrollReveal>
         </section>
         <HomepageSections navigate={navigate} />
