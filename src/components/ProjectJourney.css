@@ -1,0 +1,18 @@
+.project-journey { margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--color-line); }
+.project-journey .journey-eyebrow { margin: 0 0 12px; color: var(--color-muted); font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; line-height: 1.5; }
+.project-journey h2 { margin: 0; color: var(--color-ink); font-size: clamp(25px,4vw,32px); line-height: 1.25; font-weight: 600; letter-spacing: -.025em; }
+.project-journey .journey-subtitle { margin: 12px 0 0; font-size: 16px; line-height: 1.65; color: var(--color-muted); }
+.journey-milestones { padding: 0; margin: 36px 0 0; list-style: none; }
+.journey-milestone { position: relative; margin: 0; padding: 0 0 40px 50px; min-width: 0; --journey-accent: #826323; }
+.journey-milestone::before { content: ''; position: absolute; top: 30px; bottom: 0; left: 14px; width: 1px; background: var(--color-line); }
+.journey-milestone:last-child { padding-bottom: 0; }.journey-milestone:last-child::before { display: none; }
+.journey-number { position: absolute; top: 0; left: 0; width: 29px; height: 29px; display: grid; place-items: center; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; border: 1px solid var(--color-line); border-radius: 50%; color: var(--journey-accent); }
+.journey-milestone h3 { margin: 0; font-size: clamp(19px,3vw,24px); line-height: 1.35; font-weight: 600; color: var(--color-ink); }
+.journey-milestone.journey-gold .journey-eyebrow { color: var(--journey-accent); }
+.journey-green { --journey-accent: #35734c; }
+.project-journey .journey-organizer, .project-journey .journey-status { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--color-muted); }
+.project-journey .journey-status { display: flex; align-items: center; gap: 7px; color: var(--journey-accent); }.journey-status span { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.journey-milestone figure { margin: 24px 0 20px; }.journey-milestone figure a { display: block; border-radius: 12px; overflow: hidden; }.journey-milestone img { display: block; width: 100%; height: auto; }
+.journey-copy p { margin: 0 0 16px; color: var(--color-muted); font-size: 16px; font-weight: 500; line-height: 1.7; }.journey-copy p:last-child { margin-bottom: 0; }
+:root[data-theme='dark'] .journey-gold { --journey-accent: #c6ac72; }:root[data-theme='dark'] .journey-green { --journey-accent: #83b596; }
+@media(max-width:600px) { .project-journey { margin-top: 48px; padding-top: 28px; }.journey-milestone { padding-left: 36px; padding-bottom: 32px; }.journey-number { width: 25px; height: 25px; }.journey-milestone::before { left: 12px; top: 26px; }.journey-milestone figure { margin-top: 20px; }.journey-copy p { font-size: 15px; } }

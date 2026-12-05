@@ -598,7 +598,7 @@
       },
       "detailContent": {
         "overview": [
-          "360° Logistics PH is a web-based trucking operations and delivery tracking system developed as a BSIT capstone project at STI College Santa Rosa.",
+          "360° Logistics PH is a web-based trucking operations and delivery tracking system developed as a BSIT capstone project at STI College.",
           "The platform centralizes dispatch assignments, delivery monitoring, driver coordination, and document management, reducing the company's reliance on WhatsApp, whiteboards, and spreadsheets.",
           "Developed collaboratively by Mikhail Respicio, Hanna, Kevin, and Kian."
         ],
@@ -686,7 +686,7 @@
           },
           {
             "label": "Institution",
-            "value": "STI College Santa Rosa"
+            "value": "STI College"
           },
           {
             "label": "Client",
@@ -717,7 +717,7 @@
         ],
         "overview": [
           "360° Logistics is a Laguna-based B2B and B2C trucking and distribution company established in 2023. The company provides transportation and distribution services across Visayas, Mindanao, and Bicol.",
-          "Developed as a BS Information Technology capstone project at STI College Santa Rosa, the system is designed to centralize the company's trucking operations, improve coordination between administrative personnel and drivers, and organize delivery-related information and documents within a single digital platform.",
+          "Developed as a BS Information Technology capstone project at STI College, the system is designed to centralize the company's trucking operations, improve coordination between administrative personnel and drivers, and organize delivery-related information and documents within a single digital platform.",
           "The application consists of a desktop-oriented administrative interface and a mobile-oriented driver interface."
         ],
         "challenge": [
@@ -902,7 +902,46 @@
           "Driver mobile interface"
         ]
       },
-      "thumbnailImage": "/projects/software/360-logistics-ph/thumbnail.png"
+      "thumbnailImage": "/projects/software/360-logistics-ph/thumbnail.png",
+      "seoDescription": "Explore 360° Logistics PH, a collaborative BSIT capstone and Future Tech Challenge second-place project, now preparing for real-world deployment.",
+      "competitionAward": "2nd Place — Future Tech Challenge, organized by Toshiba × Strategic Synergy Inc.",
+      "journey": {
+        "label": "PROJECT JOURNEY",
+        "heading": "From concept to real-world impact.",
+        "subtitle": "A journey beyond the classroom.",
+        "milestones": [
+          {
+            "title": "2nd Place — Future Tech Challenge",
+            "label": "Competition Recognition",
+            "organizer": "Toshiba × Strategic Synergy Inc.",
+            "tone": "gold",
+            "image": "/projects/software/360-logistics-ph/journey/future-tech-challenge.jpg",
+            "original": "/projects/software/360-logistics-ph/journey/future-tech-challenge.png",
+            "width": 2560,
+            "height": 1920,
+            "alt": "360 Logistics project team and event representatives at the Toshiba and Strategic Synergy Inc. Future Tech Challenge recognition ceremony.",
+            "paragraphs": [
+              "During the Future Tech Challenge organized by Toshiba and Strategic Synergy Inc., our team had the opportunity to present and pitch the 360 Logistics system alongside other student-developed innovations.",
+              "Our project earned second place, and we received Logitech mice as prizes. This achievement marked an important milestone in our development journey, recognizing our team's creativity, technical skills, and ability to address real-world business challenges through technology."
+            ]
+          },
+          {
+            "title": "From Capstone to Production",
+            "label": "Real-World Implementation",
+            "status": "Preparing for deployment",
+            "tone": "green",
+            "image": "/projects/software/360-logistics-ph/journey/client-demonstration.jpg",
+            "original": "/projects/software/360-logistics-ph/journey/client-demonstration.png",
+            "width": 1280,
+            "height": 960,
+            "alt": "360 Logistics capstone team demonstrating the trucking operations system to company representatives during a deployment preparation meeting.",
+            "paragraphs": [
+              "What began as an academic capstone project is now progressing toward real-world implementation. Our team presented and demonstrated the system to 360 Logistics as part of the preparation for its official deployment.",
+              "The company plans to integrate the platform into its daily operations, with our team serving as the developers behind the system. This milestone represents our transition from developing an academic project to building a practical software solution intended for actual business use."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "badminton-corner",
