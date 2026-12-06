@@ -47,6 +47,7 @@ const aboutPhotos: StackPhoto[] = [
   { src: '/about/6.webp', alt: 'Mikhail taking a mirror photograph' },
   { src: '/about/7.webp', alt: 'Computer workstation with multiple displays' },
   { src: '/about/8.webp', alt: 'Mikhail speaking beside a projected screen' },
+  { src: '/about/about-photography.webp', alt: 'Mikhail Respicio operating a Nikon camera on a tripod', fit: 'contain' },
 ];
 
 function AboutPage({ navigate }: { navigate: Props['navigate'] }) {
@@ -55,7 +56,7 @@ function AboutPage({ navigate }: { navigate: Props['navigate'] }) {
       <InternalLink href="/" navigate={navigate} className="about-home-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14" /></svg>Home</InternalLink>
       <h1 tabIndex={-1}>More about me</h1>
     </header>
-    <ScrollReveal><PhotoStack photos={aboutPhotos} /></ScrollReveal>
+    <ScrollReveal><PhotoStack photos={aboutPhotos} preview /></ScrollReveal>
     <section className="about-copy" aria-label="About Mikhail Respicio">
       <ScrollReveal>
       <div className="about-identity"><h2>Mikhail Respicio</h2><p>Software Developer · UI/UX Designer · Graphic Designer</p></div>

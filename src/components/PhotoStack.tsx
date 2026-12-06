@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 
 export type StackPhoto = { src: string; alt: string; fit?: 'cover' | 'contain' };
 
-export default function PhotoStack({ photos, interval = 3800 }: { photos: StackPhoto[]; interval?: number }) {
+export default function PhotoStack({ photos, interval = 3800, preview = false }: { photos: StackPhoto[]; interval?: number; preview?: boolean }) {
   const count = photos.length;
   const [active, setActive] = useState(0);
   const [previous, setPrevious] = useState(0);
@@ -84,5 +84,6 @@ export default function PhotoStack({ photos, interval = 3800 }: { photos: StackP
       {photos.map((photo, index) => <span key={photo.src} className={index === active ? 'is-active' : ''} aria-hidden="true" />)}
     </div>
     <span className="photo-hint">Click the stack to shuffle</span>
+    {preview && photos[active] && <a className="photo-hint" href={photos[active].src} aria-label={`Enlarge photograph: ${photos[active].alt}`}>Enlarge photo</a>}
   </div>;
 }
