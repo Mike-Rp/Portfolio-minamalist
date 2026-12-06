@@ -14,6 +14,7 @@ import DayNightToggle from './components/DayNightToggle';
 import SidebarFooterActions from './components/SidebarFooterActions';
 import AnimatedList from './components/reactbits/AnimatedList';
 import HomepageSections from './components/HomepageSections';
+import { softwareProjects } from './projectData';
 import { footerLinks } from './content/socialLinks';
 import ScrollReveal from './components/ScrollReveal';
 import siteIdentity from './seo/site.json';
@@ -322,7 +323,7 @@ export default function App() {
 
           <ScrollReveal className="statistics" aria-label="Portfolio statistics">
             <Statistic value={5} suffix={'+\u00a0yrs'} label="Creative Design" href="/projects#creative-design" navigate={navigate} reduced={reduced} />
-            <Statistic value={2} suffix={'+\u00a0yrs'} label="Building Software" href="/projects#building-software" navigate={navigate} reduced={reduced} />
+            <Statistic value={softwareProjects.length} suffix="" label="Building Software" href="/projects#building-software" navigate={navigate} reduced={reduced} />
             <Statistic value={2} suffix="×" label="Hackathon Winner" href="/blog/hackathon-journey" navigate={navigate} reduced={reduced} />
           </ScrollReveal>
         </section>

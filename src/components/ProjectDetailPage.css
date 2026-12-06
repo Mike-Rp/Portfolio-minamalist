@@ -69,3 +69,7 @@
   .project-detail-section .project-detail-highlights dd { font-size: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .project-detail-text-link { transition: none; } }
+.buildline-detail { font-family: Figtree, sans-serif; }
+.buildline-detail .project-detail-client { flex-wrap: wrap; }
+.buildline-detail .project-detail-client-copy { min-width: min(180px,100%); }
+.buildline-detail .project-detail-client .project-detail-text-link { min-height: 44px; }

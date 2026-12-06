@@ -1361,6 +1361,162 @@
           }
         ]
       }
+    },
+    {
+      "id": "10buildline",
+      "slug": "10buildline",
+      "name": "10BuildLine",
+      "fullTitle": "Construction Project Management and Workforce Allocation Platform",
+      "category": "Building Software",
+      "projectType": "Web-based system · Thesis Project",
+      "status": "Ongoing refinements",
+      "year": "2026",
+      "shortDescription": "A centralized construction management platform for workforce allocation, project monitoring, document management, and client communication.",
+      "description": "A centralized construction management platform for workforce allocation, project monitoring, document management, and client communication.",
+      "about": "10BuildLine is a web-based construction project management and workforce allocation platform designed to streamline construction operations, improve team coordination, and provide clients with greater visibility into their projects.\n\nThe system brings workforce assignments, construction progress, project documentation, field updates, and client communication into a centralized platform.\n\nIt provides dedicated workspaces for Administrators, Office Project Managers, Site Project Managers, and Clients, ensuring that each user has access to relevant information and functionalities based on their responsibilities.",
+      "role": "",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "Supabase",
+        "PostgreSQL"
+      ],
+      "imagePath": null,
+      "imageFit": "contain",
+      "imagePosition": "center",
+      "gallery": [],
+      "projectUrl": "https://www.10buildline.site/",
+      "repositoryUrl": "https://github.com/Mike-Rp/10BuildersSiteline",
+      "detailPageUrl": "/projects/10buildline",
+      "placeholder": false,
+      "featured": false,
+      "credits": null,
+      "source": "Project information, technologies, milestones and artwork supplied by Mikhail Respicio. Deployment status has not been independently verified.",
+      "logo": "/projects/software/10buildline/logo.png",
+      "coverImage": "/projects/software/10buildline/cover.png",
+      "thumbnailImage": "/projects/software/10buildline/thumbnail.png",
+      "navigationLabel": "10BuildLine",
+      "client": {
+        "name": "10BuildLine",
+        "subtitle": "Web-based system · Thesis Project · 2026 · Ongoing refinements",
+        "logo": "/projects/software/10buildline/logo.png"
+      },
+      "detailContent": {
+        "overview": [
+          "10BuildLine is a web-based construction project management and workforce allocation platform designed to streamline construction operations, improve team coordination, and provide clients with greater visibility into their projects.",
+          "The system brings workforce assignments, construction progress, project documentation, field updates, and client communication into a centralized platform.",
+          "It provides dedicated workspaces for Administrators, Office Project Managers, Site Project Managers, and Clients, ensuring that each user has access to relevant information and functionalities based on their responsibilities."
+        ],
+        "features": [
+          "Role-based dashboards and access control",
+          "Workforce allocation and assignment management",
+          "Construction phase and activity monitoring",
+          "Field update submission and approval workflows",
+          "Project document management",
+          "Monthly project reports",
+          "Site photograph galleries",
+          "Notifications and notification preferences",
+          "Secure client authentication and account activation",
+          "Responsive Client Portal",
+          "Public landing page with an interactive demonstration isolated from production data"
+        ],
+        "highlights": [
+          "Integrated the redesigned public landing page.",
+          "Implemented floating Client Access and account activation experiences.",
+          "Developed an interactive public demonstration isolated from production records.",
+          "Redesigned the Client Portal using a responsive bento layout.",
+          "Improved account controls, project selection, and notifications.",
+          "Verified client layouts across eight screen widths.",
+          "Passed 19 applicable tests for the latest refinements.",
+          "Verified secure logout, session revocation, and protected-route behavior using isolated test accounts."
+        ],
+        "builtWith": [
+          {
+            "name": "React"
+          },
+          {
+            "name": "TypeScript"
+          },
+          {
+            "name": "Vite"
+          },
+          {
+            "name": "Tailwind CSS"
+          },
+          {
+            "name": "Node.js"
+          },
+          {
+            "name": "Express"
+          },
+          {
+            "name": "Supabase"
+          },
+          {
+            "name": "PostgreSQL"
+          },
+          {
+            "name": "JWT"
+          },
+          {
+            "name": "Lucide React"
+          },
+          {
+            "name": "Lenis"
+          },
+          {
+            "name": "pdfmake"
+          },
+          {
+            "name": "PDF.js"
+          },
+          {
+            "name": "SheetJS"
+          },
+          {
+            "name": "Git"
+          },
+          {
+            "name": "GitHub"
+          },
+          {
+            "name": "Vercel"
+          },
+          {
+            "name": "Figma Make"
+          }
+        ]
+      },
+      "detailSections": [
+        {
+          "title": "The Problem",
+          "paragraphs": [
+            "Construction project management often involves scattered records, fragmented communication, and difficulties coordinating workforce assignments.",
+            "These challenges can result in delayed progress updates, inconsistent documentation, and limited visibility into ongoing construction activities.",
+            "Providing clients with relevant project information while protecting confidential internal records also creates additional challenges for construction teams."
+          ]
+        },
+        {
+          "title": "The Solution",
+          "paragraphs": [
+            "10BuildLine addresses these challenges through a centralized platform that connects construction teams and clients within a structured digital environment.",
+            "Through role-based access, organized project documentation, workforce allocation workflows, and progress monitoring, the system simplifies project coordination while maintaining appropriate information access.",
+            "The platform also includes a responsive Client Portal, allowing clients to conveniently monitor authorized project updates, monthly reports, and site photographs."
+          ]
+        },
+        {
+          "title": "Development Challenges",
+          "paragraphs": [
+            "Throughout development, the project required careful integration of redesigned interfaces while preserving existing system functionality.",
+            "Key challenges included maintaining accurate construction progress calculations, securing role-based access, resolving deployment and authentication issues, and ensuring that shared interface styles did not interfere with other workspaces.",
+            "Additional improvements focused on responsive dashboard layouts, document accessibility, secure session management, and the reliable display of project photographs."
+          ]
+        }
+      ]
     }
   ],
   "creative": [
@@ -1804,7 +1960,8 @@
     "gwa-calculator",
     "casinodrop",
     "tech-service-ph",
-    "impostor-game"
+    "impostor-game",
+    "10buildline"
   ],
   "creativeShowcaseIds": [
     "computer-society",

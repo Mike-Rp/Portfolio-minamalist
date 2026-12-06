@@ -45,24 +45,27 @@ export default function ProjectDetailPage({ project, navigate }: Props) {
   const knownSkills = new Map(skillGroups.flatMap(group => group.skills).map(skill => [skill.name, skill]));
   const builtWith = content?.builtWith ?? [...new Set([...project.technologies, ...(details?.tools || [])])].map(name => ({ ...knownSkills.get(name === 'CSS' ? 'CSS3' : name), name }));
   if (project.id === 'bloom-haven') return <Suspense fallback={<article className="portfolio-page" aria-label="Loading Bloom Haven case study" />}><BloomHavenCaseStudy project={project} navigate={navigate} /></Suspense>;
-  return <article className={`portfolio-page project-detail-page${interactive ? ' computer-society-detail' : ''}`}>
+  return <article className={`portfolio-page project-detail-page${interactive ? ' computer-society-detail' : ''}${project.id === '10buildline' ? ' buildline-detail' : ''}`}>
     <header className="portfolio-page-header project-detail-header">
       <ProjectBackLink navigate={navigate} />
       {interactive && <Suspense fallback={<div className="computer-society-showcase" aria-label="Loading Computer Society showcase" />}><ComputerSocietyShowcase project={project} /></Suspense>}
       <ScrollReveal><h1 tabIndex={-1}>{study?.title || project.name}</h1>
       {description && <p className="project-detail-intro">{description}</p>}
+      {project.fullTitle && <p className="project-detail-intro">{project.fullTitle}</p>}
       </ScrollReveal>
     </header>
     {client ? <div className="project-detail-client">
       {client.logo && <img src={client.logo} alt="" width={36} height={36} />}
       <div className="project-detail-client-copy"><span>{client.name}</span>{client.subtitle && <small>{client.subtitle}</small>}</div>
       {visitUrl && <a className="project-detail-text-link" href={visitUrl} target="_blank" rel="noopener noreferrer">{project.id === 'impostor-game' ? 'View Live Project' : 'Visit'}{arrow}</a>}
+      {project.id === '10buildline' && project.repositoryUrl && <a className="project-detail-text-link" href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">GitHub{arrow}</a>}
     </div> : liveUrl && <div className="project-detail-client"><a className="project-detail-text-link" href={liveUrl} target="_blank" rel="noopener noreferrer">Visit{arrow}</a></div>}
     {!interactive && <div className="project-detail-cover">{project.videoCover ? <ProjectVideoCover key={project.id} cover={project.videoCover} name={project.name} /> : <Image key={project.coverImage || project.imagePath} src={project.coverImage || project.imagePath} alt={`${project.name} cover`} cover />}</div>}
     {overview.length > 0 && <Section title="Overview"><Paragraphs items={overview} /></Section>}
+    {project.detailSections?.map(section => <Section key={section.title} title={section.title}><Paragraphs items={section.paragraphs} /></Section>)}
     {project.id === 'icea' && project.iceaMedia && <Suspense fallback={null}><IceaShowcase media={project.iceaMedia} /></Suspense>}
     <List title="Features" items={features} />
-    <List title="Highlights" items={highlights} />
+    <List title={project.id === '10buildline' ? 'Project Milestones' : 'Highlights'} items={highlights} />
     {project.id === 'impostor-game' && <Section title="Application showcase"><div className="project-detail-gallery">{project.gallery.map(src => <a key={src} href={src} data-image-gallery-link><img src={src} alt="Find the Impostor live application landing screen" loading="lazy" /></a>)}</div></Section>}
     {builtWith.length > 0 && <Section title={allCreativeProjects.some(item => item.id === project.id) ? 'Designed With' : 'Built With'}>{content?.builtWithLabel && <p className="project-detail-presentation-label">{content.builtWithLabel}</p>}<ul className="stack-skills-tags">{builtWith.map(item => <li className="stack-skills-tag" key={item.name}>{item.icon && <img src={item.icon} className={item.ink ? 'is-ink' : undefined} alt="" width={18} height={18} loading="lazy" />}<span>{item.name}</span></li>)}</ul></Section>}
 
