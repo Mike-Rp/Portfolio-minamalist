@@ -67,7 +67,7 @@ export default function PhotoStack({ photos, interval = 3800, preview = false }:
           aria-current={distance === 0 ? 'true' : undefined}
           onClick={() => advance(distance === 0 ? active + 1 : index)}>
           {failed[index] ? <span className="photo-card-empty">Photo {index + 1} unavailable</span> :
-            <img src={photo.src} alt="" draggable={false} loading={Math.abs(distance) < 2 ? 'eager' : 'lazy'}
+            <img src={photo.src} alt={photo.alt} draggable={false} loading={Math.abs(distance) < 2 ? 'eager' : 'lazy'}
               className={photo.fit ?? fits[index] ?? 'contain'}
               onLoad={event => {
                 if (photo.fit) return;

@@ -3,6 +3,7 @@ import ExperienceTimeline from './ExperienceTimeline';
 import CertificationsPage from './CertificationsPage';
 import ExperienceRows from './ExperienceRows';
 import PhotoStack, { type StackPhoto } from './PhotoStack';
+import aboutContent from '../content/about.json';
 import ProjectsShowcase from './ProjectsShowcase';
 import ScrollReveal from './ScrollReveal';
 import ProjectDetailPage from './ProjectDetailPage';
@@ -38,17 +39,7 @@ function Education() {
   return <section className="page-section" aria-labelledby="education-page-title"><ScrollReveal><h2 id="education-page-title">Education</h2><div className="experience-row"><div><h3>BS Information Technology</h3><p>STI College</p></div><time>2023</time></div></ScrollReveal></section>;
 }
 
-const aboutPhotos: StackPhoto[] = [
-  { src: '/about/1.webp', alt: 'Mikhail wearing medals at an event' },
-  { src: '/about/2.webp', alt: 'Mikhail presenting beside a display' },
-  { src: '/about/3.webp', alt: 'Mikhail holding an award' },
-  { src: '/about/4.webp', alt: 'Mikhail playing badminton' },
-  { src: '/about/5.webp', alt: 'Mikhail holding a certificate' },
-  { src: '/about/6.webp', alt: 'Mikhail taking a mirror photograph' },
-  { src: '/about/7.webp', alt: 'Computer workstation with multiple displays' },
-  { src: '/about/8.webp', alt: 'Mikhail speaking beside a projected screen' },
-  { src: '/about/about-photography.webp', alt: 'Mikhail Respicio operating a Nikon camera on a tripod', fit: 'contain' },
-];
+const aboutPhotos = aboutContent.photos as StackPhoto[];
 
 function AboutPage({ navigate }: { navigate: Props['navigate'] }) {
   return <div className="portfolio-page about-page">
@@ -60,12 +51,7 @@ function AboutPage({ navigate }: { navigate: Props['navigate'] }) {
     <section className="about-copy" aria-label="About Mikhail Respicio">
       <ScrollReveal>
       <div className="about-identity"><h2>Mikhail Respicio</h2><p>Software Developer · UI/UX Designer · Graphic Designer</p></div>
-      <p>I'm a 21-year-old software developer and multidisciplinary designer who enjoys bringing ideas to life through <strong>creativity and technology</strong>.</p>
-      <p>My creative journey began in 2021 as a freelance graphic designer and video editor. Over the years, I expanded into branding, motion design, UI/UX design, and software development. This background has shaped how I approach building digital experiences, balancing visual design with functionality.</p>
-      <p>As an Information Technology student at STI College, I've had opportunities to work with local and international clients, participate in hackathons, and contribute to student organizations. I also bring three years of professional experience in the crypto casino industry, combining creative design and software development through collaborations with international clients.</p>
-      <p>Outside of design and development, I'm an ambivert who enjoys both independent creative work and collaborating with others. <strong>Public speaking</strong> has been one of my strengths since elementary school, when I began participating in competitions that involved speaking in front of an audience.</p>
-      <p>One of my strengths is <strong>visual thinking</strong>. I have a <strong>strong visual memory and a vivid imagination</strong> that allow me to mentally visualize concepts, layouts, and ideas even while they're still being discussed. Often, I can already picture how something might look before I begin designing or developing it.</p>
-      <p>I'm particularly interested in the intersection of <strong>design, technology, and artificial intelligence</strong>. I enjoy exploring new possibilities, experimenting with modern tools, and finding creative ways to turn ideas into meaningful digital experiences.</p>
+      {aboutContent.biography.map((paragraph,index) => <p key={index}>{paragraph.parts.map((part,i) => 'emphasis' in part && part.emphasis ? <strong key={i}>{part.text}</strong> : part.text)}</p>)}
       <InternalLink href="/contact" navigate={navigate} className="about-contact-link">Get in touch</InternalLink>
       </ScrollReveal>
     </section>

@@ -1,7 +1,11 @@
 {
   "origin": "https://www.respiciomikhail.site",
   "name": "Mikhail Respicio",
-  "roles": ["Software Developer", "UI/UX Designer", "Graphic Designer"],
+  "roles": [
+    "Software Developer",
+    "UI/UX Designer",
+    "Graphic Designer"
+  ],
   "profileImage": "/seo/profile.png",
   "sharingImage": "/seo/social-preview.png",
   "contactEmail": "liudormikhail13@gmail.com",
@@ -11,5 +15,15 @@
     "https://www.facebook.com/mikhail.respicio.7",
     "https://t.me/MikeRespicio"
   ],
-  "skills": ["Web Development", "UI/UX Design", "Graphic Design", "React", "TypeScript", "Figma", "Adobe Photoshop", "Adobe Illustrator"]
+  "skills": [
+    "Web Development",
+    "UI/UX Design",
+    "Graphic Design",
+    "React",
+    "TypeScript",
+    "Figma",
+    "Adobe Photoshop",
+    "Adobe Illustrator"
+  ],
+  "description": "Software Developer, UI/UX Designer, and Graphic Designer based in the Philippines."
 }

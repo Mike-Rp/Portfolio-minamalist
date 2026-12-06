@@ -1,0 +1,120 @@
+{
+  "photos": [
+    {
+      "src": "/about/1.webp",
+      "alt": "Mikhail Respicio wearing medals at an event"
+    },
+    {
+      "src": "/about/2.webp",
+      "alt": "Mikhail Respicio presenting beside a display"
+    },
+    {
+      "src": "/about/3.webp",
+      "alt": "Mikhail Respicio holding an award"
+    },
+    {
+      "src": "/about/4.webp",
+      "alt": "Mikhail Respicio playing badminton"
+    },
+    {
+      "src": "/about/5.webp",
+      "alt": "Mikhail Respicio holding a certificate"
+    },
+    {
+      "src": "/about/6.webp",
+      "alt": "Mikhail Respicio taking a mirror photograph"
+    },
+    {
+      "src": "/about/7.webp",
+      "alt": "Computer workstation with multiple displays"
+    },
+    {
+      "src": "/about/8.webp",
+      "alt": "Mikhail Respicio speaking beside a projected screen"
+    },
+    {
+      "src": "/about/about-photography.webp",
+      "alt": "Mikhail Respicio Respicio operating a Nikon camera on a tripod",
+      "fit": "contain"
+    }
+  ],
+  "biography": [
+    {
+      "parts": [
+        {
+          "text": "I'm a 21-year-old software developer and multidisciplinary designer who enjoys bringing ideas to life through "
+        },
+        {
+          "text": "creativity and technology",
+          "emphasis": true
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "My creative journey began in 2021 as a freelance graphic designer and video editor. Over the years, I expanded into branding, motion design, UI/UX design, and software development. This background has shaped how I approach building digital experiences, balancing visual design with functionality."
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "As an Information Technology student at STI College, I've had opportunities to work with local and international clients, participate in hackathons, and contribute to student organizations. I also bring three years of professional experience in the crypto casino industry, combining creative design and software development through collaborations with international clients."
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "Outside of design and development, I'm an ambivert who enjoys both independent creative work and collaborating with others. "
+        },
+        {
+          "text": "Public speaking",
+          "emphasis": true
+        },
+        {
+          "text": " has been one of my strengths since elementary school, when I began participating in competitions that involved speaking in front of an audience."
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "One of my strengths is "
+        },
+        {
+          "text": "visual thinking",
+          "emphasis": true
+        },
+        {
+          "text": ". I have a "
+        },
+        {
+          "text": "strong visual memory and a vivid imagination",
+          "emphasis": true
+        },
+        {
+          "text": " that allow me to mentally visualize concepts, layouts, and ideas even while they're still being discussed. Often, I can already picture how something might look before I begin designing or developing it."
+        }
+      ]
+    },
+    {
+      "parts": [
+        {
+          "text": "I'm particularly interested in the intersection of "
+        },
+        {
+          "text": "design, technology, and artificial intelligence",
+          "emphasis": true
+        },
+        {
+          "text": ". I enjoy exploring new possibilities, experimenting with modern tools, and finding creative ways to turn ideas into meaningful digital experiences."
+        }
+      ]
+    }
+  ]
+}
