@@ -1,4 +1,125 @@
 [
-  {"slug":"freelance-journey","title":"Building My Own Path: A Freelance Journey","category":"Personal Journey","description":"A personal reflection on starting out, navigating challenges, learning new skills, and growing through freelancing.","status":"coming-soon","cover":{"kind":"path"},"sections":[]},
-  {"slug":"hackathon-journey","title":"Beyond the Classroom: My Hackathon Journey","category":"Experience","description":"Exploring creativity, teamwork, problem-solving, and the experience of building ideas under pressure.","status":"coming-soon","cover":{"kind":"code"},"sections":[]}
+  {
+    "slug": "freelance-journey",
+    "title": "Building My Own Path: A Freelance Journey",
+    "category": "Personal Journey",
+    "description": "How a simple hobby turned into a freelance career, and why I'm still hungry to learn.",
+    "status": "published",
+    "cover": {
+      "kind": "path"
+    },
+    "sections": [
+      {
+        "number": "01",
+        "heading": "It all started with a cellphone.",
+        "paragraphs": [
+          "Before I had a proper computer, a comfortable workspace, or professional design tools, I was just someone who genuinely enjoyed editing.",
+          "Editing was one of my favorite hobbies. I spent my time experimenting with mobile applications like PicsArt and PixelLab for graphic design and KineMaster for video editing. Most of what I knew came from curiosity, experimentation, and the simple enjoyment of creating something out of nothing.",
+          "Eventually, I discovered that I could earn money from something I genuinely enjoyed doing. I started accepting small commissions through Facebook, charging around ₱10 to ₱50 per design.",
+          "It wasn't much, but earning my own money through my creativity gave me a different kind of satisfaction. Those small commissions made me realize that my hobby had the potential to become something more."
+        ],
+        "emphasis": "₱10–₱50"
+      },
+      {
+        "number": "02",
+        "heading": "My first laptop.",
+        "paragraphs": [
+          "One of the most meaningful moments in my journey was when my mother gifted me a laptop. It wasn't a high-end machine or a professional workstation, but it opened new opportunities for me.",
+          "Around that time, I started exploring different ways to earn money online. I tried reselling Netflix subscriptions while continuing to accept editing commissions. I also began creating custom stickers and animated GIFs for Telegram users, which introduced me to the world of cryptocurrency and its online communities.",
+          "Although I already had a laptop, I was still more comfortable designing on my cellphone. I wasn't familiar with professional desktop editing software, and transitioning from mobile applications to more advanced tools was challenging.",
+          "Looking back, that laptop represents more than just a piece of technology. It reminds me of my mother's support and the early days when I was still figuring out what I wanted to pursue."
+        ],
+        "imagePlacement": "before",
+        "images": [
+          {
+            "src": "/blog/freelance-journey/first-laptop.webp",
+            "alt": "The HP laptop gifted to Mikhail Respicio by his mother, shown on his early workspace.",
+            "caption": "The laptop my mother gifted me — where new opportunities began.",
+            "width": 1280,
+            "height": 842
+          }
+        ]
+      },
+      {
+        "number": "03",
+        "heading": "Someone believed in my potential.",
+        "paragraphs": [
+          "A major turning point in my freelance journey came when one of my clients from the United Kingdom sponsored the purchase of a desktop computer to help me improve my skills.",
+          "At the time, I was still primarily using my cellphone for design work. My client gave me an opportunity to move beyond mobile editing and start learning Adobe Photoshop on a proper computer.",
+          "It was a meaningful experience because someone saw potential in my work and was willing to invest in my growth.",
+          "With that opportunity came a greater motivation to improve. I began exploring Photoshop, learning new techniques, and becoming more familiar with professional design workflows.",
+          "I knew that having better equipment wouldn't automatically make me a better designer. It was still up to me to put in the effort, stay curious, and make the most of the opportunity I had been given."
+        ],
+        "imagePlacement": "before",
+        "images": [
+          {
+            "src": "/blog/freelance-journey/first-desktop.webp",
+            "alt": "Mikhail Respicio’s first desktop computer with Photoshop open, sponsored by a client from the United Kingdom.",
+            "caption": "My first desktop computer, sponsored by a client who believed in my potential.",
+            "width": 960,
+            "height": 720
+          }
+        ]
+      },
+      {
+        "number": "04",
+        "heading": "Building the setup I once dreamed of.",
+        "paragraphs": [
+          "As I became more serious about freelancing, I started taking online courses and attending seminars to improve my knowledge and develop my skills.",
+          "I wanted to become more than someone who simply knew how to edit. I wanted to understand design principles, improve my creative decisions, deliver better work, and become someone clients could confidently work with.",
+          "I continued looking for clients, accepting commissions, and investing in my personal and professional growth.",
+          "Over time, my hard work allowed me to purchase the setup I had once dreamed of owning.",
+          "Going from editing on a small cellphone screen to having my own dual-monitor workspace was an incredible feeling. It wasn't just about having better equipment. It was a reminder of how far I had come and how those small ₱10 to ₱50 commissions had become part of something much bigger.",
+          "Every upgrade represented progress, patience, and the countless hours I had spent learning and working."
+        ],
+        "imagePlacement": "before",
+        "images": [
+          {
+            "src": "/blog/freelance-journey/dual-monitor-setup.webp",
+            "alt": "Mikhail Respicio’s dual-monitor workspace purchased through freelance work.",
+            "caption": "The setup I once dreamed of, built through freelancing, dedication, and continuous learning.",
+            "width": 1280,
+            "height": 960
+          }
+        ]
+      },
+      {
+        "number": "05",
+        "heading": "The journey continues.",
+        "paragraphs": [
+          "Today, my workspace looks very different from where I started, but my curiosity and passion for learning remain the same.",
+          "What began as a simple hobby has grown into a journey involving graphic design, creative work, UI/UX design, and software development. Along the way, I've learned that there will always be new tools to explore, new challenges to overcome, and new skills to develop.",
+          "I'm proud of the progress I've made, but I don't consider myself anywhere near the finish line.",
+          "I'm still hungry for improvement. I want to explore more technologies, expand my capabilities, take on meaningful projects, and continue challenging myself creatively and technically.",
+          "Whenever I look back at these old photographs, I'm reminded that progress doesn't happen overnight. It comes from small decisions, consistent effort, opportunities, and the willingness to keep learning even when things are difficult.",
+          "I'm grateful to my mother for supporting my early interests, to the client who believed in my potential, and to everyone who has been part of my journey.",
+          "From editing on a cellphone to building my own workspace, every stage has shaped the person I am today.",
+          "And the best part is, I'm still getting started."
+        ],
+        "imagePlacement": "before",
+        "images": [
+          {
+            "src": "/blog/freelance-journey/current-workspace.webp",
+            "alt": "Mikhail Respicio’s current triple-monitor workspace.",
+            "caption": "My current workspace — a reminder of how far I've come and how much more there is to learn.",
+            "width": 1280,
+            "height": 721
+          }
+        ]
+      }
+    ],
+    "date": "2026-12-06",
+    "closingQuote": "You don't need the perfect equipment or the perfect circumstances to begin. Sometimes, all you need is curiosity, determination, and the courage to start with what you have."
+  },
+  {
+    "slug": "hackathon-journey",
+    "title": "Beyond the Classroom: My Hackathon Journey",
+    "category": "Experience",
+    "description": "Exploring creativity, teamwork, problem-solving, and the experience of building ideas under pressure.",
+    "status": "coming-soon",
+    "cover": {
+      "kind": "code"
+    },
+    "sections": []
+  }
 ]
