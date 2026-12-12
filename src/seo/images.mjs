@@ -14,7 +14,7 @@ export function getPageImages(page) {
  if(page.path==='/projects')images=selected.map(p=>image(p.videoCover?.poster||p.coverImage,`${p.name} project cover`));
  if(page.path==='/blog')images=posts.filter(p=>p.status==='published'&&p.cover.image).map(p=>image(p.cover.image,p.cover.alt||p.title));
  if(page.post&&page.post.status==='published')images=[image(page.post.cover.image,page.post.cover.alt||page.post.title),...page.post.sections.flatMap(section=>section.images||[])];
- if(page.project){const p=page.project;images=p.devugMedia||p.huddleMedia?[]:[image(p.videoCover?.poster||p.coverImage,`${p.name} project cover`)];
+ if(page.project){const p=page.project;images=p.devugMedia||p.huddleMedia||p.internshipMedia?[]:[image(p.videoCover?.poster||p.coverImage,`${p.name} project cover`)];
   if(p.internshipMedia)images.push(...[...p.internshipMedia.desktop,...p.internshipMedia.mobile].map(item=>image(item.image,item.alt)));
   if(p.huddleMedia)images.push(...[...p.huddleMedia.desktop,...p.huddleMedia.mobile].map(item=>image(item.image,item.alt)));
   if(p.devugMedia)images.push(...[...p.devugMedia.desktop,...p.devugMedia.mobile].map(item=>image(item.image,item.alt)));

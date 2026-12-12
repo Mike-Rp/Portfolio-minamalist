@@ -2145,7 +2145,7 @@
       "category": "Building Software",
       "description": "An internship application tracker for saving opportunities, managing applications, and organizing notes.",
       "shortDescription": "An internship application tracker for saving opportunities, managing applications, and organizing notes.",
-      "about": "Internship Saver brings internship opportunities, applications, notes, deadlines, and follow-ups into one workspace. It helps students keep track of their search from saving an opportunity through applications, interviews, and offers.",
+      "about": "Internship Saver is a web application that helps students organize their internship search—from saving an interesting opportunity to tracking an application’s progress.\n\nIt brings applications, job links, screenshots, notes, deadlines, and follow-up dates into one personal workspace. The project evolved from a frontend prototype into an application with account authentication, persistent data, and private attachment storage.",
       "role": "",
       "technologies": [
         "React 19",
@@ -2189,8 +2189,8 @@
         "/projects/internship-saver/screens/phone-notes-light.png",
         "/projects/internship-saver/screens/phone-dashboard-dark.png"
       ],
-      "projectUrl": null,
-      "repositoryUrl": null,
+      "projectUrl": "https://internship-saver.vercel.app/",
+      "repositoryUrl": "https://github.com/Mike-Rp/Internship-Saver",
       "detailPageUrl": "/projects/internship-saver",
       "placeholder": false,
       "featured": false,
@@ -2280,48 +2280,150 @@
       },
       "detailContent": {
         "overview": [
-          "Internship Saver brings internship opportunities, applications, notes, deadlines, and follow-ups into one workspace. It helps students keep track of their search from saving an opportunity through applications, interviews, and offers.",
-          "The application includes list and board views, saved notes, progress summaries, and light and dark themes. Its responsive interface supports checking and organizing the search on a phone or laptop."
+          "Internship Saver is a web application that helps students organize their internship search—from saving an interesting opportunity to tracking an application’s progress.",
+          "It brings applications, job links, screenshots, notes, deadlines, and follow-up dates into one personal workspace. The project evolved from a frontend prototype into an application with account authentication, persistent data, and private attachment storage."
         ],
         "features": [
-          "Save internship opportunities with links, screenshots, and notes.",
-          "Track application stages, interviews, and offers.",
-          "Keep role details, work setup, location, and recruiter information together.",
-          "Organize deadlines and follow-up dates.",
-          "Review application progress in a dashboard.",
-          "Browse applications in list and board views.",
-          "Pin notes and turn saved opportunities into applications.",
-          "Responsive layouts with light and dark themes."
+          "Account access: Invitation-based registration, email/password login, and an email-confirmation flow through Supabase Auth.",
+          "Application management: Create, edit, and delete records containing company, role, work setup, location, platform, contact details, links, notes, screenshots, and follow-up dates.",
+          "Progress tracking: Saved, Applied, Email confirmation received, Code assessment, Interviewing, Offer, Rejected, and No reply statuses.",
+          "Flexible views: Search and status filtering, an application list, and a draggable status board.",
+          "Opportunity notes: Quick capture, links, screenshots, deadlines, pinning, duplication, and grid or list views.",
+          "Note-to-application conversion: Creates an application and marks its source note Applied in one database transaction.",
+          "Dashboard: Monthly submission goals, response and interview rates, recorded activity, platform distribution, upcoming note deadlines, recent applications, and due follow-ups.",
+          "Screenshot handling: PNG, JPEG, WebP, and GIF support, a 5 MB per-image limit, attachment limits, and an image viewer with zoom, navigation, focus management, and position announcements.",
+          "Application export: CSV files with readable labels, both additional status dates, proper escaping, and spreadsheet formula protection.",
+          "Responsive interface: Mobile navigation, light/dark/system themes, accessible loading announcements, and reduced-motion support."
         ],
+        "featureLimitationsTitle": "Current scope and planned features",
+        "featureLimitations": [
+          "No documented roadmap was found; additional features are not confirmed plans.",
+          "Record edits do not live-sync between devices or tabs.",
+          "Follow-up reminders appear inside the application, rather than being delivered as scheduled email or push notifications.",
+          "Link previews are derived from the URL, rather than fetched website metadata."
+        ],
+        "highlightsTitle": "Project Milestones",
+        "highlights": [
+          "December 9, 2026 — Frontend prototype committed: Established the landing page and application, dashboard, notes, and settings interfaces.",
+          "December 9, 2026 — Supabase integration: Added authentication, private workspace persistence, attachment storage, invitation validation, and transactional note conversion.",
+          "December 9, 2026 — Expanded application workflow: Introduced email-confirmation and code-assessment stages, timeline rollback handling, and a themed status dropdown.",
+          "December 10, 2026 — Usability and accessibility improvements: Added loading skeletons, clearer empty states, attachment validation, nested-dialog focus handling, image-viewer announcements, and improved mobile text wrapping.",
+          "December 10, 2026 — Reliability improvements: Refined monthly goal calculations, follow-up scheduling, save retries, URL validation, data normalization, and export handling.",
+          "December 10, 2026 — Automated verification: Added a single verification command and GitHub Actions checks in Philippine and Pacific timezones. The recorded verification completed with 341 passing tests and a successful production build."
+        ],
+        "builtWithLabel": "Versions reflect the committed dependency lockfile. Application state uses React Context and hooks. Navigation uses URL hashes without a separate router library.",
         "builtWith": [
           {
-            "name": "React 19",
+            "name": "React 19.2.4",
             "icon": "/icons/stack/react.svg"
           },
           {
-            "name": "TypeScript",
+            "name": "TypeScript 5.9.3",
             "icon": "/projects/software/360-logistics-ph/icons/typescript.svg"
           },
           {
-            "name": "Vite 8",
+            "name": "Vite 8.1.7",
             "icon": "/projects/software/360-logistics-ph/icons/vite.svg"
           },
           {
-            "name": "Tailwind CSS 4",
+            "name": "Tailwind CSS 4.2.2",
             "icon": "/icons/stack/tailwindcss.svg"
           },
           {
-            "name": "Motion"
+            "name": "@tailwindcss/vite",
+            "icon": "/icons/stack/tailwindcss.svg"
           },
           {
-            "name": "Lucide React"
+            "name": "Motion 15.0.1"
           },
           {
-            "name": "Supabase",
+            "name": "Lucide React 1.89.0"
+          },
+          {
+            "name": "Supabase Auth",
             "icon": "/projects/software/360-logistics-ph/icons/supabase.svg"
+          },
+          {
+            "name": "PostgreSQL",
+            "icon": "/projects/software/360-logistics-ph/icons/postgresql.svg"
+          },
+          {
+            "name": "Supabase private Storage",
+            "icon": "/projects/software/360-logistics-ph/icons/supabase.svg"
+          },
+          {
+            "name": "SQL functions"
+          },
+          {
+            "name": "Row Level Security"
+          },
+          {
+            "name": "@supabase/supabase-js 2.120.0",
+            "icon": "/projects/software/360-logistics-ph/icons/supabase.svg"
+          },
+          {
+            "name": "Vitest 5.1.2"
+          },
+          {
+            "name": "React Testing Library 16.3.3"
+          },
+          {
+            "name": "jsdom 31.0.1"
+          },
+          {
+            "name": "pnpm 10.34.3",
+            "icon": "/projects/software/360-logistics-ph/icons/pnpm.svg"
+          },
+          {
+            "name": "oxfmt 0.76.0"
+          },
+          {
+            "name": "Git"
+          },
+          {
+            "name": "GitHub"
+          },
+          {
+            "name": "Vercel",
+            "icon": "/projects/software/360-logistics-ph/icons/vercel.svg",
+            "ink": true
+          },
+          {
+            "name": "GitHub Actions"
           }
         ]
-      }
+      },
+      "projectType": "Internship application tracker",
+      "detailSections": [
+        {
+          "title": "The Problem",
+          "paragraphs": [
+            "An internship search can spread across LinkedIn, JobStreet, Facebook groups, company websites, and email. Opportunities may be saved as screenshots or browser tabs, while application details and deadlines end up in separate notes.",
+            "This creates a practical tracking problem: remembering where an application was submitted, which stage it has reached, and when to follow up. Opportunities that are still being researched also need somewhere to live before they become applications.",
+            "Internship Saver addresses this organizational problem. It does not claim to improve hiring outcomes or replace job-search platforms."
+          ]
+        },
+        {
+          "title": "The Solution",
+          "paragraphs": [
+            "The application connects opportunity capture with application tracking.",
+            "Students can save an opportunity as a note, collect its links and screenshots, and move it into Applications when ready. Submitted applications can then be organized by status, reviewed in a list or board, and monitored through a dashboard.",
+            "Supabase provides authentication and persistent storage. User-scoped database policies and private image storage support separate personal workspaces."
+          ]
+        },
+        {
+          "title": "Development Challenges",
+          "paragraphs": [],
+          "items": [
+            "Moving beyond prototype data: The original in-memory experience needed real authentication, account-specific records, loading states, and protection against displaying stale data after an account change.",
+            "Keeping application progress consistent: Moving backward through a timeline needed to clear later stages. Selecting the current status also needed to preserve manually adjusted progress.",
+            "Making saves recoverable: Repeated clicks and Enter presses could trigger duplicate requests. Failed saves needed explicit feedback, retained drafts, and retry actions without showing success messages.",
+            "Handling dates accurately: Monthly goals needed to exclude Saved records and count submissions within the current local calendar month. Deadline and follow-up calculations also needed validation and daylight-saving boundary tests.",
+            "Managing attachments safely: Screenshots required file-type, size, and count checks, private storage paths, signed display URLs, and cleanup of temporary previews.",
+            "Supporting layered interactions: Forms, confirmation dialogs, calendars, and image viewers needed coordinated focus handling, keyboard navigation, Escape behavior, and page scroll locking."
+          ]
+        }
+      ]
     }
   ],
   "creative": [

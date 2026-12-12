@@ -1,6 +1,8 @@
-.internship-saver-title { display: flex; align-items: center; gap: 14px; }
-.internship-saver-title > img { flex: none; object-fit: contain; }
-.internship-saver-title > h1 { min-width: 0; }
+.internship-saver-detail .project-detail-client > img { border-radius: 8px; background: transparent; }
+.internship-saver-detail .project-detail-client { flex-wrap: wrap; }
+.internship-saver-detail .project-detail-client-copy { min-width: min(180px, 100%); }
+.internship-saver-detail .project-detail-client-actions { display: flex; align-items: center; flex: none; gap: 12px; margin-left: auto; }
+.internship-saver-detail .project-detail-client-actions a { min-height: 44px; }
 .internship-saver-media { min-width: 0; margin-top: 32px; }
 .internship-saver-showreel { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 24px; background: #0b0b0c; }
 .internship-saver-showreel .project-video-controls { left: 8px; right: auto; }
@@ -18,5 +20,4 @@
 @media (max-width: 640px) {
   .internship-saver-gallery-desktop { grid-template-columns: minmax(0, 1fr); }
   .internship-saver-gallery-mobile { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .internship-saver-title { gap: 12px; }
 }

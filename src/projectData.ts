@@ -13,7 +13,7 @@ export type ProjectCaseStudy = {
   galleryCategories: string[];
 };
 export type ProjectClient = { name: string; subtitle?: string; logo?: string; url?: string };
-export type ProjectDetailContent = { overview?: string[]; features?: string[]; featureLimitations?: string[]; highlightsTitle?: string; highlights?: string[]; builtWithLabel?: string; builtWith?: { name: string; icon?: string; ink?: boolean }[] };
+export type ProjectDetailContent = { overview?: string[]; features?: string[]; featureLimitations?: string[]; featureLimitationsTitle?: string; highlightsTitle?: string; highlights?: string[]; builtWithLabel?: string; builtWith?: { name: string; icon?: string; ink?: boolean }[] };
 export type ProjectDetails = { purpose: string; problem: string; solution: string; year: string | null; contributions: string[]; features: string[]; process: string[]; tools: string[]; deliverables: string[]; prototypeUrl: string | null };
 export type ProjectJourney = { label: string; heading: string; subtitle: string; milestones: { title: string; label: string; organizer?: string; status?: string; tone: string; image: string; original: string; width: number; height: number; alt: string; paragraphs: string[] }[] };
 export type DevugImage = { image: string; original: string; title: string; alt: string; width: number; height: number };
