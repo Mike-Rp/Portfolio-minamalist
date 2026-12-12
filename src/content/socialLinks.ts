@@ -1,6 +1,6 @@
 import identity from '../seo/site.json' with { type: 'json' };
 
-export type LinkItem = { id: string; label: string; href: string; detail: string; icon: 'facebook' | 'telegram' | 'linkedin' | 'github' | 'mail' | 'links' };
+export type LinkItem = { id: string; label: string; href: string; detail: string; icon: 'facebook' | 'telegram' | 'dribbble' | 'linkedin' | 'github' | 'mail' | 'links' };
 // Official addresses live once in site.json, shared with Person.sameAs.
 const profile = (hostname: string) => identity.sameAs.find(url => new URL(url).hostname.replace(/^www\./, '') === hostname);
 function profileLink(hostname: string, label: string, icon: LinkItem['icon']): LinkItem[] {
@@ -9,7 +9,7 @@ function profileLink(hostname: string, label: string, icon: LinkItem['icon']): L
   const handle = new URL(href).pathname.split('/').filter(Boolean).at(-1) || label;
   return [{ id: icon, label, href, icon, detail: `@${handle}` }];
 }
-export const SOCIAL_LINKS: LinkItem[] = [...profileLink('facebook.com', 'Facebook', 'facebook'), ...profileLink('t.me', 'Telegram', 'telegram')];
+export const SOCIAL_LINKS: LinkItem[] = [...profileLink('facebook.com', 'Facebook', 'facebook'), ...profileLink('t.me', 'Telegram', 'telegram'), ...profileLink('dribbble.com', 'Dribbble', 'dribbble')];
 export const COMMUNITY_LINKS: LinkItem[] = [];
 export const WORK_LINKS: LinkItem[] = [
   ...profileLink('linkedin.com', 'LinkedIn', 'linkedin'),
