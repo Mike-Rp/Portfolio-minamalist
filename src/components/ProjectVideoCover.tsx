@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { PortfolioProject } from '../projectData';
 import './ProjectVideoCover.css';
 
-export default function ProjectVideoCover({ cover, name }: { cover: NonNullable<PortfolioProject['videoCover']>; name: string }) {
+export default function ProjectVideoCover({ cover, name, replay = false, dimensions, preload = 'none' }: { cover: NonNullable<PortfolioProject['videoCover']>; name: string; replay?: boolean; dimensions?: {width: number; height: number}; preload?: 'none' | 'metadata' }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const visible = useRef(false);
   const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -40,7 +40,7 @@ export default function ProjectVideoCover({ cover, name }: { cover: NonNullable<
   }, [cover.src, reduced, manualPaused, started, failed]);
 
   return <div className="project-video-cover">
-    {failed ? <img src={cover.poster} alt={`${name} cover`} /> : <video ref={videoRef} poster={cover.poster} preload="none" autoPlay={!reduced && !manualPaused} muted={muted} loop playsInline aria-label={`${name} video cover`} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} />}
+    {failed ? <img src={cover.poster} width={dimensions?.width} height={dimensions?.height} alt={`${name} cover`} /> : <video ref={videoRef} width={dimensions?.width} height={dimensions?.height} poster={cover.poster} preload={preload} autoPlay={!reduced && !manualPaused} muted={muted} loop playsInline aria-label={`${name} video cover`} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} />}
     {!failed && <div className="project-video-controls">
       <button type="button" aria-label={playing ? 'Pause cover video' : 'Play cover video'} title={playing ? 'Pause video' : 'Play video'} onClick={() => {
         setManualPaused(playing); setStarted(true);
@@ -52,6 +52,14 @@ export default function ProjectVideoCover({ cover, name }: { cover: NonNullable<
       }}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{playing ? <path d="M9 5v14M15 5v14" /> : <path d="m8 5 11 7-11 7Z" />}</svg>
       </button>
+      {replay && <button type="button" aria-label="Replay presentation" onClick={() => {
+        const video = videoRef.current;
+        if (!video) return;
+        setManualPaused(false); setStarted(true);
+        if (!video.hasAttribute('src')) video.src = cover.src;
+        video.currentTime = 0;
+        void video.play().catch(() => {});
+      }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7" /></svg></button>}
       {cover.hasAudio && <button type="button" aria-label={muted ? 'Unmute cover video' : 'Mute cover video'} aria-pressed={!muted} title={muted ? 'Unmute video' : 'Mute video'} onClick={() => setMuted(value => !value)}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m11 5-6 4H2v6h3l6 4Z" />{muted ? <path d="m17 9 5 6m0-6-5 6" /> : <path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" />}</svg>
       </button>}

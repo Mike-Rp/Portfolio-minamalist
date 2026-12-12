@@ -14,7 +14,10 @@ export function getPageImages(page) {
  if(page.path==='/projects')images=selected.map(p=>image(p.videoCover?.poster||p.coverImage,`${p.name} project cover`));
  if(page.path==='/blog')images=posts.filter(p=>p.status==='published'&&p.cover.image).map(p=>image(p.cover.image,p.cover.alt||p.title));
  if(page.post&&page.post.status==='published')images=[image(page.post.cover.image,page.post.cover.alt||page.post.title),...page.post.sections.flatMap(section=>section.images||[])];
- if(page.project){const p=page.project;images=[image(p.videoCover?.poster||p.coverImage,`${p.name} project cover`)];
+ if(page.project){const p=page.project;images=p.devugMedia||p.huddleMedia?[]:[image(p.videoCover?.poster||p.coverImage,`${p.name} project cover`)];
+  if(p.internshipMedia)images.push(...[...p.internshipMedia.desktop,...p.internshipMedia.mobile].map(item=>image(item.image,item.alt)));
+  if(p.huddleMedia)images.push(...[...p.huddleMedia.desktop,...p.huddleMedia.mobile].map(item=>image(item.image,item.alt)));
+  if(p.devugMedia)images.push(...[...p.devugMedia.desktop,...p.devugMedia.mobile].map(item=>image(item.image,item.alt)));
   if(p.id==='impostor-game')images.push(...p.gallery.map(src=>image(src,'Find the Impostor game interface')));
   if(p.id==='bloom-haven')images.push(...p.gallery.map((src,index)=>image(src,['Bloom Haven promotional banner','Bloom Haven mobile shopping mockup','Bloom Haven brand identity','Bloom Haven typography and color palette','Bloom Haven favorites and menu interface','Bloom Haven shopping screens','Bloom Haven user-flow diagram','Bloom Haven welcome-screen mockup'][index]||'Bloom Haven design presentation')));
   if(p.iceaMedia)images.push(...p.iceaMedia.screens.map(screen=>image(screen.image,`ICEA ${screen.title} mobile UI design`)),...p.iceaMedia.boards.map(board=>image(board.image,`ICEA ${board.title}`)));

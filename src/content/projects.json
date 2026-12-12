@@ -1517,6 +1517,811 @@
           ]
         }
       ]
+    },
+    {
+      "id": "devug",
+      "slug": "devug",
+      "name": "Devug",
+      "navigationLabel": "Devug",
+      "logo": "/projects/devug/devug-logo-512.svg",
+      "navigationIcon": "/projects/devug/devug-nav-icon-96.svg",
+      "coverImage": "/projects/devug/devug-poster-main-2200x1000.webp",
+      "coverDimensions": {
+        "width": 2200,
+        "height": 1000
+      },
+      "thumbnailImage": "/projects/devug/devug-poster-card-600x400.webp",
+      "sharingImage": "/projects/devug/devug-og-1200x630.png",
+      "openGraphTitle": "Devug",
+      "seoDescription": "An invite-only workspace for small development teams to manage tasks, track bugs, and share updates in real time.",
+      "category": "Building Software",
+      "shortDescription": "An invite-only workspace for small development teams to manage tasks, track bugs, and share updates in real time.",
+      "description": "An invite-only workspace for small development teams to manage tasks, track bugs, and share updates in real time.",
+      "about": "Devug is an invite-only project workspace for small development teams. It brings tasks, bugs, daily updates, reusable prompts, and project activity into one application.\n\nThe project began as a Figma prototype and evolved into a deployed React application with Supabase authentication, persistent storage, project permissions, and realtime updates.",
+      "role": "",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Supabase",
+        "PostgreSQL",
+        "Figma"
+      ],
+      "imagePath": null,
+      "imageFit": "contain",
+      "imagePosition": "center",
+      "gallery": [
+        "/projects/devug/devug-desktop-home.webp",
+        "/projects/devug/devug-desktop-landing.webp",
+        "/projects/devug/devug-desktop-board.webp",
+        "/projects/devug/devug-desktop-bugs.webp",
+        "/projects/devug/devug-desktop-changelog.webp",
+        "/projects/devug/devug-desktop-vault.webp",
+        "/projects/devug/devug-desktop-task.webp",
+        "/projects/devug/devug-desktop-daily-updates.webp",
+        "/projects/devug/devug-desktop-project-members.webp",
+        "/projects/devug/devug-mobile-home.webp",
+        "/projects/devug/devug-mobile-board.webp",
+        "/projects/devug/devug-mobile-daily-updates.webp",
+        "/projects/devug/devug-mobile-sign-in.webp"
+      ],
+      "projectUrl": "https://devug.vercel.app/",
+      "repositoryUrl": "https://github.com/Mike-Rp/Devug",
+      "detailPageUrl": "/projects/devug",
+      "placeholder": false,
+      "featured": false,
+      "source": "User-provided Devug export kit and Showcase.tsx",
+      "devugMedia": {
+        "screens": {
+          "home": "/projects/devug/devug-desktop-home.webp",
+          "board": "/projects/devug/devug-desktop-board.webp",
+          "changelog": "/projects/devug/devug-desktop-changelog.webp",
+          "bugs": "/projects/devug/devug-desktop-bugs.webp",
+          "vault": "/projects/devug/devug-desktop-vault.webp",
+          "mobileHome": "/projects/devug/devug-mobile-home.webp",
+          "mobileBoard": "/projects/devug/devug-mobile-board.webp",
+          "stats": "/projects/devug/devug-panel-stats.webp",
+          "activity": "/projects/devug/devug-panel-activity.webp"
+        },
+        "desktop": [
+          {
+            "image": "/projects/devug/devug-desktop-home.webp",
+            "original": "/projects/devug/devug-desktop-home.png",
+            "title": "Home",
+            "alt": "Devug home interface",
+            "width": 2880,
+            "height": 1800
+          },
+          {
+            "image": "/projects/devug/devug-desktop-landing.webp",
+            "original": "/projects/devug/devug-desktop-landing.png",
+            "title": "Public landing page",
+            "alt": "Devug public landing page interface",
+            "width": 2880,
+            "height": 1800
+          },
+          {
+            "image": "/projects/devug/devug-desktop-board.webp",
+            "original": "/projects/devug/devug-desktop-board.png",
+            "title": "Project board",
+            "alt": "Devug project board interface",
+            "width": 2880,
+            "height": 1800
+          },
+          {
+            "image": "/projects/devug/devug-desktop-bugs.webp",
+            "original": "/projects/devug/devug-desktop-bugs.png",
+            "title": "Bug tracking",
+            "alt": "Devug bug tracking interface",
+            "width": 2880,
+            "height": 1800
+          },
+          {
+            "image": "/projects/devug/devug-desktop-changelog.webp",
+            "original": "/projects/devug/devug-desktop-changelog.png",
+            "title": "Changelog",
+            "alt": "Devug changelog interface",
+            "width": 2880,
+            "height": 1800
+          },
+          {
+            "image": "/projects/devug/devug-desktop-vault.webp",
+            "original": "/projects/devug/devug-desktop-vault.png",
+            "title": "Vault",
+            "alt": "Devug vault interface",
+            "width": 2880,
+            "height": 1800
+          },
+          {
+            "image": "/projects/devug/devug-desktop-task.webp",
+            "original": "/projects/devug/devug-desktop-task.png",
+            "title": "Task details",
+            "alt": "Devug task details interface",
+            "width": 2880,
+            "height": 1800
+          },
+          {
+            "image": "/projects/devug/devug-desktop-daily-updates.webp",
+            "original": "/projects/devug/devug-desktop-daily-updates.png",
+            "title": "Daily updates",
+            "alt": "Devug daily updates interface",
+            "width": 2880,
+            "height": 1800
+          },
+          {
+            "image": "/projects/devug/devug-desktop-project-members.webp",
+            "original": "/projects/devug/devug-desktop-project-members.png",
+            "title": "Project members",
+            "alt": "Devug project members interface",
+            "width": 2880,
+            "height": 1800
+          }
+        ],
+        "mobile": [
+          {
+            "image": "/projects/devug/devug-mobile-home.webp",
+            "original": "/projects/devug/devug-mobile-home.png",
+            "title": "Mobile home",
+            "alt": "Devug mobile home interface",
+            "width": 780,
+            "height": 1688
+          },
+          {
+            "image": "/projects/devug/devug-mobile-board.webp",
+            "original": "/projects/devug/devug-mobile-board.png",
+            "title": "Mobile board",
+            "alt": "Devug mobile board interface",
+            "width": 780,
+            "height": 1688
+          },
+          {
+            "image": "/projects/devug/devug-mobile-daily-updates.webp",
+            "original": "/projects/devug/devug-mobile-daily-updates.png",
+            "title": "Mobile daily updates",
+            "alt": "Devug mobile daily updates interface",
+            "width": 780,
+            "height": 1688
+          },
+          {
+            "image": "/projects/devug/devug-mobile-sign-in.webp",
+            "original": "/projects/devug/devug-mobile-sign-in.png",
+            "title": "Mobile sign-in",
+            "alt": "Devug mobile sign-in interface",
+            "width": 780,
+            "height": 1688
+          }
+        ]
+      },
+      "detailSections": [
+        {
+          "title": "The Problem",
+          "paragraphs": [
+            "Development work can become scattered across task boards, chat conversations, repository activity, and personal notes. Understanding who is working on what—or finding the context behind a bug—can require checking several places.",
+            "Devug was designed to bring that information together and support asynchronous collaboration. Its development also involved turning a frontend prototype with simulated accounts and sample data into an application with real authentication, shared persistence, and enforced access rules."
+          ]
+        },
+        {
+          "title": "The Solution",
+          "paragraphs": [
+            "Devug organizes work into projects with controlled membership. Members can join through project invitations, manage tasks and bugs, share updates, and attach supporting files.",
+            "A project dashboard summarizes progress, current work, and daily updates. Realtime subscriptions, presence tracking, and background refreshes keep shared information current while protecting unsaved local changes."
+          ]
+        },
+        {
+          "title": "Development Challenges",
+          "paragraphs": [],
+          "items": [
+            "Moving beyond prototype authentication: GitHub OAuth, email sign-in, session handling, and invitation redemption replaced simulated login flows.",
+            "Preserving invitations through sign-in: Project links and codes needed to survive authentication redirects and connect the signed-in user to the intended project.",
+            "Synchronizing shared state safely: Incoming updates needed to refresh the interface without overwriting pending edits or replaying server-managed membership changes.",
+            "Enforcing project boundaries: Removing a member needed to revoke database and file access, including when their browser still displayed cached project data.",
+            "Handling uploaded content securely: Images and Markdown documents required server-side validation, private storage policies, and safe rendering.",
+            "Separating working features from demonstrations: Some original integration screens used mock data. Development required distinguishing those demonstrations from implemented backend functionality."
+          ]
+        }
+      ],
+      "detailContent": {
+        "overview": [
+          "Devug is an invite-only project workspace for small development teams. It brings tasks, bugs, daily updates, reusable prompts, and project activity into one application.",
+          "The project began as a Figma prototype and evolved into a deployed React application with Supabase authentication, persistent storage, project permissions, and realtime updates."
+        ],
+        "features": [
+          "Authentication and onboarding: GitHub and email/password sign-in, preferred usernames, developer roles, and profile photos.",
+          "Project access: Owner-managed membership and project invitation codes with expiration, revocation, redemption limits, and protected code reveal.",
+          "Task and bug management: Board and list views, status tracking, priorities, optional assignees and due dates, comments, and activity history.",
+          "Remarks and attachments: Markdown editing and preview, image uploads through selection, drag-and-drop or paste, and Markdown file attachments.",
+          "Bulk task import: Supported text and file formats, column mapping, editable previews, validation, duplicate warnings, and time-limited undo.",
+          "Team collaboration: Daily updates, online presence, realtime refreshes, and recipient-specific notification read states.",
+          "Prompt Vault: Reusable prompts with variables, version history, visibility controls, and voting.",
+          "Changelog: Entries generated from completed tasks, with Markdown export.",
+          "Project administration: Floating settings, profile cards, and owner-only project deletion with confirmation and fresh authentication.",
+          "Project Flow: For Web system projects, implemented diagrams, Mermaid flows, repository analysis, and deployment-history support. GitHub synchronization requires the corresponding backend deployment and repository authorization."
+        ],
+        "featureLimitations": [
+          "Live commit feeds and automatic GitHub commit-to-task/changelog updates remain incomplete; some commit displays still use sample history.",
+          "Discord and Telegram notifications appear in the product concept but are not implemented integrations.",
+          "The reusable importer currently supports tasks; other entity configurations have not been added."
+        ],
+        "highlightsTitle": "Project Milestones",
+        "highlights": [
+          "Prototype export: Prepared the Figma application for independent builds and Vercel deployment.",
+          "Persistent workspace: Added Supabase authentication and database-backed workspace storage.",
+          "Controlled collaboration: Introduced owner-managed invitations, project membership, and server-enforced access.",
+          "Live synchronization: Added project realtime events, presence, and recovery from missed updates.",
+          "Richer task workflows: Added Markdown remarks, private attachments, profile features, and reliable task links.",
+          "Project visualization and importing: Introduced Web system Flow views and guided bulk task import.",
+          "Quality and security maintenance: Added validation workflows, security checks, regression tests, accessibility improvements, and repository documentation."
+        ],
+        "builtWith": [
+          {
+            "name": "React 19",
+            "icon": "/icons/stack/react.svg"
+          },
+          {
+            "name": "TypeScript",
+            "icon": "/projects/software/360-logistics-ph/icons/typescript.svg"
+          },
+          {
+            "name": "Vite 8",
+            "icon": "/projects/software/360-logistics-ph/icons/vite.svg"
+          },
+          {
+            "name": "Tailwind CSS 4",
+            "icon": "/icons/stack/tailwindcss.svg"
+          },
+          {
+            "name": "Figma",
+            "icon": "/icons/figma.svg"
+          },
+          {
+            "name": "Motion"
+          },
+          {
+            "name": "Lucide React"
+          },
+          {
+            "name": "Lenis"
+          },
+          {
+            "name": "React Bits"
+          },
+          {
+            "name": "Supabase PostgreSQL",
+            "icon": "/projects/software/360-logistics-ph/icons/postgresql.svg"
+          },
+          {
+            "name": "Supabase Auth"
+          },
+          {
+            "name": "Supabase Storage",
+            "icon": "/projects/software/360-logistics-ph/icons/supabase.svg"
+          },
+          {
+            "name": "Supabase Realtime"
+          },
+          {
+            "name": "Supabase Vault"
+          },
+          {
+            "name": "Supabase Edge Functions"
+          },
+          {
+            "name": "React Flow"
+          },
+          {
+            "name": "Mermaid"
+          },
+          {
+            "name": "DOMPurify"
+          },
+          {
+            "name": "React Markdown"
+          },
+          {
+            "name": "remark-gfm"
+          },
+          {
+            "name": "read-excel-file"
+          },
+          {
+            "name": "Node.js test runner"
+          },
+          {
+            "name": "PGlite"
+          },
+          {
+            "name": "ESLint"
+          },
+          {
+            "name": "Oxfmt"
+          },
+          {
+            "name": "pnpm",
+            "icon": "/projects/software/360-logistics-ph/icons/pnpm.svg"
+          },
+          {
+            "name": "GitHub Actions"
+          },
+          {
+            "name": "Vercel",
+            "icon": "/projects/software/360-logistics-ph/icons/vercel.svg",
+            "ink": true
+          },
+          {
+            "name": "GitHub API"
+          },
+          {
+            "name": "GitHub webhooks"
+          }
+        ]
+      },
+      "projectType": "Invite-only project workspace"
+    },
+    {
+      "id": "huddle",
+      "slug": "huddle",
+      "name": "Huddle",
+      "navigationLabel": "Huddle",
+      "category": "Building Software",
+      "tagline": "Party games for one phone.",
+      "shortDescription": "Huddle brings four party games to one shared phone, with secret roles, conversation starters, and playful challenges—no sign-in needed.",
+      "description": "Huddle brings four party games to one shared phone, with secret roles, conversation starters, and playful challenges—no sign-in needed.",
+      "about": "Huddle is a browser-based collection of four social games: Who’s Likely, Deep Talk, Impostor, and Last Sip. It combines shared-device play, private card reveals, animated interactions, and local player settings without requiring accounts.\n\nThe project originated in Figma Make and continued as an exported React and TypeScript application, with subsequent development focused on accessibility, gameplay reliability, state restoration, and automated validation.",
+      "projectType": "Mobile-first party games web app",
+      "role": "",
+      "technologies": [
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS v4",
+        "Motion",
+        "Lucide icons",
+        "Vite"
+      ],
+      "logo": "/projects/huddle/huddle-logo-512.svg",
+      "navigationIcon": "/projects/huddle/huddle-nav-icon-96.svg",
+      "navigationIconDark": "/projects/huddle/huddle-nav-icon-96-dark.svg",
+      "thumbnailImage": "/projects/huddle/huddle-poster-card-600x400.png",
+      "coverImage": "/projects/huddle/huddle-poster-main-2200x1000.png",
+      "coverDimensions": {
+        "width": 2200,
+        "height": 1000
+      },
+      "coverAlt": "Huddle party games presentation with desktop and mobile interfaces",
+      "sharingImage": "/projects/huddle/huddle-og-1200x630.png",
+      "sharingImageDimensions": {
+        "width": 1200,
+        "height": 630
+      },
+      "openGraphTitle": "Huddle",
+      "seoDescription": "Huddle brings four party games to one shared phone, with secret roles, conversation starters, and playful challenges—no sign-in needed.",
+      "imagePath": null,
+      "imageFit": "cover",
+      "imagePosition": "center",
+      "gallery": [
+        "/projects/huddle/huddle-screen-home-desktop-1440x900@2x.png",
+        "/projects/huddle/huddle-screen-home-desktop-dark-1440x900@2x.png",
+        "/projects/huddle/huddle-screen-deep-desktop-1440x900@2x.png",
+        "/projects/huddle/huddle-screen-home-mobile-390x844@2x.png",
+        "/projects/huddle/huddle-screen-who-mobile-390x844@2x.png",
+        "/projects/huddle/huddle-screen-deep-mobile-390x844@2x.png",
+        "/projects/huddle/huddle-screen-impostor-mobile-390x844@2x.png",
+        "/projects/huddle/huddle-screen-sip-mobile-390x844@2x.png"
+      ],
+      "projectUrl": "https://huddle-party-gmes.vercel.app/",
+      "repositoryUrl": "https://github.com/Mike-Rp/Huddle-Party-Games",
+      "detailPageUrl": "/projects/huddle",
+      "placeholder": false,
+      "featured": false,
+      "source": "User-provided Huddle project information and Portfolio Asset Kit",
+      "huddleMedia": {
+        "video": {
+          "src": "/projects/huddle/huddle-showcase-1920x1080.mp4",
+          "poster": "/projects/huddle/huddle-poster-main-2200x1000.png",
+          "hasAudio": false
+        },
+        "desktop": [
+          {
+            "image": "/projects/huddle/huddle-screen-home-desktop-1440x900@2x.png",
+            "original": "/projects/huddle/huddle-screen-home-desktop-1440x900@2x.png",
+            "title": "Home · Light theme",
+            "alt": "Huddle desktop home screen with four party games in the light theme",
+            "width": 2880,
+            "height": 1800
+          },
+          {
+            "image": "/projects/huddle/huddle-screen-home-desktop-dark-1440x900@2x.png",
+            "original": "/projects/huddle/huddle-screen-home-desktop-dark-1440x900@2x.png",
+            "title": "Home · Dark theme",
+            "alt": "Huddle desktop home screen with four party games in the dark theme",
+            "width": 2880,
+            "height": 1800
+          },
+          {
+            "image": "/projects/huddle/huddle-screen-deep-desktop-1440x900@2x.png",
+            "original": "/projects/huddle/huddle-screen-deep-desktop-1440x900@2x.png",
+            "title": "Deep Talk",
+            "alt": "Huddle Deep Talk game on desktop",
+            "width": 2880,
+            "height": 1800
+          }
+        ],
+        "mobile": [
+          {
+            "image": "/projects/huddle/huddle-screen-home-mobile-390x844@2x.png",
+            "original": "/projects/huddle/huddle-screen-home-mobile-390x844@2x.png",
+            "title": "Home",
+            "alt": "Huddle mobile home screen with the four pass-and-play games",
+            "width": 780,
+            "height": 1688
+          },
+          {
+            "image": "/projects/huddle/huddle-screen-who-mobile-390x844@2x.png",
+            "original": "/projects/huddle/huddle-screen-who-mobile-390x844@2x.png",
+            "title": "Who's Likely",
+            "alt": "Huddle Who’s Likely game on a shared phone",
+            "width": 780,
+            "height": 1688
+          },
+          {
+            "image": "/projects/huddle/huddle-screen-deep-mobile-390x844@2x.png",
+            "original": "/projects/huddle/huddle-screen-deep-mobile-390x844@2x.png",
+            "title": "Deep Talk",
+            "alt": "Huddle Deep Talk mobile conversation game",
+            "width": 780,
+            "height": 1688
+          },
+          {
+            "image": "/projects/huddle/huddle-screen-impostor-mobile-390x844@2x.png",
+            "original": "/projects/huddle/huddle-screen-impostor-mobile-390x844@2x.png",
+            "title": "Impostor",
+            "alt": "Huddle Impostor mobile game interface",
+            "width": 780,
+            "height": 1688
+          },
+          {
+            "image": "/projects/huddle/huddle-screen-sip-mobile-390x844@2x.png",
+            "original": "/projects/huddle/huddle-screen-sip-mobile-390x844@2x.png",
+            "title": "Last Sip",
+            "alt": "Huddle Last Sip mobile game interface",
+            "width": 780,
+            "height": 1688
+          }
+        ]
+      },
+      "detailContent": {
+        "overview": [
+          "Huddle is a browser-based collection of four social games: Who’s Likely, Deep Talk, Impostor, and Last Sip. It combines shared-device play, private card reveals, animated interactions, and local player settings without requiring accounts.",
+          "The project originated in Figma Make and continued as an exported React and TypeScript application, with subsequent development focused on accessibility, gameplay reliability, state restoration, and automated validation."
+        ],
+        "features": [
+          "Who’s Likely: 241 questions, Family/Friends packs, private reveals, player selection, coin-flip outcomes, question swapping, and session recaps.",
+          "Deep Talk: 200 questions across 10 categories, conversation levels, category filters, question-number jumps, skips, round-table cards, and session-only keepers.",
+          "Impostor: 180 word entries across nine categories, local secret-role dealing, configurable impostor counts, discussion, voting, forgotten-card peeks, score tracking, and validated session restoration.",
+          "Last Sip: 25 cards covering trivia, dares, rules, wildcards, and coin flips; up to three active rules; non-alcohol alternatives; and a local 18+ acknowledgment gate.",
+          "A player roster supporting up to 12 players.",
+          "Light and dark themes with system-theme detection.",
+          "Optional sound and supported-device haptic feedback.",
+          "Animated tutorials and reduced-motion handling.",
+          "Keyboard support and modal focus management.",
+          "Locally saved preferences and rosters."
+        ],
+        "featureLimitations": [
+          "Impostor Private Room: The interface exists, but realtime networking, functional room invitations, QR joining, and synchronized multiplayer are not implemented.",
+          "Last Sip twists: The data structure reserves space for twists, but gameplay mechanics remain unimplemented."
+        ],
+        "highlightsTitle": "Project Milestones",
+        "highlights": [
+          "Figma Make export and GitHub import: Established the exported application as a version-controlled project.",
+          "State and player-data hardening: Added preference validation, shared player normalization, unique-ID handling, and safe avatar-color fallbacks.",
+          "Accessibility and interaction improvements: Improved sheets, switches, segmented controls, private reveals, and the how-to Skip button layout.",
+          "Gameplay reliability improvements: Hardened Impostor restoration and timing, Deep Talk selection, and Last Sip rollover and repeated-action handling.",
+          "Validation and documentation: Added no-emit type checking, dataset validation, regression coverage, and project documentation. Recorded verification included 347 Vitest tests and 39 Node regression checks, alongside successful type checking, dataset validation, and production builds.",
+          "Recorded production verification: Project documentation records a Vercel deployment matching the Skip-button fix and an HTTP 200 check."
+        ],
+        "builtWith": [
+          {
+            "name": "React 19",
+            "icon": "/icons/stack/react.svg"
+          },
+          {
+            "name": "React DOM",
+            "icon": "/icons/stack/react.svg"
+          },
+          {
+            "name": "TypeScript",
+            "icon": "/projects/software/360-logistics-ph/icons/typescript.svg"
+          },
+          {
+            "name": "Vite 8",
+            "icon": "/projects/software/360-logistics-ph/icons/vite.svg"
+          },
+          {
+            "name": "Tailwind CSS 4",
+            "icon": "/icons/stack/tailwindcss.svg"
+          },
+          {
+            "name": "Motion"
+          },
+          {
+            "name": "Lucide React"
+          },
+          {
+            "name": "React Context and hooks"
+          },
+          {
+            "name": "LocalStorage API"
+          },
+          {
+            "name": "SessionStorage API"
+          },
+          {
+            "name": "Web Audio API"
+          },
+          {
+            "name": "Vibration API"
+          },
+          {
+            "name": "Vitest"
+          },
+          {
+            "name": "jsdom"
+          },
+          {
+            "name": "Testing Library user-event"
+          },
+          {
+            "name": "DOM Accessibility API"
+          },
+          {
+            "name": "Node.js 22"
+          },
+          {
+            "name": "Node test runner"
+          },
+          {
+            "name": "pnpm 10.34.3",
+            "icon": "/projects/software/360-logistics-ph/icons/pnpm.svg"
+          },
+          {
+            "name": "oxfmt"
+          },
+          {
+            "name": "Figma Make",
+            "icon": "/icons/figma.svg"
+          },
+          {
+            "name": "OpenAI Codex",
+            "icon": "/icons/codex.svg",
+            "ink": true
+          },
+          {
+            "name": "Git"
+          },
+          {
+            "name": "GitHub"
+          },
+          {
+            "name": "Vercel",
+            "icon": "/projects/software/360-logistics-ph/icons/vercel.svg",
+            "ink": true
+          }
+        ]
+      },
+      "detailSections": [
+        {
+          "title": "The Problem",
+          "paragraphs": [
+            "Running several party games on one phone requires clear player handoffs, readable instructions, and careful handling of secret questions and roles. Each game also needs its own rules and progression without making the overall experience feel disconnected.",
+            "Huddle addresses these interaction challenges through a shared interface that supports both public group activities and private moments during play."
+          ]
+        },
+        {
+          "title": "The Solution",
+          "paragraphs": [
+            "Huddle brings four games into one responsive application with a shared player roster, reusable controls, and game-specific flows.",
+            "Players can choose a game, configure its options, and pass the phone around. Hold-to-reveal interactions help conceal private content during handoffs, while tutorial sheets explain each game. Browser storage retains preferences and supports validated Impostor session restoration after refresh."
+          ]
+        },
+        {
+          "title": "Development Challenges",
+          "paragraphs": [],
+          "items": [
+            "Reliable private reveals: Handling pointer cancellation, lost capture, keyboard interruptions, focus changes, and page hiding so content does not remain revealed accidentally.",
+            "Accessible shared controls: Adding modal focus trapping and restoration, coordinated scroll locking, topmost-sheet dismissal, accessible switch names, and keyboard navigation for segmented controls.",
+            "Asynchronous cleanup: Managing coin animations, pending promises, demo loops, splash timers, font readiness, and load listeners during unmounting and React Strict Mode replay.",
+            "Safe state restoration: Validating saved Impostor phases, roster references, role assignments, vote selections, and timer values before restoring progress.",
+            "Consistent game progression: Handling exhausted question pools, sparse question IDs, single-card selections, Last Sip deck rollover, and rapid repeated actions.",
+            "Accurate discussion timing: Replacing callback-based decrementing with monotonic elapsed-time calculations while preserving pause, reset, and refresh behavior."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "internship-saver",
+      "slug": "internship-saver",
+      "name": "Internship Saver",
+      "navigationLabel": "Internship Saver",
+      "category": "Building Software",
+      "description": "An internship application tracker for saving opportunities, managing applications, and organizing notes.",
+      "shortDescription": "An internship application tracker for saving opportunities, managing applications, and organizing notes.",
+      "about": "Internship Saver brings internship opportunities, applications, notes, deadlines, and follow-ups into one workspace. It helps students keep track of their search from saving an opportunity through applications, interviews, and offers.",
+      "role": "",
+      "technologies": [
+        "React 19",
+        "TypeScript",
+        "Vite 8",
+        "Tailwind CSS 4",
+        "Motion",
+        "Lucide React",
+        "Supabase"
+      ],
+      "logo": "/projects/internship-saver/logo-512.png",
+      "navigationIcon": "/projects/internship-saver/nav-icon-96.png",
+      "thumbnailImage": "/projects/internship-saver/card-600x400.png",
+      "thumbnailImageDark": "/projects/internship-saver/card-dark-600x400.png",
+      "thumbnailAlt": "Internship Saver dashboard on desktop and iPhone",
+      "coverImage": "/projects/internship-saver/poster-2200x1000.png",
+      "coverImageDark": "/projects/internship-saver/poster-dark-2200x1000.png",
+      "coverAlt": "Internship Saver dashboard presentation on desktop and iPhone",
+      "coverDimensions": {
+        "width": 2200,
+        "height": 1000
+      },
+      "sharingImage": "/projects/internship-saver/og-1200x630.png",
+      "sharingImageDimensions": {
+        "width": 1200,
+        "height": 630
+      },
+      "openGraphTitle": "Internship Saver",
+      "seoDescription": "An internship application tracker for saving opportunities, managing applications, and organizing notes.",
+      "imagePath": null,
+      "imageFit": "contain",
+      "imagePosition": "center",
+      "gallery": [
+        "/projects/internship-saver/screens/desktop-dashboard-light.png",
+        "/projects/internship-saver/screens/desktop-applications-light.png",
+        "/projects/internship-saver/screens/desktop-notes-light.png",
+        "/projects/internship-saver/screens/desktop-detail-light.png",
+        "/projects/internship-saver/screens/desktop-dashboard-dark.png",
+        "/projects/internship-saver/screens/phone-dashboard-light.png",
+        "/projects/internship-saver/screens/phone-applications-light.png",
+        "/projects/internship-saver/screens/phone-notes-light.png",
+        "/projects/internship-saver/screens/phone-dashboard-dark.png"
+      ],
+      "projectUrl": null,
+      "repositoryUrl": null,
+      "detailPageUrl": "/projects/internship-saver",
+      "placeholder": false,
+      "featured": false,
+      "source": "User-provided Portfolio Asset Kit; existing Internship Saver README.md and package.json",
+      "internshipMedia": {
+        "desktop": [
+          {
+            "image": "/projects/internship-saver/screens/desktop-dashboard-light.png",
+            "original": "/projects/internship-saver/screens/desktop-dashboard-light.png",
+            "title": "Dashboard · Light theme",
+            "alt": "Internship Saver light desktop dashboard showing application progress and follow-ups",
+            "width": 2880,
+            "height": 1800
+          },
+          {
+            "image": "/projects/internship-saver/screens/desktop-applications-light.png",
+            "original": "/projects/internship-saver/screens/desktop-applications-light.png",
+            "title": "Applications",
+            "alt": "Internship Saver desktop application tracking interface",
+            "width": 2880,
+            "height": 1800
+          },
+          {
+            "image": "/projects/internship-saver/screens/desktop-notes-light.png",
+            "original": "/projects/internship-saver/screens/desktop-notes-light.png",
+            "title": "Notes",
+            "alt": "Internship Saver desktop notes interface",
+            "width": 2880,
+            "height": 1800
+          },
+          {
+            "image": "/projects/internship-saver/screens/desktop-detail-light.png",
+            "original": "/projects/internship-saver/screens/desktop-detail-light.png",
+            "title": "Application details",
+            "alt": "Internship Saver desktop application detail view",
+            "width": 2880,
+            "height": 1800
+          },
+          {
+            "image": "/projects/internship-saver/screens/desktop-dashboard-dark.png",
+            "original": "/projects/internship-saver/screens/desktop-dashboard-dark.png",
+            "title": "Dashboard · Dark theme",
+            "alt": "Internship Saver dark desktop dashboard",
+            "width": 2880,
+            "height": 1800
+          }
+        ],
+        "mobile": [
+          {
+            "image": "/projects/internship-saver/screens/phone-dashboard-light.png",
+            "original": "/projects/internship-saver/screens/phone-dashboard-light.png",
+            "title": "Dashboard · Light theme",
+            "alt": "Internship Saver dashboard on a phone in the light theme",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "image": "/projects/internship-saver/screens/phone-applications-light.png",
+            "original": "/projects/internship-saver/screens/phone-applications-light.png",
+            "title": "Applications",
+            "alt": "Internship Saver applications on a phone",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "image": "/projects/internship-saver/screens/phone-notes-light.png",
+            "original": "/projects/internship-saver/screens/phone-notes-light.png",
+            "title": "Notes",
+            "alt": "Internship Saver notes on a phone",
+            "width": 1170,
+            "height": 2532
+          },
+          {
+            "image": "/projects/internship-saver/screens/phone-dashboard-dark.png",
+            "original": "/projects/internship-saver/screens/phone-dashboard-dark.png",
+            "title": "Dashboard · Dark theme",
+            "alt": "Internship Saver dashboard on a phone in the dark theme",
+            "width": 1170,
+            "height": 2532
+          }
+        ],
+        "showreel": {
+          "src": "/projects/internship-saver/showreel-1920x1080.mp4",
+          "poster": "/projects/internship-saver/showreel-poster.png",
+          "hasAudio": false
+        }
+      },
+      "detailContent": {
+        "overview": [
+          "Internship Saver brings internship opportunities, applications, notes, deadlines, and follow-ups into one workspace. It helps students keep track of their search from saving an opportunity through applications, interviews, and offers.",
+          "The application includes list and board views, saved notes, progress summaries, and light and dark themes. Its responsive interface supports checking and organizing the search on a phone or laptop."
+        ],
+        "features": [
+          "Save internship opportunities with links, screenshots, and notes.",
+          "Track application stages, interviews, and offers.",
+          "Keep role details, work setup, location, and recruiter information together.",
+          "Organize deadlines and follow-up dates.",
+          "Review application progress in a dashboard.",
+          "Browse applications in list and board views.",
+          "Pin notes and turn saved opportunities into applications.",
+          "Responsive layouts with light and dark themes."
+        ],
+        "builtWith": [
+          {
+            "name": "React 19",
+            "icon": "/icons/stack/react.svg"
+          },
+          {
+            "name": "TypeScript",
+            "icon": "/projects/software/360-logistics-ph/icons/typescript.svg"
+          },
+          {
+            "name": "Vite 8",
+            "icon": "/projects/software/360-logistics-ph/icons/vite.svg"
+          },
+          {
+            "name": "Tailwind CSS 4",
+            "icon": "/icons/stack/tailwindcss.svg"
+          },
+          {
+            "name": "Motion"
+          },
+          {
+            "name": "Lucide React"
+          },
+          {
+            "name": "Supabase",
+            "icon": "/projects/software/360-logistics-ph/icons/supabase.svg"
+          }
+        ]
+      }
     }
   ],
   "creative": [
@@ -1953,15 +2758,18 @@
   },
   "softwareShowcaseIds": [
     "360-logistics-ph",
-    "ocaa",
-    "badminton-corner",
-    "incentrax",
+    "devug",
+    "huddle",
+    "internship-saver",
+    "10buildline",
     "digital-modern-pos",
-    "gwa-calculator",
+    "ocaa",
+    "incentrax",
     "casinodrop",
     "tech-service-ph",
+    "badminton-corner",
     "impostor-game",
-    "10buildline"
+    "gwa-calculator"
   ],
   "creativeShowcaseIds": [
     "computer-society",

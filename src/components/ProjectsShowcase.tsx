@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { creativeProjects, softwareProjects, getProjectShortDescription, type PortfolioProject } from '../projectData';
 import ProjectNavigation, { type ProjectScrollBindings } from './ProjectNavigation';
 import ProjectVideoCover from './ProjectVideoCover';
+import ThemedProjectImage from './ThemedProjectImage';
 import './ProjectsShowcase.css';
 import { scrollPortfolioTo } from '../scroll/usePortfolioScroll';
 
@@ -14,8 +15,9 @@ function Preview({ project, index, design = false }: { project: PortfolioProject
   const [failedSources, setFailedSources] = useState<string[]>([]);
   const source = [project.coverImage, project.imagePath].find(path => path && !failedSources.includes(path));
   return <div className={`showcase-preview${design ? ' is-design' : ''}${project.coverImage ? ' has-cover' : ''}`}>
-    {project.videoCover ? <ProjectVideoCover cover={project.videoCover} name={project.name} /> : source
-      ? <img src={source} alt={`${project.name} preview`} style={{ objectFit: source === project.coverImage ? 'contain' : project.imageFit as CSSProperties['objectFit'], objectPosition: project.imagePosition }} loading="lazy" onError={() => setFailedSources(previous => [...previous, source])} />
+    {project.videoCover ? <ProjectVideoCover cover={project.videoCover} name={project.name} /> : source && project.coverImageDark
+      ? <ThemedProjectImage src={source} darkSrc={project.coverImageDark} alt={project.coverAlt || `${project.name} preview`} width={project.coverDimensions?.width} height={project.coverDimensions?.height} loading="lazy" style={{objectFit: 'contain', objectPosition: project.imagePosition}} onError={() => setFailedSources(previous => [...previous, source])} /> : source
+      ? <img src={source} width={project.coverDimensions?.width} height={project.coverDimensions?.height} alt={project.coverAlt || `${project.name} preview`} style={{ objectFit: source === project.coverImage ? 'contain' : project.imageFit as CSSProperties['objectFit'], objectPosition: project.imagePosition }} loading="lazy" onError={() => setFailedSources(previous => [...previous, source])} />
       : <div className={`showcase-placeholder tone-${index % 6}`} role="img" aria-label={`${project.name} ${design ? 'artwork' : 'project'} placeholder`}>
         {design
           ? <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="2" /><circle cx="11" cy="12" r="2" /><path d="m5 24 8-8 5 5 4-4 6 6" /></svg>
@@ -127,10 +129,12 @@ export default function ProjectsShowcase({ navigate }: { navigate: (path: string
           const inset = overlayTop + padding;
           const headingGap = Math.max(20, Math.min(32, viewportHeight * .03));
           const layerHeadroom = 3 * 14;
-          const restingTop = (overlayTop + viewportHeight - height) / 2;
-          // A complete centered card, its rear layers, and the heading must all fit.
-          // Otherwise keep the existing readable, natural-flow fallback.
-          if (restingTop < inset + headingHeight + headingGap + layerHeadroom) return;
+          const minimumTop = inset + headingHeight + headingGap + layerHeadroom;
+          const maximumTop = viewportHeight - padding - height;
+          // Shift the stack below its heading when centering leaves too little room.
+          // Fall back only when the complete card cannot fit inside the viewport.
+          if (minimumTop > maximumTop) return;
+          const restingTop = Math.max(minimumTop, (overlayTop + viewportHeight - height) / 2);
           const restY = (card: HTMLElement) => (height - card.offsetHeight) / 2;
           const entryY = () => window.innerHeight + padding - restingTop;
           try {

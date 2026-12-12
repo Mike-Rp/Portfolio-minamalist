@@ -1,0 +1,22 @@
+.internship-saver-title { display: flex; align-items: center; gap: 14px; }
+.internship-saver-title > img { flex: none; object-fit: contain; }
+.internship-saver-title > h1 { min-width: 0; }
+.internship-saver-media { min-width: 0; margin-top: 32px; }
+.internship-saver-showreel { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 24px; background: #0b0b0c; }
+.internship-saver-showreel .project-video-controls { left: 8px; right: auto; }
+.internship-saver-showreel .project-video-controls button { width: 44px; height: 44px; }
+.internship-saver-gallery { display: grid; gap: 24px 16px; min-width: 0; }
+.internship-saver-gallery-desktop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.internship-saver-gallery-desktop > figure:last-child { grid-column: 1 / -1; }
+.internship-saver-gallery-mobile { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.internship-saver-gallery figure { min-width: 0; margin: 0; }
+.internship-saver-gallery a { display: block; overflow: hidden; border-radius: 10px; }
+.internship-saver-gallery a:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+.internship-saver-gallery img { display: block; width: 100%; height: auto; max-width: 1440px; }
+.internship-saver-gallery-mobile img { max-width: 390px; }
+.internship-saver-gallery figcaption { margin-top: 8px; color: var(--color-muted); font-size: 12px; line-height: 1.5; }
+@media (max-width: 640px) {
+  .internship-saver-gallery-desktop { grid-template-columns: minmax(0, 1fr); }
+  .internship-saver-gallery-mobile { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .internship-saver-title { gap: 12px; }
+}

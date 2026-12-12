@@ -1,0 +1,42 @@
+.huddle-detail .project-detail-client > img { border-radius: 8px; background: transparent; }
+.huddle-detail .project-detail-client { flex-wrap: wrap; }
+.huddle-detail .project-detail-client-copy { min-width: min(180px, 100%); }
+.huddle-detail .project-detail-client-actions { display: flex; align-items: center; flex: none; gap: 12px; margin-left: auto; }
+.huddle-detail .project-detail-client-actions a { min-height: 44px; }
+.huddle-presentation { margin-top: 32px; min-width: 0; }
+.huddle-video { aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #101014; }
+.huddle-video .project-video-cover > video { object-fit: cover; }
+.huddle-video .project-video-controls button { width: 44px; height: 44px; }
+.huddle-gallery { display: grid; gap: 24px 16px; min-width: 0; }
+.huddle-gallery figure, .huddle-loop-group figure { min-width: 0; margin: 0; }
+.huddle-gallery figure > a, .huddle-loop-group figure > a { display: block; border-radius: 10px; overflow: hidden; }
+.huddle-gallery img, .huddle-loop-group img { display: block; width: 100%; height: auto; }
+.huddle-gallery figcaption, .huddle-loop-group figcaption { margin-top: 8px; color: var(--color-muted); font-size: 12px; line-height: 1.5; }
+.huddle-gallery-desktop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.huddle-gallery-desktop figure:last-child { grid-column: 1 / -1; }
+.huddle-gallery:focus-visible, .huddle-gallery a:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+.huddle-mobile-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.huddle-mobile-heading h2 { margin: 0; }
+.huddle-loop-toggle { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 1px solid var(--color-line); border-radius: 10px; background: transparent; color: var(--color-muted); cursor: pointer; }
+.huddle-loop-toggle svg { width: 18px; height: 18px; }
+.huddle-loop-toggle:hover { background: var(--nav-current-bg); color: var(--color-ink); }
+.huddle-loop-toggle:focus-visible, .huddle-loop-group a:focus-visible { outline: 2px solid var(--color-ink); outline-offset: -3px; }
+.huddle-loop-window { overflow: clip; width: 100%; touch-action: pan-y; }
+.huddle-mobile-track { display: flex; width: max-content; animation: huddle-mobile-drift var(--huddle-loop-duration, 46.111s) linear infinite; animation-play-state: paused; will-change: transform; }
+.huddle-loop-group { position: relative; display: flex; flex: none; gap: 16px; padding-right: 16px; }
+.huddle-loop-group figure { flex: 0 0 150px; width: 150px; }
+.huddle-mobile-loop[data-running='true'] .huddle-mobile-track { animation-play-state: running; }
+.huddle-loop-window:focus-within .huddle-mobile-track { animation-play-state: paused; }
+@media (hover: hover) { .huddle-loop-window:hover .huddle-mobile-track { animation-play-state: paused; } }
+@keyframes huddle-mobile-drift { to { transform: translateX(-50%); } }
+@media (max-width: 560px) {
+  .huddle-gallery-desktop { grid-template-columns: minmax(0, 1fr); }
+  .huddle-loop-group { gap: 12px; padding-right: 12px; }
+  .huddle-loop-group figure { flex-basis: clamp(140px, 44vw, 170px); width: clamp(140px, 44vw, 170px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .huddle-mobile-track { display: block; width: 100%; animation: none; will-change: auto; }
+  .huddle-loop-group[data-loop-copy='original'] { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 16px; padding: 0; }
+  .huddle-loop-group figure { width: auto; }
+  .huddle-loop-group[data-loop-copy='duplicate'] { display: none; }
+}

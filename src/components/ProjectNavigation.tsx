@@ -14,11 +14,21 @@ const groups = [
 ];
 const projects = groups.flatMap(group => group.projects);
 
-function ProjectLogo({ project, source = project.logo }: { project: PortfolioProject; source?: string | null }) {
+function ProjectLogo({ project, source = project.navigationIcon || project.logo }: { project: PortfolioProject; source?: string | null }) {
   const [failed, setFailed] = useState(false);
-  return source && !failed
-    ? <img src={source} alt="" width={15} height={15} onError={() => setFailed(true)} />
-    : <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark');
+  useEffect(() => {
+    if (!project.navigationIconDark) return;
+    const sync = () => setDark(document.documentElement.dataset.theme === 'dark');
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    sync();
+    return () => observer.disconnect();
+  }, [project.navigationIconDark]);
+  const themedSource = dark && project.navigationIconDark ? project.navigationIconDark : source;
+  return themedSource && !failed
+    ? <img src={themedSource} alt="" width={24} height={24} style={project.navigationIcon ? { filter: 'none', opacity: 1, borderRadius: 0 } : undefined} onError={() => setFailed(true)} />
+    : <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {project.category === 'Building Software'
         ? <><rect x="3" y="4" width="18" height="14" rx="2" /><path d="M9 21h6m-3-3v3m-2-13-3 3 3 3m4-6 3 3-3 3" /></>
         : <><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8" cy="8" r="1.5" /><path d="m4 18 6-6 4 4 3-3 4 4" /></>}
